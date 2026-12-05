@@ -6,6 +6,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.9.1] - 2026-12-05
+
+### Changed
+
+- **"What accessibility tools does ICJIA provide to its staff?" now lists eight tools.** Added a second table for web developers: axecap (axe-core checks at WCAG Level A, AA, or AAA), lightcap (Lighthouse audits), contrastcap (color contrast measured from the rendered page), and viewcap (screenshots at set screen sizes). The quick answer credits the web developer who built them, by name, at his request. The What's New entry mentions them.
+
 ## [1.9.0] - 2026-12-05
 
 ### Added — four questions about ICJIA's tools (108 questions in all)

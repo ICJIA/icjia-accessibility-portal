@@ -169,7 +169,7 @@ Here's why this FAQ is worth your time:
 
 {new:2026-12-05}
 
-**Quick answer:** Four, all built by ICJIA over the past year: a file checker, a list of every file on ICJIA's websites, a screen reader testing tool, and these FAQs. They exist to check ICJIA's websites and files against WCAG 2.1 Level AA, and to make the work open enough that anyone can see what was checked and what was found.
+**Quick answer:** Eight, all built at ICJIA over the past year by its web developer, Christopher Schweda. Four are for everyone: a file checker, a list of every file on ICJIA's websites, a screen reader testing tool, and these FAQs. Four more are for the web developers who build and test the sites. They exist to check ICJIA's websites and files against WCAG 2.1 Level AA, and to make the work open enough that anyone can see what was checked and what was found.
 
 | Tool | What it does | Who can use it |
 | --- | --- | --- |
@@ -177,6 +177,17 @@ Here's why this FAQ is worth your time:
 | <a href="https://fleet.icjia.app" target="_blank" rel="noopener noreferrer">fleet.icjia.app</a> (fleet audit) | Lists every file on ICJIA's websites and shows which documents may need accessibility work | ICJIA staff (password) |
 | <a href="https://voicecap.icjia.app/" target="_blank" rel="noopener noreferrer">voicecap</a> (screen reader testing) | Has the NVDA screen reader read each page of a website and saves what it says | Anyone (free, open source) |
 | These FAQs | Explain the rules in plain language, with links to the official sources | Anyone |
+
+**For web developers.** Four command-line tools, used while a site is being built and before each release:
+
+| Tool | What it does | Who can use it |
+| --- | --- | --- |
+| <a href="https://github.com/ICJIA/axecap-mcp" target="_blank" rel="noopener noreferrer">axecap</a> | Runs the axe-core accessibility checks on a web page at WCAG Level A, AA, or AAA and lists each element that fails | Web developers (free, open source) |
+| <a href="https://github.com/ICJIA/lightcap-mcp" target="_blank" rel="noopener noreferrer">lightcap</a> | Runs Google's Lighthouse audit on a web page: accessibility, performance, best practices, and search | Web developers (free, open source) |
+| <a href="https://github.com/ICJIA/contrastcap-mcp" target="_blank" rel="noopener noreferrer">contrastcap</a> | Measures the color contrast of text as it is actually drawn on the page, to settle the cases other checkers mark "needs review", and suggests a color that passes | Web developers (free, open source) |
+| <a href="https://github.com/ICJIA/viewcap-mcp" target="_blank" rel="noopener noreferrer">viewcap</a> | Takes screenshots of a web page at set screen sizes, such as desktop and phone, to check the layout and keep a record | Web developers (free, open source) |
+
+Each name links to the tool's code and instructions on GitHub. To get set up with these four, ask ICJIA's IDS Unit.
 
 **Where to start with each:**
 
@@ -192,7 +203,7 @@ Here's why this FAQ is worth your time:
 
 So ICJIA built its own tools to fill those gaps. They add to SiteImprove. They do not replace it.
 
-**Why ICJIA built them:** the goal is that ICJIA's websites and files meet WCAG 2.1 Level AA, and that the process is transparent. Each tool shows its work: the file checker lists every problem it found, the fleet audit gives each unit its own file list, voicecap keeps a dated record of what the screen reader said, and these FAQs link every claim to its source.
+**Why ICJIA built them:** the goal is that ICJIA's websites and files meet WCAG 2.1 Level AA, and that the process is transparent. Each tool shows its work: axecap, lightcap, and contrastcap list every failing element on a page, the file checker lists every problem it found, the fleet audit gives each unit its own file list, voicecap keeps a dated record of what the screen reader said, and these FAQs link every claim to its source.
 
 **What the tools don't do:** they find problems and keep records. People still make the decisions and do the fixing. A clean result from a tool is not a statement that a page or file is compliant.
 

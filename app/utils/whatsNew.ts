@@ -55,7 +55,7 @@ export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
       "Archiving: marking a file \"archive\" in a spreadsheet does not archive it. The rule's four tests, and the website work behind them.",
       "Web page instead of a PDF: allowed when the page replaces the PDF, but a web page carries the content, not the layout, and someone has to build it.",
       "Requests: when a person asks for a document in a form they can use, the agency has to provide it promptly. That duty applies today, even to files an exception covers.",
-      "ICJIA's tools in one place: the file checker, the fleet audit, voicecap, and these FAQs, with what each one does and who can use it.",
+      "ICJIA's tools in one place: the file checker, the fleet audit, voicecap, these FAQs, and four testing tools for web developers (axecap, lightcap, contrastcap, viewcap), with what each one does and who can use it.",
       "For ICJIA staff: three questions about the fleet audit, the list of every file on ICJIA's websites, and how to review your own site's list.",
       "Also new: undue burden (who decides, and what it takes), grantees and subrecipients, fillable forms and grant applications, live captions for meetings and webinars, accessibility statements, and ICJIA's free file checker.",
     ],

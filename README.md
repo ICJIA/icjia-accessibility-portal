@@ -2,7 +2,7 @@
 
 # ICJIA Accessibility Portal
 
-[![Version 1.9.0](https://img.shields.io/badge/Version-1.9.0-blue)](CHANGELOG.md)
+[![Version 1.9.1](https://img.shields.io/badge/Version-1.9.1-blue)](CHANGELOG.md)
 [![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA-green)](https://www.w3.org/WAI/WCAG21/quickref/)
 [![Nuxt 4](https://img.shields.io/badge/Nuxt-4.6.4+-00DC82)](https://nuxt.com)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5.45+-42b883)](https://vuejs.org)
@@ -1066,7 +1066,7 @@ See [CHANGELOG.md](CHANGELOG.md) for a complete history of all releases, milesto
 
 ### Recent Updates (November–December 2026)
 
-- **v1.9.0 — four questions about ICJIA's tools** (2026-12-05): one near the top listing the tools ICJIA built for staff (file checker, fleet audit, voicecap, these FAQs); fleet.icjia.app, ICJIA's list of every file on its websites; how a unit reviews its own site's file list (archive, remediate, or as-is); and how the fleet audit, the file checker, and SiteImprove differ. 108 questions in all
+- **v1.9.0 — four questions about ICJIA's tools** (2026-12-05): one near the top listing the tools ICJIA built for staff (file checker, fleet audit, voicecap, these FAQs, and, since v1.9.1, the developer tools axecap, lightcap, contrastcap, and viewcap); fleet.icjia.app, ICJIA's list of every file on its websites; how a unit reviews its own site's file list (archive, remediate, or as-is); and how the fleet audit, the file checker, and SiteImprove differ. 108 questions in all
 - **v1.8.1 — the print page works without scripts** (2026-12-05): `/faqs-print` is rendered on the server, so the whole FAQ is in the page before any script runs; four comparison tables get a label in their blank top-left header cell
 - **v1.8.0 — ten new questions** (2026-12-05): what to do with an old PDF (remove, fix, leave, or archive, and who does the work for each), what archiving takes on the website, posting a web page instead of a PDF, fillable forms and grant applications, requests for a document in an accessible format, undue burden, grantees and subrecipients, live captions for meetings and webinars, accessibility statements, and a short pointer to ICJIA's file checker. 104 questions in all. The download dialog's chat-tool tips are removed
 - **v1.7.0 — a hostile review, in two rounds, of the FAQ, the trust page, and the code** (2026-12-05): ten review passes with the goal of finding fault, not confirming, then six more set on the first round's fixes, every built page, and the downloads. 78 answers changed (overstatements cut back to what the rules say, two partial quotes completed, new court filings and three missing WCAG criteria added, links named instead of shown as web addresses, and advice that a decision about a file is two jobs: the file and the website). The `/trust` page was wrong about itself and is corrected: 94 questions, not 120; 411 links to official sources, not 430 (Section 504 links are no longer counted). Code: search results are real links with an announced count, a two-letter search finds the abbreviation and not those letters inside other words, links that open a new tab say so, the countdown is no longer a per-second live region, the download dialog is a real list that returns focus, navigation sits in landmarks at every width, and the three downloads no longer break lists, code samples, or web addresses and contain no Word field codes
@@ -1179,7 +1179,7 @@ See [CHANGELOG.md](CHANGELOG.md) for a complete history of all releases, milesto
 
 ### Version Information
 
-**Version**: 1.9.0
+**Version**: 1.9.1
 **Last Updated**: December 5, 2026
 
 **Core Dependencies**:
