@@ -6,6 +6,13 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.9.2] - 2026-12-05
+
+### Changed
+
+- **The tools answer says what the four developer tools are**: each works as a command-line (CLI) tool and as an MCP tool, built for AI models such as Claude and Codex to run.
+- **The SiteImprove note names the two features that are not turned on in DoIT's version**: remediation for PDFs, and running SiteImprove inside a site's build process.
+
 ## [1.9.1] - 2026-12-05
 
 ### Changed

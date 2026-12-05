@@ -2,7 +2,7 @@
 
 # ICJIA Accessibility Portal
 
-[![Version 1.9.1](https://img.shields.io/badge/Version-1.9.1-blue)](CHANGELOG.md)
+[![Version 1.9.2](https://img.shields.io/badge/Version-1.9.2-blue)](CHANGELOG.md)
 [![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA-green)](https://www.w3.org/WAI/WCAG21/quickref/)
 [![Nuxt 4](https://img.shields.io/badge/Nuxt-4.6.4+-00DC82)](https://nuxt.com)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5.45+-42b883)](https://vuejs.org)
@@ -1179,7 +1179,7 @@ See [CHANGELOG.md](CHANGELOG.md) for a complete history of all releases, milesto
 
 ### Version Information
 
-**Version**: 1.9.1
+**Version**: 1.9.2
 **Last Updated**: December 5, 2026
 
 **Core Dependencies**:

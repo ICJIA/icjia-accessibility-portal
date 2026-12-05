@@ -178,7 +178,7 @@ Here's why this FAQ is worth your time:
 | <a href="https://voicecap.icjia.app/" target="_blank" rel="noopener noreferrer">voicecap</a> (screen reader testing) | Has the NVDA screen reader read each page of a website and saves what it says | Anyone (free, open source) |
 | These FAQs | Explain the rules in plain language, with links to the official sources | Anyone |
 
-**For web developers.** Four command-line tools, used while a site is being built and before each release:
+**For web developers.** Four tools used while a site is being built and before each release. Each one works two ways: as a command-line (CLI) tool a developer runs directly, and as an MCP tool, which is a tool built for AI models such as Claude and Codex to run while they help write and test code:
 
 | Tool | What it does | Who can use it |
 | --- | --- | --- |
@@ -199,7 +199,7 @@ Each name links to the tool's code and instructions on GitHub. To get set up wit
 **What about SiteImprove?** ICJIA uses it too. SiteImprove is the accessibility scanner the Illinois Department of Innovation & Technology (DoIT) licenses for state agencies, and it checks web pages. Two things limit what it covers for ICJIA:
 
 - **ICJIA is not a DoIT agency.** ICJIA builds and runs its own websites, so the work of making them accessible is ICJIA's to do.
-- **DoIT's version of SiteImprove does not include every add-on.** DoIT chose not to turn on several that ICJIA needs, including the remediation tools and the tools that check a site while it is being built.
+- **Two features ICJIA needs are not turned on in DoIT's version of SiteImprove.** One is remediation for PDFs, which is the most useful feature for the document work. The other is the ability to run SiteImprove inside a site's build process, so that problems are caught before a page is published.
 
 So ICJIA built its own tools to fill those gaps. They add to SiteImprove. They do not replace it.
 
