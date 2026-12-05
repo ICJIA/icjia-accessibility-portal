@@ -332,5 +332,5 @@ Every red/blue team security audit is listed in the README's **Security Audits**
 - **WCAG Compliance**: 100% (0 violations)
 - **Test Coverage**: 256/256 tests passing across 15 files (unit + Nuxt)
 - **Node Version**: 22.23.4
-- **Last Major Update**: December 2026 (v1.8.0, ten new questions; v1.7.0, hostile review of the FAQ, the trust page's claims, and the site's code)
+- **Last Major Update**: December 2026 (v1.9.0, four questions about ICJIA's tools; v1.8.0, ten new questions; v1.7.0, hostile review of the FAQ, the trust page's claims, and the site's code)
 - **Deadline**: April 26, 2027

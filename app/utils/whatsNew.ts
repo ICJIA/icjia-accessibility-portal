@@ -47,14 +47,16 @@ export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
     id: "2026-12-05-new-questions",
     date: "2026-12-05",
     badge: "New",
-    title: "Ten new questions: old files, archiving, requests, and who does the work",
+    title: "Fourteen new questions: old files, archiving, requests, and who does the work",
     summary:
-      "Ten new questions cover what to do with an old PDF, what archiving really takes on the website, and what to do when someone asks for a document they can use. Several start from the same fact: the work is limited by staff time, not by what is technically possible.",
+      "Fourteen new questions cover what to do with an old PDF, what archiving really takes on the website, and what to do when someone asks for a document they can use. Several start from the same fact: the work is limited by staff time, not by what is technically possible.",
     details: [
       "Old files: a four-question path to remove, fix, leave, or archive a file, and a table of who has to do the work for each choice.",
       "Archiving: marking a file \"archive\" in a spreadsheet does not archive it. The rule's four tests, and the website work behind them.",
       "Web page instead of a PDF: allowed when the page replaces the PDF, but a web page carries the content, not the layout, and someone has to build it.",
       "Requests: when a person asks for a document in a form they can use, the agency has to provide it promptly. That duty applies today, even to files an exception covers.",
+      "ICJIA's tools in one place: the file checker, the fleet audit, voicecap, and these FAQs, with what each one does and who can use it.",
+      "For ICJIA staff: three questions about the fleet audit, the list of every file on ICJIA's websites, and how to review your own site's list.",
       "Also new: undue burden (who decides, and what it takes), grantees and subrecipients, fillable forms and grant applications, live captions for meetings and webinars, accessibility statements, and ICJIA's free file checker.",
     ],
     links: [

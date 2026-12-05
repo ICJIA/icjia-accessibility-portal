@@ -6,6 +6,22 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.9.0] - 2026-12-05
+
+### Added — four questions about ICJIA's tools (108 questions in all)
+
+- **What accessibility tools does ICJIA provide to its staff?** Near the top, in "Understanding Accessibility": the file checker, the fleet audit, voicecap, and these FAQs in one table, why ICJIA built them, what they don't do, an invitation to tell the IDS Unit what else staff need, and why ICJIA built its own tools alongside SiteImprove: ICJIA is not a DoIT agency, and DoIT's version of SiteImprove does not include the remediation and build-time add-ons.
+
+Three more about the fleet audit:
+
+In "ICJIA-Specific Information", each marked "New" with a Keyword Index entry. The descriptions follow the fleet audit's own home page and Help page. The site is for ICJIA staff and password-protected; the FAQ says to ask ICJIA's IT department for access and does not give the password or any of the audit's counts.
+
+- **Is there a list of every file on ICJIA's websites?** Yes: fleet.icjia.app. What it gives you, and how to read its numbers (a snapshot; "may need audit" is not "fails").
+- **How do I review my site's file list in the fleet audit?** The five steps and the three decisions (archive, remediate, as-is). Notes that the fleet audit's "archive" means taking the file off the website, which is not the federal rule's "archived web content", and that a decision in the Notes column is the start of the work.
+- **What is the difference between fleet.icjia.app, audit.icjia.app, and SiteImprove?** A short table.
+
+The old-PDF answer now points to the fleet audit. The What's New entry of the same date now says fourteen questions.
+
 ## [1.8.1] - 2026-12-05
 
 ### Fixed

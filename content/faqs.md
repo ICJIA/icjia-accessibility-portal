@@ -165,6 +165,39 @@ Here's why this FAQ is worth your time:
 
 ---
 
+### What accessibility tools does ICJIA provide to its staff?
+
+{new:2026-12-05}
+
+**Quick answer:** Four, all built by ICJIA over the past year: a file checker, a list of every file on ICJIA's websites, a screen reader testing tool, and these FAQs. They exist to check ICJIA's websites and files against WCAG 2.1 Level AA, and to make the work open enough that anyone can see what was checked and what was found.
+
+| Tool | What it does | Who can use it |
+| --- | --- | --- |
+| <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a> (file checker) | Checks a PDF, Word, PowerPoint, or Excel file and lists what to fix | Anyone |
+| <a href="https://fleet.icjia.app" target="_blank" rel="noopener noreferrer">fleet.icjia.app</a> (fleet audit) | Lists every file on ICJIA's websites and shows which documents may need accessibility work | ICJIA staff (password) |
+| <a href="https://voicecap.icjia.app/" target="_blank" rel="noopener noreferrer">voicecap</a> (screen reader testing) | Has the NVDA screen reader read each page of a website and saves what it says | Anyone (free, open source) |
+| These FAQs | Explain the rules in plain language, with links to the official sources | Anyone |
+
+**Where to start with each:**
+
+- **Checking a file:** [Is there a tool that can check my files for accessibility problems?](#content-accessibility-documents-pdfs-presentations-is-there-a-tool-that-can-check-my-files-for-accessibility-problems)
+- **Finding your site's files:** [Is there a list of every file on ICJIA's websites?](#icjia-specific-information-is-there-a-list-of-every-file-on-icjia-s-websites)
+- **Hearing what a screen reader user hears:** [What is voicecap, and why did ICJIA build it?](#screen-reader-testing-voicecap-what-is-voicecap-and-why-did-icjia-build-it)
+- **Checking these FAQs themselves:** [Why should I trust this FAQ if it wasn't created by agency leadership or official accessibility experts?](#understanding-accessibility-why-should-i-trust-this-faq-if-it-wasn-t-created-by-agency-leadership-or-official-accessibility-experts)
+
+**What about SiteImprove?** ICJIA uses it too. SiteImprove is the accessibility scanner the Illinois Department of Innovation & Technology (DoIT) licenses for state agencies, and it checks web pages. Two things limit what it covers for ICJIA:
+
+- **ICJIA is not a DoIT agency.** ICJIA builds and runs its own websites, so the work of making them accessible is ICJIA's to do.
+- **DoIT's version of SiteImprove does not include every add-on.** DoIT chose not to turn on several that ICJIA needs, including the remediation tools and the tools that check a site while it is being built.
+
+So ICJIA built its own tools to fill those gaps. They add to SiteImprove. They do not replace it.
+
+**Why ICJIA built them:** the goal is that ICJIA's websites and files meet WCAG 2.1 Level AA, and that the process is transparent. Each tool shows its work: the file checker lists every problem it found, the fleet audit gives each unit its own file list, voicecap keeps a dated record of what the screen reader said, and these FAQs link every claim to its source.
+
+**What the tools don't do:** they find problems and keep records. People still make the decisions and do the fixing. A clean result from a tool is not a statement that a page or file is compliant.
+
+**Need a tool that isn't here?** Tell ICJIA's IDS Unit. If staff need something else to do this work, IDS wants to know.
+
 ### I'm already busy. Why should accessibility be a priority when I have other responsibilities?
 
 {updated:2026-12-05}
@@ -3671,6 +3704,7 @@ Web staff time is usually the scarcest, because the same people are making the w
 **Practical tips (advice, not a rule):**
 
 - Run the file through <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a> first. A file that is nearly clean may be quicker to fix than to argue about.
+- At ICJIA, your site's full file list is in the fleet audit. See [Is there a list of every file on ICJIA's websites?](#icjia-specific-information-is-there-a-list-of-every-file-on-icjia-s-websites)
 - Write down which pile each file went into, and why. For the full rules and DOJ's own examples, see [Are there exceptions to the April 2027 deadline? What qualifies?](#state-agency-applicability-are-there-exceptions-to-the-april-2027-deadline-what-qualifies)
 - Whether a particular file qualifies for an exception is a legal question. When the stakes are high, ask legal counsel.
 
@@ -5120,6 +5154,76 @@ Under ADA Title II, individuals may file complaints with the U.S. Department of 
 
 **Who to contact:** Formal complaints of disability discrimination go to ICJIA's EEO Officer under Part 150. To report an accessibility barrier, or for accessibility questions, contact **ICJIA's IT department**.
 
+
+### Is there a list of every file on ICJIA's websites?
+
+{new:2026-12-05}
+
+**Quick answer:** Yes: <a href="https://fleet.icjia.app" target="_blank" rel="noopener noreferrer">fleet.icjia.app</a>, ICJIA's fleet audit. In its own words, it is "a complete scan of every file on ICJIA's 11 sites: what each site publishes, which documents may need accessibility work, and a 30-second answer to 'how big is the job right now?'" It is for ICJIA staff and is password-protected. Ask ICJIA's IT department for access.
+
+**What you get:**
+
+- **One card for each website**, showing how many files the site publishes and how many may need accessibility work.
+- **A file list for each site**: an Excel workbook with one row for every PDF, Word, Excel, and PowerPoint file. Each row gives the file's name, a link to the file, the page it appears on, and an accessibility score from 0 to 100.
+- **A fleet total**: the number of files that may need work across all the sites, with an estimate of how many document pages that is.
+
+**How to read the numbers:**
+
+- **They are a snapshot.** The counts change whenever staff remove, replace, or publish files. The fleet audit itself calls its totals a potential workload, "not a fixed commitment." Re-run it before setting a scope or a budget.
+- **"May need audit" is not "fails."** It means the file is a PDF or Office document that someone still has to look at. Some will be fine as they are, and some will be covered by an exception.
+- **A score is a tool's reading.** A high score means the checks a tool can run came back clean. A person still has to judge things like alt text and reading order.
+
+**What it does not do:** it does not fix files, and it does not decide what happens to them. That is the review each unit does for its own site. See [How do I review my site's file list in the fleet audit?](#icjia-specific-information-how-do-i-review-my-site-s-file-list-in-the-fleet-audit)
+
+### How do I review my site's file list in the fleet audit?
+
+{new:2026-12-05}
+
+**Quick answer:** Download your site's file list from <a href="https://fleet.icjia.app" target="_blank" rel="noopener noreferrer">fleet.icjia.app</a>, open each file and the page it sits on, write one of three decisions in the Notes column (archive, remediate, or as-is), and email the workbook back. The fleet audit's own Help page walks through it in five steps and says it takes about ten minutes to start.
+
+**The five steps, from the fleet audit's Help page:**
+
+1. **Find your website.** Each ICJIA site has a card on the home page.
+2. **Download the file list.** It is an Excel workbook that saves to your Downloads folder. Excel, Numbers, and Google Sheets all open it.
+3. **See what is in it.** There is one tab for each kind of file. Five columns matter: File name, Public URL, Page References, Score, and Notes.
+4. **Decide on each file.** Open the file, open the page that links to it, and write your decision in the Notes column.
+5. **Send it back.** Email the workbook itself to the address on the Help page. A partly finished list is still worth sending.
+
+**The three decisions:**
+
+| Write this | It means | Choose it when |
+| --- | --- | --- |
+| **archive** | Take the file off the website | A newer version replaced it, the event has passed, or no page links to it any more |
+| **remediate** | Keep it, and it needs fixing | People still use it and its score is low (under about 70), or you are not sure |
+| **as-is** | Keep it, and leave it alone | It is already accessible, or it is a record that cannot be altered, such as a signed order |
+
+**If you are not sure, write "remediate."** It means someone will look at the file properly.
+
+**Two things to know before you start:**
+
+- **"Archive" means something different here.** In the fleet audit, "archive" means the file comes off the website and is kept under the State's records rules. That is what this FAQ calls *removing* a file. It is not the "archived web content" exception in the federal rule, which keeps the file on the site in a labeled archive area. See [What does archiving a file actually involve on the website?](#content-accessibility-documents-pdfs-presentations-what-does-archiving-a-file-actually-involve-on-the-website)
+- **Your decision is the start of the work, not the end.** Every "archive" is a file web staff have to take down and links they have to fix. Every "remediate" is a file someone has to repair and web staff have to replace. The Notes column records what was decided. It does not do any of it. See [What do I do with an old PDF: fix it, remove it, archive it, or leave it?](#content-accessibility-documents-pdfs-presentations-what-do-i-do-with-an-old-pdf-fix-it-remove-it-archive-it-or-leave-it)
+
+**Nothing you type is saved on the fleet site.** The workbook on your computer is the only copy of your decisions, so save as you go.
+
+### What is the difference between fleet.icjia.app, audit.icjia.app, and SiteImprove?
+
+{new:2026-12-05}
+
+**Quick answer:** They answer different questions. The fleet audit lists every file on ICJIA's sites, audit.icjia.app checks one file at a time, and SiteImprove scans web pages. None of them replaces the others.
+
+| Tool | What it looks at | Use it to |
+| --- | --- | --- |
+| <a href="https://fleet.icjia.app" target="_blank" rel="noopener noreferrer">fleet.icjia.app</a> | Every file each ICJIA site publishes | See how many documents a site has, which may need work, and get the list to decide from |
+| <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a> | The file you give it | Check a document before you publish it, or confirm a fix worked |
+| SiteImprove (licensed by DoIT) | Web pages | Find problems in the pages themselves |
+
+**How they fit together:** the fleet audit tells you which files to look at. The file checker tells you what is wrong with one of them. SiteImprove covers the pages that link to them. For the file checker, see [Is there a tool that can check my files for accessibility problems?](#content-accessibility-documents-pdfs-presentations-is-there-a-tool-that-can-check-my-files-for-accessibility-problems)
+
+**Who can use them:** the file checker is open to anyone. The fleet audit is for ICJIA staff and needs a password. SiteImprove needs an account.
+
+**Why ICJIA has its own tools as well as SiteImprove:** see [What accessibility tools does ICJIA provide to its staff?](#understanding-accessibility-what-accessibility-tools-does-icjia-provide-to-its-staff)
+
 ---
 
 ## Getting Help
@@ -5358,6 +5462,10 @@ Here are plain-language definitions of common accessibility terms used throughou
 - [Is there a tool that can check my files for accessibility problems?](#content-accessibility-documents-pdfs-presentations-is-there-a-tool-that-can-check-my-files-for-accessibility-problems)
 - [What do I do with an old PDF: fix it, remove it, archive it, or leave it?](#content-accessibility-documents-pdfs-presentations-what-do-i-do-with-an-old-pdf-fix-it-remove-it-archive-it-or-leave-it)
 - [What does archiving a file actually involve on the website?](#content-accessibility-documents-pdfs-presentations-what-does-archiving-a-file-actually-involve-on-the-website)
+- [What accessibility tools does ICJIA provide to its staff?](#understanding-accessibility-what-accessibility-tools-does-icjia-provide-to-its-staff)
+- [Is there a list of every file on ICJIA's websites?](#icjia-specific-information-is-there-a-list-of-every-file-on-icjia-s-websites)
+- [How do I review my site's file list in the fleet audit?](#icjia-specific-information-how-do-i-review-my-site-s-file-list-in-the-fleet-audit)
+- [What is the difference between fleet.icjia.app, audit.icjia.app, and SiteImprove?](#icjia-specific-information-what-is-the-difference-between-fleet-icjia-app-audit-icjia-app-and-siteimprove)
 - [Can we post an accessible web page instead of fixing the PDF?](#content-accessibility-documents-pdfs-presentations-can-we-post-an-accessible-web-page-instead-of-fixing-the-pdf)
 - [Do fillable forms and grant applications need to be accessible?](#content-accessibility-documents-pdfs-presentations-do-fillable-forms-and-grant-applications-need-to-be-accessible)
 
