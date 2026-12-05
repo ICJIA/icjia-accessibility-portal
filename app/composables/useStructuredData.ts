@@ -87,7 +87,9 @@ export function useFAQStructuredData(faqs: FAQItem[]) {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map(faq => ({
+    // Only real questions: checklists, glossary groups and index lists are
+    // entries in the FAQ, not questions with an answer.
+    mainEntity: faqs.filter(faq => faq.question.trim().endsWith('?')).map(faq => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {

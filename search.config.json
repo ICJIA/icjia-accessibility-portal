@@ -23,7 +23,7 @@
     "includeMatches": true,
     "threshold": 0.25,
     "distance": 100,
-    "minMatchCharLength": 3,
+    "minMatchCharLength": 2,
     "ignoreLocation": true,
     "findAllMatches": false,
     "useExtendedSearch": false,

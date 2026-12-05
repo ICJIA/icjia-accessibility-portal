@@ -1,11 +1,11 @@
 ---
 title: Frequently Asked Questions
 description: Common questions about accessibility
-lastUpdated: 2026-11-25
-lastReviewed: 2026-11-25
+lastUpdated: 2026-12-05
+lastReviewed: 2026-12-05
 disclaimer:
   - label: "Created by"
-    text: "These FAQs were created by **ICJIA's IDS Unit** as a best-effort translation of new ADA guidelines into practical guidance. **Christopher Schweda** (<a href='mailto:christopher.schweda@illinois.gov'>christopher.schweda@illinois.gov</a>) created the FAQs and maintains, updates, and reviews them."
+    text: "These FAQs were created by **ICJIA's IDS Unit** as a best-effort explanation of the ADA Title II web rule and Illinois's IITAA standards in practical terms. **Christopher Schweda** (<a href='mailto:christopher.schweda@illinois.gov'>christopher.schweda@illinois.gov</a>) created the FAQs and maintains, updates, and reviews them."
   - label: "Corrections"
     text: "We make mistakes. We welcome feedback. If you find any incorrect or incomplete information, **please contact ICJIA's IDS Unit** with specific corrections."
   - label: "Not legal advice"
@@ -23,45 +23,45 @@ A practical guide to common accessibility questions for staff at Illinois state 
 > - **Start here (role-based checklist):** [Quick Reference: Critical Actions By Role](#quick-reference-critical-actions-by-role)
 > - **Jump to your role:** [Content creators](#quick-reference-critical-actions-by-role-for-content-creators) · [Web developers](#quick-reference-critical-actions-by-role-for-web-developers) · [Managers](#quick-reference-critical-actions-by-role-for-managers) · [Executive staff](#getting-started-i-m-on-executive-staff-where-do-i-start)
 > - **New to accessibility jargon?** See the [Glossary](#glossary) for plain-language definitions
-> - **Need a real person?** For ICJIA questions, contact the IT department. For IITAA + ADA Title II questions, contact Illinois DoIT: `DoIT.Accessibility@Illinois.gov`
+> - **Need to talk to someone?** For ICJIA questions, contact the IT department. For IITAA + ADA Title II questions, contact Illinois DoIT: `DoIT.Accessibility@Illinois.gov`
 >
-> **ICJIA Contact Note (November 25, 2026):** No agency accessibility coordinator has been designated yet. This FAQ will be updated with coordinator contact information when available. In the meantime, contact **ICJIA's IT department** with specific accessibility questions or concerns.
+> **ICJIA Contact Note (December 5, 2026):** No agency accessibility coordinator has been designated yet. This FAQ will be updated with coordinator contact information when available. In the meantime, contact **ICJIA's IT department** with specific accessibility questions or concerns.
 >
-> **Note (scope):** This FAQ is practical guidance for ICJIA staff and partners. It's not legal advice. For official interpretations and agency-specific direction, consult Illinois DoIT guidance and your agency's legal/compliance leadership.
+> **Note (scope):** This FAQ is practical guidance, written for ICJIA staff and useful to other Illinois state agencies. It's not legal advice. For official interpretations and agency-specific direction, consult Illinois DoIT guidance and your agency's legal/compliance leadership.
 
-> **🔧 Work in progress — disagreement is welcome.** This FAQ is built and maintained by **ICJIA's IDS Unit** — by an IT staff member who has cared about and been working on accessibility for years, not by lawyers and not by a designated accessibility officer (ICJIA hasn't named one yet). The legal claims here are backed by **direct quotes from the actual rules** (with links to primary sources), but the framing, examples, and choice of words are one IT person's read on what those rules mean for everyday agency work — passionate but not authoritative. **If something here reads wrong, sounds off, or you just disagree — that's fine, and welcome.** Email **ICJIA's IDS Unit** with the question, the section, and what you think would be more accurate or clearer. Corrections ship promptly. Pretending I had it perfect the first time would be worse than getting feedback now.
+> **Corrections welcome.** This FAQ is written and maintained by one IT staff member in **ICJIA's IDS Unit**, not by attorneys and not by a designated accessibility coordinator (ICJIA hasn't designated one yet). Many of the legal statements quote the rules directly, and most of the rest cite or link to the primary source. The explanations, examples, and practical advice are the author's reading of what those rules mean for everyday agency work. If something is wrong, unclear, or goes further than its source, email **ICJIA's IDS Unit** with the question and what would be more accurate.
 
 ## Quick Start (Read this first)
 
 ### Executive summary: what you need to know right now
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Feeling overwhelmed? Start here.** You don't need to understand everything to begin making progress.
 
-_Last updated: November 25, 2026 · Last reviewed: November 25, 2026_
+_Last updated: December 5, 2026 · Last reviewed: December 5, 2026_
 
-> **⚠️ Deadline extended (April 20, 2026):** The U.S. Department of Justice has published an <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">Interim Final Rule</a> extending the ADA Title II web accessibility compliance date by one year — from **April 24, 2026** to **April 26, 2027** (for public entities with a total population of 50,000 or more, which includes every Illinois state agency). Smaller jurisdictions (under 50,000) and special district governments have until **April 26, 2028**. The technical standard (WCAG 2.1 Level AA) is unchanged; only the compliance date has moved. **The extra year is for implementation, not delay** — agencies that are already planning or remediating should continue. **Status (November 25, 2026):** the extension is being challenged in federal court (_National Federation of the Blind v. DOJ_, filed May 2026, asking the court to restore the original deadlines; the NFB asked the court for summary judgment on September 28, 2026), and DOJ has neither finalized nor revised its interim rule. No ruling has been issued and the extended dates remain in effect while the case proceeds — but plan as if the clock could tighten.
+> **Deadline extended (April 20, 2026):** The U.S. Department of Justice has published an <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">Interim Final Rule</a> extending the ADA Title II web accessibility compliance date by one year — from **April 24, 2026** to **April 26, 2027** (for public entities with a total population of 50,000 or more, which includes every Illinois state agency). Smaller jurisdictions (under 50,000) and special district governments have until **April 26, 2028**. The technical standard (WCAG 2.1 Level AA) is unchanged; only the compliance date has moved. **The extra year is for implementation, not delay** — agencies that are already planning or remediating should continue. **Status (December 5, 2026):** the extension is being challenged in federal court (_National Federation of the Blind v. DOJ_, filed May 2026, asking the court to restore the original deadlines; the NFB asked the court for summary judgment on September 28, 2026), and DOJ has neither finalized nor revised its interim rule. No ruling has been issued and the extended dates remain in effect while the case proceeds — but plan as if the clock could tighten.
 
 **What you need to know right now:**
 
 1. **The deadline is real:** April 26, 2027 (extended one year from April 24, 2026). Illinois state agencies are required to make their digital content accessible to people with disabilities — websites, documents, PDFs, videos, social media, and mobile apps — with a few narrow exceptions (see [Are there exceptions to the April 2027 deadline? What qualifies?](#state-agency-applicability-are-there-exceptions-to-the-april-2027-deadline-what-qualifies)).
 
 2. **Two laws require this:**
-   - **Illinois law:** The <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois Information Technology Accessibility Act (IITAA)</a> has required accessible digital content for state agencies since 2008. The current <a href="https://doit.illinois.gov/doit-news/accessibility-news/iitaa-2-1-update.html" target="_blank" rel="noopener noreferrer">IITAA 2.1 standards</a> (effective June 24, 2024) require WCAG 2.1 Level AA compliance.
-   - **Federal law:** The <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">ADA Title II Web Accessibility Rule</a> (published April 24, 2024) requires state and local governments to meet WCAG 2.1 Level AA — by April 26, 2027 for Illinois state agencies. See [What is the ADA Title II digital accessibility rule?](#compliance-requirements-iitaa-and-ada-title-ii-what-is-the-ada-title-ii-digital-accessibility-rule) for details.
+   - **Illinois law:** The <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois Information Technology Accessibility Act (IITAA)</a> has required accessible digital content for state agencies since 2008. The current <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-2-1-standards.html" target="_blank" rel="noopener noreferrer">IITAA 2.1 standards</a> (effective June 24, 2024) require WCAG 2.1 Level AA compliance.
+   - **Federal law:** The ADA Title II web accessibility rule (<a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">published April 24, 2024</a>; <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">DOJ fact sheet</a>) requires state and local governments to meet WCAG 2.1 Level AA — by April 26, 2027 for Illinois state agencies. See [What is the ADA Title II digital accessibility rule?](#compliance-requirements-iitaa-and-ada-title-ii-what-is-the-ada-title-ii-digital-accessibility-rule) for details.
 
-3. **This applies to your work:** If you create documents, websites, videos, social media posts, or procure digital tools — accessibility is part of your job now.
+3. **This applies to your work:** If you create documents, websites, videos, social media posts, or procure digital tools — accessibility applies to that work.
 
 4. **The standard is clear:** <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1" target="_blank" rel="noopener noreferrer">WCAG 2.1 Level AA</a> — think of it as a **compliance checklist for digital content**. In practice: proper headings, alt text on images, captions on videos, keyboard navigation, sufficient color contrast, and accessible forms.
 
 5. **Start small, start now:** You don't have to fix everything today. Focus on new content first, then prioritize high-traffic pages and critical services. Every small improvement counts.
 
-6. **Help is available:** This FAQ, your agency's accessibility coordinator (ICJIA hasn't designated one yet — contact ICJIA's IT department), <a href="https://doit.illinois.gov/initiatives/accessibility/guides.html" target="_blank" rel="noopener noreferrer">Illinois DoIT accessibility guides and training</a>, and free tools like <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">WAVE</a> and <a href="https://www.deque.com/axe/devtools/" target="_blank" rel="noopener noreferrer">axe DevTools</a> can guide you through the process.
+6. **Help is available:** This FAQ, your agency's accessibility coordinator (ICJIA hasn't designated one yet — contact ICJIA's IT department), <a href="https://doit.illinois.gov/initiatives/accessibility/guides.html" target="_blank" rel="noopener noreferrer">Illinois DoIT accessibility guides and training</a>, and free tools like <a href="https://www.deque.com/axe/devtools/" target="_blank" rel="noopener noreferrer">axe DevTools</a> and <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">WAVE</a> can guide you through the process.
 
 **More people need accessible content than you might expect:**
 
-- **In Illinois alone:** Approximately **2.3 million adults** — roughly 1 in 4 (23.7%, age-adjusted, 2022 data — the most recent CDC release) — have a disability that may affect how they access digital content, including mobility, cognitive, hearing, and vision impairments (see CDC’s Disability and Health Data System (DHDS): <a href="https://www.cdc.gov/dhds/about/index.html" target="_blank" rel="noopener noreferrer">About DHDS</a>).
+- **In Illinois alone:** Approximately **2.3 million adults** — roughly 1 in 4 (23.7%, age-adjusted, 2022 data — the most recent CDC release) — report a disability of some kind. Many of them, including people with vision, hearing, cognitive, and mobility disabilities, depend on accessible digital content. The figure is CDC's "any disability" estimate for Illinois, from its Disability and Health Data System (DHDS): <a href="https://www.cdc.gov/dhds/about/index.html" target="_blank" rel="noopener noreferrer">About DHDS</a>.
 - **Beyond Illinois:** ICJIA's research, publications, and resources reach a **national and global audience** — researchers, policymakers, criminal justice professionals, and the public. Accessibility isn't just a state compliance issue; it determines who can access your work worldwide.
 - **Temporary and situational disabilities count too:** A broken arm, recovery from surgery, bright sunlight on a screen, or aging-related vision changes — accessible content helps everyone at some point.
 
@@ -103,9 +103,9 @@ _Last updated: November 25, 2026 · Last reviewed: November 25, 2026_
 
 ### For Web Developers
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
-**What accessibility means for you:** You build the foundation that makes all digital content accessible or inaccessible. Semantic HTML, keyboard navigation, color contrast, and ARIA labels are core requirements under WCAG 2.1 AA — not optional extras. Your technical expertise directly determines whether people with disabilities can access government information and services.
+**What accessibility means for you:** You build the foundation that makes all digital content accessible or inaccessible. Semantic HTML, keyboard navigation, color contrast, and accessible names for controls are core requirements under WCAG 2.1 AA — not optional extras. Your technical expertise directly determines whether people with disabilities can access government information and services.
 
 | Action                             | Impact                                                                                                                                                                                                                       |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -119,6 +119,8 @@ _Last updated: November 25, 2026 · Last reviewed: November 25, 2026_
 
 ### For Managers
 
+{updated:2026-12-05}
+
 **What accessibility means for you:** You control the resources, time, and priorities that determine whether your team can create accessible content. Your decisions about training, tools, deadlines, and accountability directly impact your agency's legal compliance. You're responsible for ensuring your team has what they need to meet accessibility requirements.
 
 | Action                             | Impact                                 |
@@ -126,7 +128,7 @@ _Last updated: November 25, 2026 · Last reviewed: November 25, 2026_
 | 1. Inventory your public content   | Know the scope                         |
 | 2. Prioritize high-traffic content | Focus limited resources                |
 | 3. Allocate time for training      | Enable your team                       |
-| 4. Add accessibility to job duties | Set expectations                       |
+| 4. Make accessibility expectations clear | Set expectations                 |
 | 5. Document your remediation plan  | Demonstrate progress toward compliance |
 
 **Start here:** [I'm a manager. Where do I start?](#getting-started-i-m-a-manager-where-do-i-start)
@@ -135,9 +137,9 @@ _Last updated: November 25, 2026 · Last reviewed: November 25, 2026_
 
 ### Why should I trust this FAQ if it wasn't created by agency leadership or official accessibility experts?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
-**Quick answer:** This FAQ is based on official sources — Illinois DoIT guidance, federal ADA regulations, and W3C standards — not personal opinion. The content's authority comes from the sources it cites, not the person who compiled it.
+**Quick answer:** The rules this FAQ describes come from official sources — the IITAA, the federal ADA Title II rule, and WCAG 2.1 — and each is linked so you can check it. How those rules are explained, and the practical advice around them, is one IT staff member's reading. The authority is in the sources, not the person who compiled them.
 
 **Full explanation:**
 
@@ -145,27 +147,27 @@ This is a reasonable question. You may be wondering why guidance on an important
 
 Here's why this FAQ is worth your time:
 
-1. **The sources are authoritative, not the author:** Every major claim in this FAQ cites official sources — Illinois DoIT policies, the ADA Title II rule from the Federal Register, and W3C's WCAG standards. You can verify any information by checking the linked references.
+1. **The sources are authoritative, not the author:** The legal and technical claims in this FAQ are tied to official sources — the IITAA and Illinois DoIT's standards, the ADA Title II rule (28 CFR Part 35 and the Federal Register), and W3C's WCAG 2.1 — and most answers link straight to them. Statistics come from the organizations named beside them (CDC, BJS, WebAIM, Deque). Where an answer gives practical advice rather than a rule, there is no source to cite, and it is one person's judgment.
 
-2. **Accessibility guidance follows established standards:** Unlike areas where professional judgment varies widely, digital accessibility has clear, published standards (WCAG 2.1 Level AA). The requirements are the same whether explained by a web developer, a consultant, or the Department of Justice.
+2. **Accessibility guidance follows established standards:** Unlike areas where professional judgment varies widely, digital accessibility has clear, published standards (WCAG 2.1 Level AA). The text of the standard is the same whoever explains it; applying it to a particular page still takes judgment.
 
-3. **Web development has been doing this for years:** ICJIA's web development team has incorporated accessibility practices into website builds for years — semantic HTML, keyboard navigation, color contrast, alt text, and screen reader compatibility have been part of the work all along. What's changed isn't the practice; it's that the federal ADA Title II rule now sets a specific standard and deadline on top of what Illinois's IITAA has required since 2008. If anyone in this agency has hands-on experience with accessibility requirements, it's the people who've been implementing them in code.
+3. **Web development has been doing this for years:** ICJIA's web development team has incorporated accessibility practices into website builds for years — semantic HTML, keyboard navigation, color contrast, alt text, and screen reader compatibility have been part of the work all along. What's changed isn't the practice; it's that the federal ADA Title II rule now sets a specific standard and deadline on top of what Illinois's IITAA has required since 2008.
 
-4. **This fills a gap, not a role:** As of November 25, 2026, ICJIA has not yet designated an official accessibility coordinator. This FAQ exists because staff needed practical guidance now — not because anyone is claiming authority they don't have.
+4. **This fills a gap, not a role:** As of December 5, 2026, ICJIA has not yet designated an official accessibility coordinator. This FAQ exists because staff needed practical guidance now — not because anyone is claiming authority they don't have.
 
-5. **Feedback — and disagreement — is welcome:** If you find errors, outdated information, language that reads wrong, framing you don't agree with, or areas where this FAQ doesn't align with official guidance, please contact **ICJIA's IDS Unit** with specifics. Disagree with how something is phrased? Tell us. Think a section overstates the law? Tell us. The goal is accuracy and clarity, not protecting the author's prose. Corrections ship promptly.
+5. **Feedback — and disagreement — is welcome:** If you find errors, outdated information, language that reads wrong, framing you don't agree with, or areas where this FAQ doesn't align with official guidance, please contact **ICJIA's IDS Unit** with specifics. The goal is accuracy and clarity.
 
 6. **Check with official sources when stakes are high:** For legal interpretations, procurement decisions, or formal complaints, consult Illinois DoIT (`DoIT.Accessibility@Illinois.gov`) or ICJIA's legal counsel — not this FAQ.
 
 **Bottom line:** Use this FAQ as a practical starting point, but verify anything critical against the official sources it cites. The deadline is real regardless of who explains it to you.
 
-**See also:** [Why trust these FAQs?](/trust) — the three authorities every answer rests on, how many links go straight to them, and every full review, dated.
+**See also:** [Why trust these FAQs?](/trust) — the three authorities every sourced answer rests on, how many links go to them, and every full review, dated.
 
 ---
 
 ### I'm already busy. Why should accessibility be a priority when I have other responsibilities?
 
-{updated:2026-08-13}
+{updated:2026-12-05}
 
 **Quick answer:** Accessibility helps ensure that the people we serve can actually use the services and information we provide. For agencies committed to diversity, equity, inclusion, and accessibility (DEIA), accessible content is part of how we put those values into practice.
 
@@ -177,7 +179,7 @@ This is a fair question. Everyone has competing demands, and new requirements on
 
 When content is accessible, more people can use it. A properly structured PDF works for everyone, including someone using a screen reader. A captioned video serves people who are deaf or hard of hearing, but also people watching in a noisy environment or those who prefer reading along. Accessible design often benefits people beyond those with permanent disabilities.
 
-In Illinois alone, approximately 2.3 million adults — about 1 in 4 — have disabilities that may affect how they access digital content (according to CDC data). Nationally, that's more than 70 million adults. Accessible content simply means our work reaches more of the public we're here to serve.
+In Illinois alone, approximately 2.3 million adults — about 1 in 4 — report a disability of some kind (CDC, 2022 data). Nationally, that's more than 70 million adults. Accessible content simply means our work reaches more of the public we're here to serve.
 
 **2. Accessibility gives meaning to DEIA commitments.**
 
@@ -203,12 +205,12 @@ Accessible content tends to be better-organized, easier to navigate, and more us
 
 **6. Accessible content has few downsides — and a long list of upsides.**
 
-There's rarely a tradeoff here. Accessible content generally doesn't look worse, perform slower, or cost more to maintain. In fact, the opposite is true:
+There's rarely a tradeoff here. Accessible content doesn't have to look worse or load slower, and it brings practical benefits:
 
 - **Better SEO (Search Engine Optimization):** Search engines can't "see" images or understand poorly structured pages. The same practices that make content accessible — descriptive headings, alt text, semantic structure, transcripts — also help search engines index and rank your content. More accessible content means more people can *find* it in the first place.
 - **Wider reach:** Content that works for people with disabilities also works for people on slow connections, older devices, or non-standard browsers.
 - **Future-proofing:** Well-structured, semantic content adapts more easily to new technologies and platforms.
-- **Reduced legal risk:** Accessible content is compliant content — fewer complaints, fewer remediation emergencies.
+- **Reduced legal risk:** Content that meets WCAG 2.1 AA is what the rules ask for — fewer complaints, fewer remediation emergencies.
 
 Accessibility is one of the rare cases where doing the right thing also happens to be the practical thing. It's hard to find a case where inaccessible content is the better choice.
 
@@ -218,7 +220,7 @@ Accessibility work isn't about adding something extra — it's about building co
 
 **A note on these FAQs:**
 
-You may be wondering why guidance on this topic is coming from a web developer rather than agency leadership or legal counsel. Fair question — see [Why should I trust this FAQ if it wasn't created by agency leadership?](#understanding-accessibility-why-should-i-trust-this-faq-if-it-wasn-t-created-by-agency-leadership-or-official-accessibility-experts) for a detailed answer. In short: these FAQs aren't personal opinion — they're based on federal regulations (ADA Title II), state law (IITAA), and established standards (WCAG 2.1). The sources are cited throughout.
+You may be wondering why guidance on this topic is coming from a web developer rather than agency leadership or legal counsel. Fair question — see [Why should I trust this FAQ if it wasn't created by agency leadership?](#understanding-accessibility-why-should-i-trust-this-faq-if-it-wasn-t-created-by-agency-leadership-or-official-accessibility-experts) for a detailed answer. In short: the requirements described here come from federal regulations (ADA Title II), state law (IITAA), and a published standard (WCAG 2.1), which are cited throughout; the explanations are the author's.
 
 If something here is wrong or could be said better, feedback is welcome.
 
@@ -274,9 +276,9 @@ Digital accessibility means that websites, applications, documents, and other di
 
 ### How does digital accessibility and compliance fit into an agency's DEIA mission?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
-**Quick answer:** **Accessibility is the "A" in DEIA** — it's how we deliver **equitable access** to services and information by **removing systemic barriers** in our digital work. It's backed by **accountability** through enforceable law (IITAA + ADA Title II) and a **measurable standard** (**WCAG 2.1 Level AA**) with a compliance deadline.
+**Quick answer:** **Accessibility is the "A" in DEIA** — it's how we deliver **equitable access** to services and information by **removing systemic barriers** in our digital work. It's backed by **accountability** in law — Illinois's IITAA standards, which are mandatory for state agencies, and the federally enforceable ADA Title II rule — and a **measurable standard** (**WCAG 2.1 Level AA**) with a compliance deadline.
 
 **In practice:**
 
@@ -289,15 +291,15 @@ Digital accessibility means that websites, applications, documents, and other di
 For ICJIA, accessibility is not adjacent to the mission — it _is_ the mission, applied to the agency's own digital work.
 
 - **ICJIA exists to serve the criminal- and social-justice community** — crime victims and survivors, justice-involved individuals, researchers, practitioners, and policymakers. That is who ICJIA's websites, research, grant information, and victim resources are _for_.
-- **Disability is over-represented in exactly that community.** People with disabilities experience violent crime at almost four times the rate of people without disabilities (<a href="https://bjs.ojp.gov/library/publications/crime-against-persons-disabilities-2009-2019-statistical-tables" target="_blank" rel="noopener noreferrer">BJS, 2009–2019</a>), and an estimated 32% of prisoners and 40% of jail inmates report at least one disability — nearly 3 and more than 4 times the general-population rate (<a href="https://bjs.ojp.gov/library/publications/disabilities-among-prison-and-jail-inmates-2011-12" target="_blank" rel="noopener noreferrer">BJS, 2011–12</a>). An inaccessible ICJIA PDF or website does not exclude people in the abstract; it disproportionately excludes the population ICJIA exists to serve.
+- **Disability is over-represented in exactly that community.** People with disabilities experience violent crime at almost four times the rate of people without disabilities (2017–2019 figures; <a href="https://bjs.ojp.gov/library/publications/crime-against-persons-disabilities-2009-2019-statistical-tables" target="_blank" rel="noopener noreferrer">BJS, Crime Against Persons with Disabilities, 2009–2019</a>), and an estimated 32% of prisoners and 40% of jail inmates report at least one disability — nearly 3 and more than 4 times the general-population rate (<a href="https://bjs.ojp.gov/library/publications/disabilities-among-prison-and-jail-inmates-2011-12" target="_blank" rel="noopener noreferrer">BJS, 2011–12</a>). An inaccessible ICJIA PDF or website does not exclude people in the abstract; it disproportionately excludes the population ICJIA exists to serve.
 - **DEI in criminal and social justice means removing systemic barriers.** An inaccessible website, an untagged PDF, an uncaptioned video — those _are_ systemic barriers, sitting on the agency's own digital front door. Fixing them is the same equity work ICJIA's mission calls for, pointed inward.
 - **Equity is concrete here.** A survivor with a cognitive disability trying to find victim services; a researcher who is blind trying to use ICJIA data; a grant applicant with a motor disability trying to complete a form — accessibility determines whether ICJIA's work actually reaches them. Inaccessible content quietly narrows who the agency serves.
 
-So when accessibility is treated as "just compliance," it is being undersold. Compliance (IITAA + ADA Title II) is the floor and the enforcement mechanism — but the _reason_ it matters to ICJIA is that equitable access to justice information is the agency's purpose.
+So when accessibility is treated as "just compliance," it is being undersold. Compliance (IITAA + ADA Title II) is the legal floor — but the _reason_ it matters to ICJIA is that equitable access to justice information is the agency's purpose.
 
 **Key takeaway:** Accessibility is how DEIA commitments show up in real work — **equitable access with accountability**.
 
-**References:** <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">IITAA</a> | <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">ADA Title II Web Rule</a>
+**References:** <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">IITAA</a> | <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">ADA Title II Web Rule Fact Sheet</a>
 
 ---
 
@@ -305,39 +307,37 @@ So when accessibility is treated as "just compliance," it is being undersold. Co
 
 ### I'm a content creator. Where do I start?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **Your role is crucial — you're the first line of accessibility.** When possible, publish as webpage text (HTML) rather than PDFs — HTML is easier to keep accessible.
 
 **Essential skills:**
 
-1. **Alt text for images** — Describe what's in every image
+1. **Alt text for images** — Describe every meaningful image; mark purely decorative ones as decorative
 2. **Use heading styles** — Use Heading 1, 2, 3 styles, not just bold
 3. **Write clear link text** — "Download 2025 Annual Report" not "click here"
 4. **Check color contrast** — Text must be readable (4.5:1 ratio)
 
-**Visual example: Proper heading hierarchy**
+**Example: a proper heading hierarchy:**
 
-```
-Document Title (Heading 1)
-├── Section 1 (Heading 2)
-│   ├── Subsection 1.1 (Heading 3)
-│   └── Subsection 1.2 (Heading 3)
-├── Section 2 (Heading 2)
-│   ├── Subsection 2.1 (Heading 3)
-│   │   └── Detail 2.1.1 (Heading 4)
-│   └── Subsection 2.2 (Heading 3)
-└── Section 3 (Heading 2)
-```
+- Document Title (Heading 1)
+  - Section 1 (Heading 2)
+    - Subsection 1.1 (Heading 3)
+    - Subsection 1.2 (Heading 3)
+  - Section 2 (Heading 2)
+    - Subsection 2.1 (Heading 3)
+      - Detail 2.1.1 (Heading 4)
+    - Subsection 2.2 (Heading 3)
+  - Section 3 (Heading 2)
 
 **Why this matters:** Screen readers use headings to navigate. Users can jump from heading to heading, so proper structure is essential for accessibility.
 
-Two of these — low-contrast text and missing alt text — are the two most common failures in the <a href="https://webaim.org/projects/million/" target="_blank" rel="noopener noreferrer">WebAIM Million</a>, WebAIM's 2026 automated scan of the top million home pages, and links with no text at all rank fourth. Headings aren't on that list, but they're how screen reader users find their way around a page or document.
+Low-contrast text and missing alt text are the two most common failures in the <a href="https://webaim.org/projects/million/" target="_blank" rel="noopener noreferrer">WebAIM Million</a>, WebAIM's 2026 automated scan of the top million home pages, and links with no text at all rank fourth. Headings aren't on that list, but they're how screen reader users find their way around a page or document.
 
 **Document resources:**
 
-- <a href="https://www.section508.gov/create/documents/" target="_blank" rel="noopener noreferrer">Word</a> | <a href="https://www.section508.gov/create/pdfs/" target="_blank" rel="noopener noreferrer">PDFs</a> | <a href="https://www.section508.gov/create/presentations/" target="_blank" rel="noopener noreferrer">PowerPoint</a> | <a href="https://www.section508.gov/create/spreadsheets/" target="_blank" rel="noopener noreferrer">Excel</a>
-- <a href="https://www.w3.org/WAI/media/av/captions/" target="_blank" rel="noopener noreferrer">Video captions</a> | <a href="https://www.w3.org/WAI/media/av/transcripts/" target="_blank" rel="noopener noreferrer">Transcripts</a>
+- Section508.gov guides: <a href="https://www.section508.gov/create/documents/" target="_blank" rel="noopener noreferrer">Word documents</a> | <a href="https://www.section508.gov/create/pdfs/" target="_blank" rel="noopener noreferrer">PDF files</a> | <a href="https://www.section508.gov/create/presentations/" target="_blank" rel="noopener noreferrer">PowerPoint presentations</a> | <a href="https://www.section508.gov/create/spreadsheets/" target="_blank" rel="noopener noreferrer">Excel spreadsheets</a>
+- W3C guides: <a href="https://www.w3.org/WAI/media/av/captions/" target="_blank" rel="noopener noreferrer">Video captions</a> | <a href="https://www.w3.org/WAI/media/av/transcripts/" target="_blank" rel="noopener noreferrer">Transcripts</a>
 
 **Training:** <a href="https://doit.illinois.gov/initiatives/accessibility/guides.html" target="_blank" rel="noopener noreferrer">Illinois DoIT free guides and training</a> (DoIT.Accessibility@Illinois.gov) | <a href="https://www.edx.org/learn/web-accessibility/the-world-wide-web-consortium-w3c-introduction-to-web-accessibility" target="_blank" rel="noopener noreferrer">W3C free course</a>
 
@@ -347,7 +347,7 @@ Two of these — low-contrast text and missing alt text — are the two most com
 
 ### How should I track my accessibility fixes as a content creator?
 
-{updated:2026-01-23}
+{updated:2026-12-05}
 
 **Quick answer:** Keep it simple — use whatever tool you already use for tracking work. A shared spreadsheet, a note in your existing task system, or even a running document is fine. The goal is consistency, not complexity. Track what you fixed, when, and what's left.
 
@@ -359,11 +359,11 @@ You don't need specialized software to track accessibility fixes. The best syste
 
 When you create or update a document, run through a quick mental checklist:
 
-- ☐ Alt text on all images
-- ☐ Heading styles used (not just bold)
-- ☐ Descriptive link text
-- ☐ Ran Accessibility Checker (Word/PowerPoint/PDF)
-- ☐ Sufficient color contrast
+- Alt text on all meaningful images (decorative ones marked decorative)
+- Heading styles used (not just bold)
+- Descriptive link text
+- Accessibility Checker run (Word/PowerPoint/PDF)
+- Sufficient color contrast
 
 Keep a sticky note or saved note with this checklist. Once it becomes habit, you won't need to reference it.
 
@@ -422,7 +422,7 @@ A simple spreadsheet or task list gives you this information.
 
 ### I'm a web developer. Where do I start?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **You're building the foundation.** Here's your priority roadmap:
 
@@ -441,13 +441,13 @@ A simple spreadsheet or task list gives you this information.
 
 **Code review checklist:**
 
-✓ Semantic HTML · ✓ Keyboard navigation · ✓ Visible focus indicators · ✓ 4.5:1 contrast · ✓ Alt text · ✓ Form labels · ✓ Automated tests pass
+Semantic HTML, keyboard navigation, visible focus indicators, 4.5:1 contrast, alt text, form labels, and automated tests that pass.
 
 **See also:** [How do I test my website?](#website-accessibility-how-do-i-test-my-website-for-accessibility) | [What are the most common accessibility mistakes and issues to avoid?](#common-concerns-what-are-the-most-common-accessibility-mistakes-and-issues-to-avoid) | [What are focus indicators and why do they matter?](#website-accessibility-what-are-focus-indicators-and-why-do-they-matter) | [What color contrast ratio is required?](#website-accessibility-what-color-contrast-ratio-is-required) | [How do I make forms accessible?](#website-accessibility-how-do-i-make-forms-accessible)
 
 ### I'm a manager. Where do I start?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Your role:** Create the organizational conditions for success — set priorities, allocate resources, and establish accountability.
 
@@ -463,10 +463,10 @@ A simple spreadsheet or task list gives you this information.
 
 | Activity                 | Notes                                                          |
 | ------------------------ | -------------------------------------------------------------- |
-| **Staff training**       | DoIT offers free courses; one-time learning                    |
+| **Staff training**       | DoIT publishes guides and runs training State staff can sign up for; plan for refreshers |
 | **Content inventory**    | Depends on content volume; do once                             |
 | **Document remediation** | Complex PDFs take longer                                       |
-| **Ongoing maintenance**  | Built into existing workflows; once trained, adds minimal time |
+| **Ongoing maintenance**  | Built into existing workflows                                  |
 
 **Key actions:**
 
@@ -476,7 +476,7 @@ A simple spreadsheet or task list gives you this information.
 - **Build into processes:** Require accessibility in procurement, add pre-publish checkpoints.
 - **Establish accountability:** Assign responsibilities, set expectations, track progress.
 
-**ICJIA Contact (November 25, 2026):** No accessibility coordinator designated yet. Contact **ICJIA's IT department** for accessibility questions.
+**ICJIA Contact (December 5, 2026):** No accessibility coordinator designated yet. Contact **ICJIA's IT department** for accessibility questions.
 
 **Resources:** <a href="https://doit.illinois.gov/initiatives/accessibility.html" target="_blank" rel="noopener noreferrer">Illinois DoIT Accessibility</a> | <a href="https://www.w3.org/WAI/planning-and-managing/" target="_blank" rel="noopener noreferrer">W3C: Planning Accessibility</a> | <a href="/links" target="_self">Accessibility Links</a>
 
@@ -537,17 +537,16 @@ A simple spreadsheet or task list gives you this information.
 
 ### How can I track and demonstrate "good-faith progress" toward compliance?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Quick answer:** Maintain a clear inventory, a prioritized backlog, and evidence of steady progress (what was fixed, when, and what's next). However, based on ADA Title II and IITAA requirements, **documentation of effort is not the same as meeting the compliance standard**.
 
 **What do the regulations say about "good-faith progress"?**
 
-According to the ADA Title II web rule and IITAA, the requirement is to meet WCAG 2.1 Level AA standards — not to demonstrate effort toward meeting them. The regulations establish technical standards, not effort-based standards. Documentation is still worth keeping:
+According to the ADA Title II web rule and the IITAA 2.1 Standards, the requirement is to meet WCAG 2.1 Level AA — not to demonstrate effort toward meeting it. The federal rule has narrow limits of its own, and none is about effort: an agency does not have to take an action it can demonstrate would be a fundamental alteration or cause undue financial and administrative burdens (28 CFR § 35.200(b)). But § 35.204 puts the burden of proof on the agency, requires the decision to be made by the agency head or a designee with a written statement of reasons, and still requires compliance as far as possible plus any other action that gives people with disabilities access "to the maximum extent possible." Separately, § 35.205 treats an agency as compliant only "in the limited circumstance" where it can demonstrate that the shortfall has so little impact that people with disabilities can still use the content with "substantially equivalent timeliness, privacy, independence, and ease of use." Documentation is still worth keeping:
 
 - **Documentation of systematic efforts** demonstrates organizational commitment and can inform remedial measures
 - **Progress toward compliance** helps real users access services now, even if full compliance hasn't been achieved
-- **The compliance standard is WCAG 2.1 Level AA** — the regulations specify meeting the technical standard, not demonstrating effort toward it
 
 **What this means for managers:**
 
@@ -566,7 +565,18 @@ Document your progress, but don't mistake documentation for compliance. The goal
 5. **Escalation path** (who decides tradeoffs when priorities conflict)
 6. **Complaint response process** (how you'll address accessibility barriers when reported)
 
-**Why this approach helps:**
+**A decision about a file is two jobs: the file, and the website.**
+
+Deciding what happens to a document (fix it, remove it, archive it, or leave it under an exception) is the first half. The decision then has to be carried out on the website, and that work often takes longer than fixing the file. This is practical advice, not a rule:
+
+- **Fix it** — the corrected file has to replace the old one on the site. Either it keeps the same web address, or every page that links to the old file is updated and the old copy is taken down.
+- **Remove it** — the file is deleted from the site, and every page that links to it is edited so no link is left broken.
+- **Archive it** — marking a file "archive" in a spreadsheet does not archive it. Archived web content under 28 CFR § 35.104 has to meet four tests: it was created before April 26, 2027 (or reproduces paper or other physical media from before then); it is kept only for reference, research, or recordkeeping; it is not changed after it is archived; and it sits in a dedicated area of the site that is clearly identified as archived. The first two are decisions about the file. The last two are website work: someone has to build that area, move the file into it, update the links, and leave the file alone from then on. See [Are there exceptions to the April 2027 deadline? What qualifies?](#state-agency-applicability-are-there-exceptions-to-the-april-2027-deadline-what-qualifies).
+- **Leave it under the 28 CFR § 35.201(b) document exception** — this covers only PDF, word processor, presentation, and spreadsheet files that were on the site before April 26, 2027, and only if they are not "currently used to apply for, gain access to, or participate in" the agency's services, programs, or activities. The rule asks for no change to the site, but write down why the file qualifies, and check again if the file starts being used that way.
+
+Track both halves for each file: the decision, and whether the website work is done. Bring in the people who maintain the website when the decisions are made, not afterward.
+
+**Why keeping these records helps:**
 
 - Prevents "we didn't know" as a response to complaints
 - Gives leadership concrete data to support resourcing decisions
@@ -580,14 +590,14 @@ Document your progress, but don't mistake documentation for compliance. The goal
 
 - <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">ADA Title II Web Rule Fact Sheet</a> — States that public entities must ensure their web content and mobile apps are accessible. The rule specifies WCAG 2.1 Level AA as the technical standard.
 - <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">Federal Register: ADA Title II Final Rule (April 24, 2024)</a> — Establishes WCAG 2.1 Level AA as the compliance standard. The rule defines technical requirements, not effort-based requirements.
-- <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">IITAA (Illinois Information Technology Accessibility Act)</a> — Specifies WCAG 2.1 Level AA as the standard for Illinois state agencies.
+- <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">IITAA (Illinois Information Technology Accessibility Act)</a> — The IITAA 2.1 Standards issued under the Act require conformance with WCAG 2.1 Level AA.
 - <a href="https://www.w3.org/TR/WCAG21/#conformance-reqs" target="_blank" rel="noopener noreferrer">WCAG 2.1 Conformance Requirements</a> — Defines conformance as meeting all Level A and Level AA success criteria for the claimed level. WCAG defines no effort-based conformance; its optional "statement of partial conformance" (for pages with third-party content the author doesn't control, or in a language that lacks accessibility support) is, by its own terms, a statement that the page does _not_ conform.
 
 **What managers should note:**
 
-The regulations specify a **technical standard** (WCAG 2.1 Level AA), not an effort-based standard. According to the sources above:
+According to the sources above:
 
-- The compliance standard is meeting WCAG 2.1 Level AA criteria
+- The compliance standard is meeting WCAG 2.1 Level AA, subject only to the rule's own narrow limits (28 CFR §§ 35.200(b), 35.201–35.205)
 - The regulations do not define "good-faith effort" as an alternative to meeting the technical standard
 - For questions about enforcement, risk, or remedies, consult your agency's legal counsel
 
@@ -603,14 +613,14 @@ Don't let "we're making progress" become a substitute for "we meet the standard.
 
 ### Who signs off that we're compliant? Can we "certify" WCAG 2.1 Level AA compliance?
 
-{updated:2026-01-02}
+{updated:2026-12-05}
 
 **Quick answer:** There is no single official "WCAG certificate" you can buy that guarantees compliance. **Compliance is demonstrated by meeting WCAG 2.1 Level AA success criteria across the defined scope of your digital content.** If you choose to make a formal statement, WCAG defines how to make a **conformance claim** — and it's **optional**.
 
 **Full explanation:**
 
 - **WCAG is a standard, not a licensing program.** Organizations can evaluate their websites/apps against WCAG and document results, but WCAG itself does not create a "certified by W3C" program.
-- **Conformance claims are optional and scoped.** WCAG allows you to publish a conformance claim (for one page, a set of pages, or a set of related pages), but the claim must include required components and clearly define scope and level.
+- **Conformance claims are optional and scoped.** WCAG allows you to publish a conformance claim (covering "one page, a series of pages, or multiple related web pages"), but the claim must include required components and clearly define scope and level.
 - **In practice, "sign-off" is an internal governance decision.** For agencies, the defensible approach is to require a written scope (what's included), the target level (WCAG 2.1 AA), and evidence (test results + remediation record), then have the right leaders sign off on the plan and accept any remaining risk.
 
 **What to do (manager-friendly, defensible):**
@@ -625,7 +635,7 @@ Don't let "we're making progress" become a substitute for "we meet the standard.
 **References:**
 
 - <a href="https://www.w3.org/TR/WCAG21/#conformance-claims" target="_blank" rel="noopener noreferrer">W3C WCAG 2.1 — Conformance Claims (Optional)</a> — Defines what a conformance claim is and what it must include
-- <a href="https://www.w3.org/TR/WCAG-EM/" target="_blank" rel="noopener noreferrer">W3C WCAG-EM: Website Accessibility Conformance Evaluation Methodology</a> — A recognized methodology for evaluating conformance and producing a report
+- <a href="https://www.w3.org/TR/WCAG-EM/" target="_blank" rel="noopener noreferrer">W3C: WCAG Evaluation Methodology (WCAG-EM) 2.0</a> — A W3C Group Note (July 23, 2026; informative, not a standard, and not endorsed by W3C itself) describing a method for evaluating conformance and producing a report
 
 ---
 
@@ -657,9 +667,9 @@ While web developers handle technical implementation (code structure, keyboard n
 
 ### I'm already overloaded — how am I supposed to add accessibility to my workload?
 
-{updated:2025-12-27}
+{updated:2026-12-05}
 
-**Quick answer:** Accessibility isn't additional work on top of your job — it's a change in _how_ you do work you're already doing. Creating an accessible document takes only a few extra minutes once you know the basics.
+**Quick answer:** Accessibility isn't additional work on top of your job — it's a change in _how_ you do work you're already doing. Creating an accessible document takes little extra time once you know the basics.
 
 **Full explanation:**
 
@@ -685,7 +695,7 @@ Everyone is busy, and "one more thing" feels impossible. However, accessibility 
 
 If you genuinely don't have bandwidth, escalate it. Say: _"Accessibility is a compliance requirement under ADA Title II and IITAA. I need either (a) time allocated for training and remediation, or (b) clarity on what gets deprioritized to make room for this."_
 
-**The reality:** Accessibility is a compliance requirement under ADA Title II and IITAA. Managers also need to allocate realistic time and resources for staff to learn and implement accessibility practices. If you're genuinely overloaded, the best next step is to work with your manager to prioritize and allocate time appropriately.
+**The reality:** Managers also need to allocate realistic time and resources for staff to learn and implement accessibility practices. If you're genuinely overloaded, the best next step is to work with your manager to prioritize and allocate time appropriately.
 
 **Start small:**
 
@@ -702,9 +712,9 @@ If you genuinely don't have bandwidth, escalate it. Say: _"Accessibility is a co
 
 ### Who's going to notice if we're not compliant by April 26, 2027?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
-**Quick answer:** Non-compliance is likely to be discovered through multiple channels: agency audits, automated website scans, content reviews, individual complaints, and enforcement actions. While violations might not be identified immediately, anyone can check a public website, and anyone who meets a barrier can file a complaint. Non-compliance can result in legal action, financial costs, and damage to your agency's reputation. From a risk management perspective, it's safer to assume issues will surface eventually than to bet they won't — and proactive compliance reduces both legal risk and organizational disruption.
+**Quick answer:** Non-compliance is likely to be discovered through multiple channels: agency audits, automated website scans, content reviews, individual complaints, and enforcement actions. While violations might not be identified immediately, anyone can check a public website, and anyone who meets a barrier can file a complaint. Non-compliance can result in legal action, financial costs, and damage to your agency's reputation. From a risk management perspective, it's safer to assume issues will surface eventually than to bet they won't.
 
 **Full explanation:**
 
@@ -722,8 +732,8 @@ This is a legitimate question that many agencies are asking. Knowing how issues 
 
 - **Automated scanning tools** — Accessibility scanners can be run by anyone, including advocacy groups, legal firms, and members of the public. These tools can identify technical violations efficiently.
 - **Disability rights organizations** — Advocacy groups and people with disabilities can and do report barriers they find on government websites.
-- **Legal firms** — Some law firms specialize in accessibility law.
-- **Technical audits** — Website compliance is verifiable through automated testing tools (axe-core, WAVE, etc.), making violations objectively measurable.
+- **Law firms** — Some law firms specialize in accessibility law.
+- **Technical audits** — Automated tools (axe-core, WAVE, etc.) can detect many violations quickly and repeatably. They cannot confirm compliance, which still takes human testing.
 
 **3. Content compliance monitoring:**
 
@@ -737,12 +747,10 @@ This is a legitimate question that many agencies are asking. Knowing how issues 
 - **Public complaints** — Members of the public can file complaints directly with the U.S. Department of Justice (DOJ) when they encounter accessibility barriers.
 - **Private lawsuits** — Individuals and organizations can file lawsuits seeking injunctive relief (court orders requiring compliance) and attorney's fees under the ADA.
 - **DOJ investigations** — The Department of Justice can initiate investigations based on complaints or its own monitoring activities.
-- **Complaint-triggered audits** — A single accessibility complaint can result in a comprehensive agency-wide review, which can be resource-intensive.
 
 **5. Federal enforcement:**
 
 - **DOJ enforcement actions** — The Department of Justice has authority to enforce ADA Title II compliance through investigations and legal action.
-- **Department of Education Office for Civil Rights** — Investigates accessibility complaints related to educational institutions and programs.
 - **Other federal agencies** — Agencies designated under 28 CFR Part 35, Subpart G investigate Title II complaints in their subject areas.
 
 **Potential consequences of non-compliance:**
@@ -757,7 +765,7 @@ This is a legitimate question that many agencies are asking. Knowing how issues 
 
 Accessibility violations have characteristics that make them more likely to be discovered:
 
-- **Objectively verifiable** — Automated tools can identify violations, making them measurable rather than subjective
+- **Partly machine-detectable** — Automated tools can flag many violations, so a failing page is easy to show; a clean scan does not prove compliance
 - **Publicly visible** — Websites and digital content are accessible to anyone who wants to review them
 - **Easy to check** — Anyone can run a free scanner against a public page, and complaints can go to DOJ or to a funding agency (28 CFR § 35.170)
 - **Legally actionable** — Anyone who believes they have faced disability discrimination can file a Title II complaint with DOJ or a funding agency (28 CFR § 35.170), or sue directly (42 U.S.C. § 12133)
@@ -778,7 +786,7 @@ Accessibility violations have characteristics that make them more likely to be d
 6. **Plan for ongoing compliance** — Accessibility requires ongoing attention as content is created and updated
 7. **Allocate resources** — Ensure adequate staff time and budget for accessibility work
 
-**Key takeaway:** Non-compliance is likely to be discovered through audits, scans, complaints, or enforcement actions — it's safer to assume issues will surface eventually than to bet they won't. Proactive compliance reduces both legal risk and organizational disruption. Agencies that allocate appropriate resources now are better positioned to meet the deadline and demonstrate their commitment to serving all Illinois residents.
+**Key takeaway:** Non-compliance is likely to be discovered through audits, scans, complaints, or enforcement actions. Proactive compliance reduces both legal risk and organizational disruption. Agencies that allocate appropriate resources now are better positioned to meet the deadline and demonstrate their commitment to serving all Illinois residents.
 
 **References:**
 
@@ -790,7 +798,7 @@ Accessibility violations have characteristics that make them more likely to be d
 
 ### Given the uncertainty around enforcement, can we tell staff to continue with their current workflows for now?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Quick answer:** No. While enforcement details may still be evolving, the legal requirements are clear: Illinois's IITAA standards already apply today (WCAG 2.1 Level AA for anything your agency builds, buys, or substantially changes), and the federal ADA Title II rule requires WCAG 2.1 Level AA by April 26, 2027. Putting accessibility on hold exposes the agency to legal risk and creates a larger remediation burden later. A "wait and see" approach is understandable but ultimately more costly than starting now.
 
@@ -810,15 +818,15 @@ It's natural to feel overwhelmed by new compliance requirements, especially when
 | Concern | Reality |
 | ------- | ------- |
 | "Enforcement might not happen" | Multiple pathways exist for identifying non-compliance: DOJ investigations, individual complaints, advocacy organization audits, automated scans, and grant compliance reviews. See [Who's going to notice if we're not compliant?](#common-concerns-who-s-going-to-notice-if-we-re-not-compliant-by-april-26-2027) |
-| "We can fix it later if needed" | Fixing content after it's published means doing the work twice, and the backlog keeps growing. W3C's business case notes that accessibility "could contribute to cost savings when it is integrated into existing and ongoing development cycles." |
+| "We can fix it later if needed" | Fixing content after it's published means doing the work twice, and the backlog keeps growing. W3C's business case cites a Microsoft-commissioned Forrester study concluding that accessibility "could contribute to cost savings when it is integrated into existing and ongoing development cycles." |
 | "Staff are already busy" | Accessibility isn't additional work — it's a change in how existing work is done. Starting now allows staff to learn gradually rather than scramble at the deadline. |
 | "The rules might change" | The federal compliance date has moved once (from April 24, 2026 to April 26, 2027), and DOJ has said it may propose changes to parts of the 2024 rule — see [Is the April 26, 2027 deadline final, or could a court move it back?](#compliance-requirements-iitaa-and-ada-title-ii-is-the-april-26-2027-deadline-final-or-could-a-court-move-it-back). But the technical standard hasn't changed: WCAG 2.1 has been a W3C standard since 2018 and Illinois's IITAA standard since June 24, 2024, and the IITAA applies to state agencies regardless of what happens federally. |
-| "This FAQ itself might be wrong or incomplete" | Fair point — this FAQ is internal guidance, not legal advice. But the underlying sources are authoritative: the published federal rule, Illinois DoIT's IITAA guidance, and W3C's WCAG standards. When in doubt, go directly to the source. This FAQ translates those sources into practical guidance, but the legal requirements exist independently of this document. |
-| "I just want to keep things simple and move forward" | Understandable. The simplest path forward is to build accessibility into your workflow now rather than maintain two approaches (current workflow + future remediation). Learning alt text, headings, and contrast takes less time than explaining to leadership why your content needs emergency fixes at the deadline. |
+| "This FAQ itself might be wrong or incomplete" | Fair point — this FAQ is practical guidance, not legal advice. But the underlying sources are authoritative: the published federal rule, Illinois DoIT's IITAA guidance, and W3C's WCAG standards. When in doubt, go directly to the source. This FAQ translates those sources into practical guidance, but the legal requirements exist independently of this document. |
+| "I just want to keep things simple and move forward" | Understandable. The simplest path forward is to build accessibility into your workflow now rather than maintain two approaches (current workflow + future remediation). Learning alt text, headings, and contrast takes less time than emergency fixes at the deadline. |
 
 **The risk of directing staff not to prioritize accessibility:**
 
-- **Organizational responsibility:** The agency is responsible for compliance decisions. Taking a documented position to deprioritize compliance creates a record that may need to be explained if questions arise later.
+- **Organizational responsibility:** The agency, not individual staff, answers for compliance decisions.
 - **Accumulating debt:** Every inaccessible document, video, or webpage created between now and the deadline adds to the remediation backlog.
 - **Culture and momentum:** Staff who are told "don't worry about it" will need to be re-trained and re-motivated later, which is harder than building habits now.
 - **Service impact:** Real people with disabilities are unable to access agency information and services while compliance is delayed.
@@ -828,13 +836,13 @@ It's natural to feel overwhelmed by new compliance requirements, especially when
 Rather than all-or-nothing, consider a phased approach:
 
 1. **Start with new content:** Everything created from today forward should follow accessibility basics (alt text, headings, captions, contrast)
-2. **Prioritize high-impact items:** Focus remediation on high-traffic pages, critical services, and frequently-used documents
+2. **Prioritize high-impact items:** Focus remediation on high-traffic pages, critical services, and frequently used documents
 3. **Build capacity gradually:** Provide training in manageable increments rather than overwhelming staff
-4. **Document progress:** Track what's been addressed to demonstrate good-faith efforts
+4. **Document progress:** Track what's been fixed and when
 
 **What to say to your team:**
 
-> **A word of caution:** Telling staff "don't worry about accessibility" — especially in writing — creates a record that the unit chose to deprioritize a compliance requirement. If questions arise later, this guidance may need to be explained. It also sets a tone that's difficult to reverse later.
+> **A word of caution:** Telling staff "don't worry about accessibility" sets a tone that's difficult to reverse later, and the requirement applies whether or not the unit plans for it.
 
 Instead of "don't worry about it," consider: _"Accessibility is a compliance requirement, and we're building it into our workflows. Start with the basics on new content. We'll prioritize remediation based on impact and provide training to help you build these skills."_
 
@@ -851,7 +859,7 @@ Instead of "don't worry about it," consider: _"Accessibility is a compliance req
 
 ### What is WCAG?
 
-{updated:2026-05-06}
+{updated:2026-12-05}
 
 **WCAG (Web Content Accessibility Guidelines)** are international standards that explain how to make digital content accessible to people with disabilities. Think of them as a detailed checklist for making websites, documents, and apps usable by everyone.
 
@@ -866,7 +874,7 @@ WCAG is organized around four principles, known as **POUR**:
 
 > "In order to meet the varying needs of this audience, several layers of guidance are provided including overall *principles*, general *guidelines*, testable *success criteria* …"
 
-— <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer">WCAG 2.1, "Layers of Guidance" (W3C)</a>
+— <a href="https://www.w3.org/TR/WCAG21/#wcag-2-layers-of-guidance" target="_blank" rel="noopener noreferrer">WCAG 2.1, "WCAG 2 Layers of Guidance" (W3C)</a>
 
 **Why WCAG matters for your agency:** WCAG 2.1 Level AA is the technical bar that both ADA Title II's web rule and Illinois IITAA 2.1 Standards point to as their measuring stick (the federal rule incorporates WCAG 2.1 by reference at 28 CFR § 35.200(b)(3); IITAA does the same). WCAG itself is a W3C standard, not law — but because the rules point to it, hitting WCAG 2.1 AA is how Illinois state agencies demonstrate they've met the requirement.
 
@@ -880,12 +888,12 @@ WCAG is organized around four principles, known as **POUR**:
 
 ### What does "WCAG 2.1 Level AA" mean?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 WCAG has three conformance levels:
 
 - **Level A** — Minimum accessibility (required to meet).
-- **Level AA** — Standard accessibility ← _Required for Illinois agencies under both IITAA and ADA Title II_.
+- **Level AA** — Standard accessibility (_required for Illinois agencies under both IITAA and ADA Title II_).
 - **Level AAA** — Enhanced accessibility (may meet where feasible).
 
 Illinois requires Level AA conformance, which includes all Level A and Level AA success criteria.
@@ -898,13 +906,13 @@ Illinois requires Level AA conformance, which includes all Level A and Level AA 
 > - For **Level AA conformance, the web page satisfies all the Level A and Level AA success criteria**, or a Level AA conforming alternate version is provided.
 > - For Level AAA conformance, the web page satisfies all the Level A, Level AA and Level AAA success criteria, or a Level AAA conforming alternate version is provided."
 
-— <a href="https://www.w3.org/TR/WCAG21/#conformance" target="_blank" rel="noopener noreferrer">WCAG 2.1, § 5.2.1 (W3C)</a>
+— <a href="https://www.w3.org/TR/WCAG21/#conformance" target="_blank" rel="noopener noreferrer">WCAG 2.1, § 5.2.1 (W3C)</a> _(emphasis added)_
 
 **Verbatim from WCAG 2.1, Conformance Requirement 2 — Full pages:**
 
 > "Conformance (and conformance level) is for **full web page(s) only, and cannot be achieved if part of a web page is excluded**."
 
-— <a href="https://www.w3.org/TR/WCAG21/#conformance" target="_blank" rel="noopener noreferrer">WCAG 2.1, § 5.2.2 (W3C)</a>
+— <a href="https://www.w3.org/TR/WCAG21/#conformance" target="_blank" rel="noopener noreferrer">WCAG 2.1, § 5.2.2 (W3C)</a> _(emphasis added)_
 
 This is what defeats the "we'll just exclude the embed or widget from the audit" argument. WCAG conformance is a property of the **whole page** as delivered to the user — the standard doesn't let you carve out an inaccessible piece and still claim the page conforms. (A linked PDF is judged as its own document rather than as part of the page — but it has to conform on its own, too.)
 
@@ -945,17 +953,17 @@ This is what defeats the "we'll just exclude the embed or widget from the audit"
 
 ### What are the most common accessibility mistakes and issues to avoid?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 > **What does "SC" mean?** SC stands for **Success Criterion** — the specific, testable requirements within WCAG. Each SC has a number (like 1.1.1) and a conformance level (A, AA, or AAA). You can look up any SC at the <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1" target="_blank" rel="noopener noreferrer">WCAG 2.1 Quick Reference</a>.
 
 **Quick answer:** Most accessibility issues come from a small set of common mistakes. Avoid these and you'll prevent the majority of accessibility problems. Beyond the basics (alt text, color contrast, headings), there are also specific WCAG requirements that are frequently overlooked.
 
-**Top 10 most common accessibility mistakes (and what to do instead):**
+**Ten common accessibility mistakes (and what to do instead):**
 
 | ❌ Don't do this                                                                            | ✅ Do this instead                                                                                                                                                                                                                                      |
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1. Skip alt text on images** — "The image is self-explanatory"                            | Write alt text for every image. If you took the photo for a reason, that reason needs words. (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#non-text-content" target="_blank" rel="noopener noreferrer">SC 1.1.1 - Level A</a>)            |
+| **1. Skip alt text on images** — "The image is self-explanatory"                            | Write alt text for every image that carries meaning (mark purely decorative ones as decorative). If you took the photo for a reason, that reason needs words. (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#non-text-content" target="_blank" rel="noopener noreferrer">SC 1.1.1 - Level A</a>)            |
 | **2. Use "Click here" or "Read more" for links** — Screen readers read links out of context | Write descriptive links: "Download the 2025 Annual Report" or "View training schedule" (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#link-purpose-in-context" target="_blank" rel="noopener noreferrer">SC 2.4.4 - Level A</a>)           |
 | **3. Make text bold instead of using heading styles** — Looks like a heading but isn't one  | Use Heading 1, Heading 2, Heading 3 styles. Screen readers use headings to navigate. (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#info-and-relationships" target="_blank" rel="noopener noreferrer">SC 1.3.1 - Level A</a>)              |
 | **4. Put essential info only in images** — Images may not load or be visible                | Always include the same information as text in the document or caption                                                                                                                                                                                  |
@@ -972,7 +980,7 @@ This is what defeats the "we'll just exclude the embed or widget from the audit"
 - **Keyboard inaccessibility** — Interactive elements that can't be reached or operated with a keyboard (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#keyboard" target="_blank" rel="noopener noreferrer">SC 2.1.1 - Level A</a>)
 - **Missing or vague page titles** — every page needs a title that describes its topic or purpose; the same generic title on every page usually fails that test (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#page-titled" target="_blank" rel="noopener noreferrer">SC 2.4.2 - Level A</a>)
 - **Auto-playing audio** that plays for more than 3 seconds with no way to pause, stop, or turn it down (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#audio-control" target="_blank" rel="noopener noreferrer">SC 1.4.2 - Level A</a>)
-- **Removing focus indicators** — The blue outline helps keyboard users know where they are
+- **Removing focus indicators** — The focus outline helps keyboard users know where they are
 - **Using placeholder text as labels** — Placeholder text disappears when you start typing
 - **Making clickable areas too small** — For usability, aim for touch targets of at least 44x44 pixels (strongly recommended best practice)
 - **Flashing or blinking content** — Can trigger seizures; avoid any flashing content entirely, or ensure nothing flashes more than 3 times in any one-second period
@@ -983,7 +991,7 @@ This is what defeats the "we'll just exclude the embed or widget from the audit"
 
 **Quick self-check:** Before publishing any content, ask yourself:
 
-1. Does every image have alt text?
+1. Does every meaningful image have alt text?
 2. Are my links descriptive?
 3. Did I use heading styles (not just bold)?
 4. Can I understand the content without seeing colors?
@@ -995,7 +1003,7 @@ If you can answer "yes" to all five, you've avoided the most common problems.
 
 ### Do we need an agency accessibility coordinator?
 
-{updated:2026-11-06}
+{updated:2026-12-05}
 
 **Quick answer:** Yes. The coordinator should be in an executive, compliance, or management role — not a web developer or content creator. Practitioners are busy doing compliance work and typically lack organizational authority for policy and resource decisions.
 
@@ -1025,7 +1033,7 @@ A **project** has a start date, an end date, a defined deliverable, and then it 
 - **WCAG 2.1 Level AA conformance** is a property of a page _as delivered, every time it is published_. A page that conformed last month fails the moment someone uploads an untagged PDF or pastes low-contrast text. There is no "done" state to reach and lock in.
 - **The IITAA** has been law since **2007**, with technical standards in effect since **2008** — eighteen years. If accessibility were a project, it would have "ended" long ago. It has not, because it is not one.
 
-The **April 26, 2027 deadline** is what misleads people. It looks like a project deadline — hit the date, ship it, close the project. It is not. It is the date the _ongoing_ federal obligation becomes enforceable; the IITAA obligation is already in force today. After April 2027 the work does not stop — it just becomes federally enforceable on top of the state obligation that was already there. See [After April 26, 2027, how do we maintain compliance (so we don't fall out of compliance again)?](#state-agency-applicability-after-april-26-2027-how-do-we-maintain-compliance-so-we-don-t-fall-out-of-compliance-again) for what the ongoing program looks like.
+The **April 26, 2027 deadline** is what misleads people. It looks like a project deadline — hit the date, ship it, close the project. It is not. It is the date the federal rule's specific WCAG 2.1 Level AA standard starts to apply. Title II's general nondiscrimination and effective-communication duties, and the IITAA, are already in force today. After April 2027 the work does not stop — the federal rule's technical standard simply applies on top of obligations that were already there. See [After April 26, 2027, how do we maintain compliance (so we don't fall out of compliance again)?](#state-agency-applicability-after-april-26-2027-how-do-we-maintain-compliance-so-we-don-t-fall-out-of-compliance-again) for what the ongoing program looks like.
 
 **So can a project manager just "run the accessibility project"?**
 
@@ -1079,7 +1087,7 @@ That said, certification _can_ help — as a structured way to build the knowled
 
 ### Does IAAP certification help — and can it build agency confidence in our accessibility work?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **Quick answer:** Certification is **not required** by any of the three authorities that govern an Illinois state agency — the IITAA, the ADA Title II web rule, and WCAG 2.1 say nothing about a credential. But yes, it **can** build agency confidence: it turns "we think we know accessibility" into "our people demonstrably do," and it is a credible signal — to leadership, to Illinois DoIT, to the public, and as part of a documented accessibility program — that the agency invested in real expertise. The one rule: treat it as something that strengthens the _people_ doing the work, not as a substitute for the _content_ actually meeting WCAG 2.1 Level AA.
 
@@ -1096,12 +1104,12 @@ It is **not** a compliance certificate. No IAAP credential — and no credential
 
 **How it can build agency confidence:**
 
-- **Real competence instead of guesswork.** A structured curriculum means staff actually understand the standards, the range of disabilities, the assistive technology, and what the rules require — rather than improvising. That is the difference between an accessibility program and an accessibility hope.
-- **A credible signal of good-faith investment.** "Our accessibility lead holds CPACC; our web developers hold WAS" is concrete evidence the agency took this seriously and resourced it — for leadership weighing whether to trust the program, for Illinois DoIT, and, if it ever comes to it, as part of the good-faith record in an enforcement review.
-- **Harder to be snowed.** Certified staff can read a vendor's VPAT/ACR critically, push back on a consultant, and judge a remediation plan on its merits — because they know the standard and share the vocabulary.
+- **Real competence instead of guesswork.** A structured curriculum means staff actually understand the standards, the range of disabilities, the assistive technology, and what the rules require — rather than improvising.
+- **A credible signal of good-faith investment.** "Our accessibility lead holds CPACC; our web developers hold WAS" is concrete evidence the agency took this seriously and resourced it — for leadership weighing whether to trust the program, for Illinois DoIT, and for anyone later reviewing what the agency did.
+- **Harder to mislead.** Certified staff can read a vendor's VPAT/ACR critically, push back on a consultant, and judge a remediation plan on its merits — because they know the standard and share the vocabulary.
 - **Less single-person risk.** Spreading certification across a few roles reduces the "what happens when that one person leaves" exposure.
 
-**The honest limit:**
+**The limit:**
 
 The confidence the three frameworks actually reward is **demonstrated WCAG 2.1 Level AA conformance plus a documented process** — not credentials on a wall. A fully certified team sitting on an inaccessible site is still out of compliance. Certification raises the floor on your _people_; it does not certify your _content_. Pair it with the real work: testing, remediation, and accessible-by-default authoring.
 
@@ -1122,9 +1130,9 @@ The confidence the three frameworks actually reward is **demonstrated WCAG 2.1 L
 
 ### Why does your agency need to worry about digital accessibility? What does the April 2027 deadline mean?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
-**Illinois state agencies are subject to both state and federal accessibility requirements (IITAA and ADA Title II).** Under the ADA Title II web rule (28 CFR Part 35), the federal compliance deadline is April 26, 2027 for public entities with a total population of 50,000 or more — which includes all Illinois state agencies, because a state agency's population under the rule is the state's. The IITAA 2.1 Standards, which require the same WCAG 2.1 Level AA, already apply: since June 24, 2024, to anything an agency builds, buys, or substantially changes (older technology was held to WCAG 2.0 Level AA under IITAA 2.0).
+**Illinois state agencies are subject to both state and federal accessibility requirements (IITAA and ADA Title II).** Under the ADA Title II web rule (28 CFR Part 35), the federal compliance deadline is April 26, 2027 for public entities with a total population of 50,000 or more — which includes all Illinois state agencies, because a state agency's population under the rule is the state's. The IITAA 2.1 Standards, which require the same WCAG 2.1 Level AA, already apply: since June 24, 2024, to anything an agency builds, buys, or substantially changes (technology built or bought from January 18, 2018 up to that date was held to WCAG 2.0 Level AA under IITAA 2.0).
 
 **Why this matters for Illinois state agencies:**
 
@@ -1132,9 +1140,9 @@ The confidence the three frameworks actually reward is **demonstrated WCAG 2.1 L
 
 2. **Public service mission** — State agencies provide information, research, and resources to Illinois residents. Under ADA Title II, the web content and mobile apps an agency provides or makes available must be accessible to people with disabilities, with only narrow exceptions.
 
-3. **Illinois residents with disabilities need accessible digital content** — The <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois Information Technology Accessibility Act (IITAA)</a>, overseen by Illinois DoIT, requires that all state agency digital content be accessible to people with disabilities. Common disabilities include mobility limitations, cognitive difficulties, hearing difficulties, and vision impairment. Illinois residents with disabilities rely on accessible digital content to access government services and information. When state agency websites or documents aren't accessible, we're excluding Illinois residents with disabilities from critical government information and resources.
+3. **Illinois residents with disabilities need accessible digital content** — The <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois Information Technology Accessibility Act (IITAA)</a>, whose standards Illinois DoIT maintains, requires the information technology a state agency develops, buys, or substantially modifies — including its websites and digital content — to be accessible to people with disabilities. Common disabilities include mobility limitations, cognitive difficulties, hearing difficulties, and vision impairment. Illinois residents with disabilities rely on accessible digital content to access government services and information. When state agency websites or documents aren't accessible, we're excluding Illinois residents with disabilities from critical government information and resources.
 
-4. **Federal funding** — Many Illinois state agencies receive federal grants. Section 504 of the Rehabilitation Act requires that any organization receiving federal funding ensure their programs and activities are accessible to people with disabilities.
+4. **Federal funding** — Many Illinois state agencies receive federal grants, and a Title II complaint can be filed with any federal agency that funds the agency (28 CFR § 35.170(c)). (Context only: Section 504 of the Rehabilitation Act separately bars disability discrimination in federally funded programs.)
 
 5. **The April 2027 deadline is current federal law** — The U.S. Department of Justice's ADA Title II web accessibility rule (published April 24, 2024) originally required state and local governments with populations of 50,000 or more to achieve WCAG 2.1 Level AA compliance by April 24, 2026. On April 20, 2026, DOJ published an <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">Interim Final Rule</a> extending the compliance date by one year to **April 26, 2027**. Illinois has over 12 million residents, so this deadline applies to all state agencies. Don't plan around another extension: DOJ says it expects to implement the new date unless it proposes rule changes or "circumstances suggesting further delays" arise, and a pending lawsuit asks a court to restore the original 2026 date — see [Is the April 26, 2027 deadline final, or could a court move it back?](#compliance-requirements-iitaa-and-ada-title-ii-is-the-april-26-2027-deadline-final-or-could-a-court-move-it-back)
 
@@ -1150,19 +1158,19 @@ Accessibility isn't just a "best practice" — it has been a legal requirement f
 
 - <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">IITAA Requirements</a> — Illinois state agency accessibility requirements
 - <a href="https://doit.illinois.gov/doit-news/accessibility-news/iitaa-2-1-update.html" target="_blank" rel="noopener noreferrer">IITAA 2.1 Update (DoIT)</a> — Effective date + what changed
-- <a href="https://www.ada.gov/title-ii-web-rule/" target="_blank" rel="noopener noreferrer">ADA.gov: Title II Web Rule (overview and recorded webinar)</a> — DOJ's landing page for the rule
+- <a href="https://www.ada.gov/title-ii-web-rule/" target="_blank" rel="noopener noreferrer">ADA.gov: Webinar on the Title II Web and Mobile App Accessibility Rule</a> — DOJ's recorded webinar explaining the rule
 - <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">ADA Title II Fact Sheet</a> — Plain language summary of requirements and deadlines
 - <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">Federal Register (Final Rule)</a> — Full legal text (2024 text; its original dates were extended in 2026 — the eCFR has the dates in force)
 
 ### What happens after April 26, 2027?
 
-{updated:2026-11-06}
+{updated:2026-12-05}
 
-**Quick answer:** After April 26, 2027, Illinois state agencies — like every state or local government with a total population of 50,000 or more — must have web content and mobile apps that meet WCAG 2.1 Level AA, apart from the rule's narrow exceptions and defenses (§§ 35.200(b), 35.201, 35.205). (Smaller local governments and special districts have until April 26, 2028.) Agencies that don't comply risk DOJ investigations, lawsuits, legal costs, and — most importantly — excluding people with disabilities from accessing government services.
+**Quick answer:** Starting April 26, 2027, Illinois state agencies — like every state or local government with a total population of 50,000 or more — must have web content and mobile apps that meet WCAG 2.1 Level AA, apart from the rule's narrow exceptions and defenses (§§ 35.200(b), 35.201, 35.205). (Smaller local governments and special districts have until April 26, 2028.) Agencies that don't comply risk DOJ investigations, lawsuits, legal costs, and — most importantly — excluding people with disabilities from accessing government services.
 
 **Full explanation:**
 
-**After April 26, 2027, Illinois state agencies — and every other state or local government with a total population of 50,000 or more — must meet WCAG 2.1 Level AA for their web content and mobile apps, apart from the rule's narrow exceptions and defenses (§§ 35.200(b), 35.201, 35.205).** Agencies that fail to meet this deadline may face several potential issues:
+Agencies that fail to meet this deadline may face several potential issues:
 
 **Legal and enforcement consequences:**
 
@@ -1186,10 +1194,8 @@ These are **internal employment matters** determined by agency policy, not direc
 
 **Operational impacts:**
 
-- **Service disruptions** — If complaints or lawsuits result in court orders, agencies may need to temporarily remove or restrict access to non-compliant content.
 - **Resource reallocation** — Emergency remediation efforts can divert staff time and budget from other priorities.
 - **Delayed projects** — New digital projects may be delayed while existing accessibility issues are addressed.
-- **Increased scrutiny** — Agencies with known accessibility issues may face increased oversight and reporting requirements.
 
 **The bottom line:** If your agency provides it online or in an app, it generally needs to be accessible by April 26, 2027 — the § 35.201 exceptions are narrow. Agencies that start working toward compliance now have time to address issues systematically. Those that delay may face costly emergency remediation and legal consequences.
 
@@ -1201,7 +1207,7 @@ These are **internal employment matters** determined by agency policy, not direc
 
 ### Why are we just hearing about this now?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **This is a common question.** Here are the facts:
 
@@ -1219,14 +1225,12 @@ Before 2024, Illinois agencies already had a state requirement — the IITAA, wi
 | No federal technical standard for web content (IITAA already had one) | **WCAG 2.1 Level AA** in the federal rule — the same standard as IITAA 2.1 |
 | No federal compliance date | **April 26, 2027** deadline specified in rule |
 | Attention focused mainly on websites | Covers web content and mobile apps — PDFs, videos, social media posts, vendor tools — with five narrow exceptions (§ 35.201) |
-| Often seen as a technical/IT issue | **Everyone** who creates content shares responsibility |
+| Often seen as a technical/IT issue | The duty is the agency's; in practice everyone who creates content has a part |
 | IITAA has no enforcement section; Title II web complaints had no set yardstick | DOJ and complainants can now measure web content against a published standard and date |
 
 **Why it feels sudden:**
 
-The 2024 federal rule made an existing obligation concrete — a federal deadline and a measurable standard — on top of an IITAA requirement that many staff had never been told about. Communication across large organizations is always imperfect, and accessibility wasn't always prioritized the same way across all roles. That's understandable given competing demands.
-
-This isn't about blame — it's about moving forward from where we are now.
+The 2024 federal rule made an existing obligation concrete — a federal deadline and a measurable standard — on top of the IITAA.
 
 **What matters now:**
 
@@ -1272,7 +1276,7 @@ If accessibility is treated as a one-time “cleanup,” it will erode quickly. 
 
 ### What if we can't meet the April 26, 2027 deadline?
 
-{updated:2026-11-06}
+{updated:2026-12-05}
 
 **Quick answer:** DOJ has already extended the deadline once (from April 24, 2026 to April 26, 2027) via an Interim Final Rule. Agencies should not plan around the possibility of further extensions. If full compliance isn't achievable by April 26, 2027, prioritize high-impact content, document your plan, and keep making progress.
 
@@ -1299,7 +1303,7 @@ If accessibility is treated as a one-time “cleanup,” it will erode quickly. 
 
 — <a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.205" target="_blank" rel="noopener noreferrer">28 CFR § 35.205 (eCFR)</a> _(emphasis added)_
 
-**Read this carefully — it is much narrower than it sounds.** § 35.205 is **not** a general "we missed the deadline, give us a pass" defense. It applies only when the public entity can **demonstrate** that the specific noncompliance has **minimal impact on access** — i.e., that a person with a disability can still access the same information, do the same things, with substantially equivalent timeliness/privacy/independence/ease of use as someone without a disability. A wholesale failure to meet WCAG 2.1 AA across an agency's site is not "minimal impact." A single subtle WCAG-AA failure that doesn't actually block any user might be. **Document barriers and remediation progress** so the record is in your favor if you ever need to invoke this provision.
+**Read this carefully — it is much narrower than it sounds.** § 35.205 is **not** a general "we missed the deadline, give us a pass" defense. It applies only when the public entity can **demonstrate** that the specific noncompliance has **minimal impact on access** — i.e., that a person with a disability can still access the same information, do the same things, with substantially equivalent timeliness/privacy/independence/ease of use as someone without a disability. A wholesale failure to meet WCAG 2.1 AA across an agency's site is not "minimal impact." A single minor Level AA failure that doesn't actually block any user might be. **Document barriers and remediation progress** so the record is in your favor if you ever need to invoke this provision.
 
 **Note:** Very limited exceptions exist for archived content and pre-existing documents under specific circumstances. See [Are there exceptions to the April 2027 deadline?](#state-agency-applicability-are-there-exceptions-to-the-april-2027-deadline-what-qualifies) for details.
 
@@ -1312,21 +1316,21 @@ If accessibility is treated as a one-time “cleanup,” it will erode quickly. 
 
 ### Are there exceptions to the April 2027 deadline? What qualifies?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
-> **Heads up — this is the most commonly misunderstood part of the ADA Title II web rule.** Many agencies assume that documents created before April 26, 2027 are automatically exempt. That's a misreading: the exceptions are narrowly defined and strictly interpreted: most web pages on your active site won't qualify, and no document that people use to apply for, access, or take part in your services qualifies. DoIT takes a pragmatic approach to helping agencies manage existing content, but agencies should know that very little content actually meets the strict criteria for these exceptions.
+> **Heads up — this is the most commonly misunderstood part of the ADA Title II web rule.** It is easy to assume that documents created before April 26, 2027 are automatically exempt. They aren't: the exceptions are narrowly defined. Most web pages on your active site won't qualify, and no document that people use to apply for, access, or take part in your services qualifies. Older PDF, Word, PowerPoint, and Excel files that nobody needs in order to use a current service often do.
 
 **The Big Misconception: "Pre-2027 Content Is Automatically Exempt"**
 
-**It isn't — the rule doesn't work that way, and this misreading catches a lot of agencies.**
+**It isn't — the rule doesn't work that way.**
 
 The ADA Title II rule includes exceptions for certain archived content and pre-existing documents, but these exceptions are **narrowly defined** and require meeting **all** specified criteria. Simply existing before the compliance deadline does not make content exempt.
 
-**The Department of Justice has been explicit about this:**
+**On the preexisting-documents exception, the Department of Justice is explicit:**
 
 > "This exception does not apply to documents that are currently used to access the public entity's services, programs, or activities."
 >
-> — <a href="https://www.ada.gov/resources/web-rule-first-steps/" target="_blank" rel="noopener noreferrer">U.S. Department of Justice, "First Steps Toward an Accessible Web"</a>
+> — <a href="https://www.ada.gov/resources/web-rule-first-steps/" target="_blank" rel="noopener noreferrer">U.S. Department of Justice, "State and Local Governments: First Steps Toward Complying with the Americans with Disabilities Act Title II Web and Mobile Application Accessibility Rule"</a>
 
 **Bottom line:** If a web page is linked from your active website and serves a current purpose — or a document is used to apply for, access, or take part in your services — it almost certainly needs to be accessible by April 26, 2027.
 
@@ -1363,7 +1367,7 @@ Each subsection below maps to one of the lettered exceptions above.
 | **3. Not altered or updated after archiving** | **Any edit, however minor, disqualifies it** | Even fixing a typo removes the exception |
 | **4. Clearly labeled archive section** | Must be in a dedicated area **clearly identified** as an archive | Putting content in a folder called "archive" on your server isn't enough — users must see clear "archived content" labeling |
 
-**Regulatory basis:** 28 C.F.R. § 35.104 (definition of "archived web content")
+**Regulatory basis:** 28 CFR § 35.104 (definition of "archived web content")
 
 **The DOJ explicitly addressed the misconception that labeling something "archived" is enough:**
 
@@ -1378,7 +1382,7 @@ PDFs, Word documents, spreadsheets, and presentations posted before April 26, 20
 **Three checks — a document has to pass all of them:**
 
 1. Is it a PDF, word processor, presentation, or spreadsheet file (such as Word, PowerPoint, or Excel)? Those are the only "conventional electronic document" formats in § 35.104.
-2. Was it on your website before April 26, 2027, and has it stayed unchanged since then? DOJ says a document revised after the compliance date is no longer "preexisting."
+2. Was it on your website before April 26, 2027, and has it gone unrevised on or after that date? DOJ says a document revised after the compliance date is no longer "preexisting."
 3. Is it something the public does **not** currently use to apply for, gain access to, or participate in your agency's services?
 
 - **If all three are yes:** The document may be exempt
@@ -1388,7 +1392,7 @@ PDFs, Word documents, spreadsheets, and presentations posted before April 26, 20
 
 | Aspect | Archived web content, any format (Exception 1) | Pre-existing PDF, Word, PowerPoint, and Excel files (Exception 2) |
 | ------ | ----------------------- | ----------------------- |
-| **Test for exemption** | Must meet ALL 4 criteria | Three checks: a PDF, Word, PowerPoint, or Excel file; posted before April 26, 2027 and not revised since; not currently used to "apply for, gain access to, or participate in" services |
+| **Test for exemption** | Must meet ALL 4 criteria | Three checks: a PDF, Word, PowerPoint, or Excel file; posted before April 26, 2027 and not revised on or after that date; not currently used to "apply for, gain access to, or participate in" services |
 | **Archive area required?** | **Yes** — must be in dedicated, clearly marked archive section | **No** — no archive area requirement |
 | **Does being "linked" matter?** | **Not by itself** — the rule has no linking test. What matters is whether the page is kept only for reference, research, or recordkeeping and sits in a clearly identified archive area; a page in your main navigation usually isn't | **No** — linking for reference purposes does not automatically disqualify |
 | **Must be "never updated"?** | **Yes** — any edit after archiving disqualifies it | **Yes, from April 26, 2027 on** — DOJ says a document revised after the compliance date is no longer "preexisting" |
@@ -1403,7 +1407,7 @@ Content posted by a third party — such as a member of the public — unless th
 
 - User-generated comments on a public forum you host
 - Reviews or posts by members of the public on your agency's social media pages
-- Content submitted by the public that you display without modification
+- Content a member of the public posts directly to your site or app (for example, to a comment board). If your staff post it for them, the exception does not apply, even if you post it unchanged
 
 **What this does NOT cover (you ARE responsible for accessibility):**
 
@@ -1437,7 +1441,7 @@ Social media posts made **before the compliance date** (April 26, 2027).
 
 **Important limitations:**
 
-- **New posts after the deadline must be accessible** — this exception only covers pre-existing posts
+- **Posts made on or after April 26, 2027 must be accessible** — this exception only covers pre-existing posts
 - Unlike the document exception, § 35.201(e) has **no "currently used" carve-out** — a pre-deadline post remains excepted even if it is still visible
 - **Practical caution:** if an old post (for example, a pinned post or one linked from your website) is the public's source for current service information, the safer course is to publish that information accessibly on your website rather than lean on the exception
 - The exception does not remove your responsibility for effective communication — if someone with a disability needs information from an old post, you may need to provide it accessibly
@@ -1446,7 +1450,7 @@ Social media posts made **before the compliance date** (April 26, 2027).
 
 **U.S. Department of Justice (DOJ)**
 
-The DOJ is the federal agency responsible for enforcing ADA Title II. Their guidance is authoritative.
+DOJ wrote the rule and coordinates Title II enforcement. Its fact sheet and First Steps guide are plain-language summaries; the regulation text controls.
 
 **On the document exception:**
 
@@ -1468,7 +1472,7 @@ The DOJ is the federal agency responsible for enforcing ADA Title II. Their guid
 
 **Ohio State University's ADA Digital Accessibility Center**
 
-Ohio State's ADA Digital Accessibility Center has published an analysis of the rule's archived-content exception (28 C.F.R. §§ 35.104 and 35.201(a)).
+Ohio State's ADA Digital Accessibility Center has published an analysis of the rule's archived-content exception (28 CFR §§ 35.104 and 35.201(a)).
 
 **On the nature of the exception:**
 
@@ -1500,22 +1504,22 @@ Ohio State's ADA Digital Accessibility Center has published an analysis of the r
 | ------------ | ---------- | --- |
 | **Active website pages** | ❌ No | Currently used by the public for services |
 | **Login pages, forms, applications** | ❌ No | Used to access or participate in services |
-| **Documents created after April 26, 2027** | ❌ Generally no | New documents must conform. Three exceptions can still apply: third-party posts (§ 35.201(c)), individualized secured documents (§ 35.201(d)), and — for scans or other reproductions of paper records or physical media created before April 26, 2027 — archived web content (§ 35.201(a)) |
+| **Documents posted on or after April 26, 2027** | ❌ Generally no | New documents must conform. Three exceptions can still apply: third-party posts (§ 35.201(c)), individualized secured documents (§ 35.201(d)), and — for scans or other reproductions of paper records or physical media created before April 26, 2027 — archived web content (§ 35.201(a)) |
 | **Current grant application PDF** | ❌ No | Used to apply for services — § 35.201(b) explicitly excludes documents currently used to apply for, access, or participate in services |
-| **Reports still relevant to current programs** | ⚠️ Depends | A pre-2027 PDF or Word report is generally covered by § 35.201(b) unless people use it to apply for, gain access to, or participate in a current program — program guidelines, instructions, and Q&A documents are not excepted |
-| **Annual reports (posted before April 26, 2027)** | ⚠️ Usually yes | If not revised since and not needed to use a current service — DOJ's examples of old reports that "generally need not conform" include past COVID-19 statistics and old water-quality reports posted next to the current one |
+| **Reports still relevant to current programs** | ⚠️ Depends | A pre-deadline PDF or Word report is generally covered by § 35.201(b) unless people use it to apply for, gain access to, or participate in a current program — program guidelines, instructions, and Q&A documents are not excepted |
+| **Annual reports (posted before April 26, 2027)** | ⚠️ Usually yes | If not revised on or after that date and not needed to use a current service — DOJ's examples of old reports that "generally need not conform" include past COVID-19 statistics and old water-quality reports posted next to the current one |
 | **Research publications (posted before April 26, 2027)** | ⚠️ Usually yes | Informing policy debates is not the § 35.201(b) test; the question is whether anyone needs the document to use a current service. New reports must conform |
-| **Content linked from main website navigation** | ⚠️ **Usually no** for HTML pages | The rule has no linking test, but a page in your main navigation is rarely kept only for reference, research, or recordkeeping in a clearly identified archive area, which § 35.201(a) requires. For pre-2027 PDF/Word files, the link alone doesn't decide it — apply the § 35.201(b) checks |
+| **Content linked from main website navigation** | ⚠️ **Usually no** for HTML pages | The rule has no linking test, but a page in your main navigation is rarely kept only for reference, research, or recordkeeping in a clearly identified archive area, which § 35.201(a) requires. For pre-deadline PDF/Word files, the link alone doesn't decide it — apply the § 35.201(b) checks |
 | **Anything edited after being archived** | ❌ No | Edits disqualify archived web content from § 35.201(a) (per the § 35.104 definition of "archived web content") |
 | **Forms someone needs to fill out** | ❌ No | Used to apply for or participate in services |
 | **Embedded vendor content (ArcGIS, Tableau)** | ❌ No | Contractual relationship means you're responsible |
-| **Board agenda PDF from 2020** | ✅ Yes | Pre-existing document not used to apply for current services — may be exempt under § 35.201(b) |
-| **Research report from 2015 kept for reference** | ✅ Yes | Pre-existing document maintained for historical reference — may be exempt under § 35.201(b) |
-| **Historical meeting minutes from 2019** | ✅ Yes | Pre-existing documents — nobody uses old meeting minutes to apply for current services |
-| **Newsletter archive (pre-2027 issues)** | ✅ Yes | Pre-existing documents kept for historical reference — may be exempt under § 35.201(b) |
-| **Old HTML page moved to /archive/ with banner** | ✅ Yes | If moved to dedicated archive area with clear labeling and not updated, may meet § 35.201(a) |
+| **Board agenda PDF from 2020** | ✅ Likely | Pre-existing document not used to apply for current services — may be exempt under § 35.201(b) |
+| **Research report from 2015 kept for reference** | ✅ Likely | Pre-existing document maintained for historical reference — may be exempt under § 35.201(b) |
+| **Historical meeting minutes from 2019** | ✅ Likely | Pre-existing documents — nobody uses old meeting minutes to apply for current services |
+| **Newsletter archive (issues posted before April 26, 2027)** | ✅ Likely | Pre-existing documents kept for historical reference — may be exempt under § 35.201(b) |
+| **Old HTML page moved to /archive/ with banner** | ✅ Likely | If moved to dedicated archive area with clear labeling and not updated, may meet § 35.201(a) |
 | **User comments on your Facebook page** | ✅ Yes | Third-party content not under contract — § 35.201(c) |
-| **Legacy content with no current use** | ✅ Yes | Historical records truly kept only for research purposes |
+| **Legacy content with no current use** | ⚠️ Depends | A pre-deadline PDF, Word, PowerPoint, or Excel file likely falls under § 35.201(b); an HTML page must also be unaltered and in a clearly identified archive area (§ 35.201(a)) |
 
 **Documents That MAY Qualify for an Exception**
 
@@ -1531,7 +1535,7 @@ Ohio State's ADA Digital Accessibility Center has published an analysis of the r
 - **Any form someone needs to fill out** — used to apply for or participate in services
 - **Grant guidelines, instructions, eligibility guides, and Q&A documents for current programs** — DOJ treats documents people need to apply for or take part in a program as currently used
 - **HTML pages that are part of your working site rather than a clearly identified archive area** — § 35.201(a) won't apply
-- **Any document revised after April 26, 2027** — a revised document is no longer "preexisting"
+- **Any document revised on or after April 26, 2027** — a revised document is no longer "preexisting"
 - **Anything that has been edited after being archived** — disqualifies archived web content
 - **Web content that provides current information** — even if old, if the information is still current, it's not archival (§ 35.201(a))
 - **Documents people need in order to use a current service** — for example, instructions, a program's eligibility rules, or a description of how to reach a facility
@@ -1540,7 +1544,7 @@ Ohio State's ADA Digital Accessibility Center has published an analysis of the r
 
 This is a legal determination, not an administrative one.
 
-- **Agency legal counsel** makes the final determination for your agency — this is a legal interpretation of federal regulation
+- **Get agency legal counsel's read before relying on an exception** — the rule doesn't say who decides, but it is a question of federal law. (A fundamental-alteration or undue-burden decision under § 35.204 must be made in writing by the agency head or a designee.)
 - **DoIT provides guidance, not determinations** — DoIT offers training and technical assistance, but exceptions are legal determinations based on the federal rule. DoIT does not grant, approve, or determine exceptions.
 - **Before assuming content qualifies, consult your agency's legal counsel first**
 - **Document your reasoning** — if you claim an exception, document why the content meets all required criteria
@@ -1565,9 +1569,9 @@ This is a legal determination, not an administrative one.
 
 **How to Approach Compliance**
 
-1. **Default assumption:** If content is linked from your active website and serves any current purpose, it needs to be accessible by April 26, 2027. For pre-2027 PDF, Word, PowerPoint, and Excel files, the legal test is narrower — see Exception 2
+1. **Default assumption:** If content is linked from your active website and serves any current purpose, it needs to be accessible by April 26, 2027. For PDF, Word, PowerPoint, and Excel files posted before the deadline, the legal test is narrower — see Exception 2
 
-2. **The exceptions are for truly archival content:** Think historical society records, not "documents we published last year that are still useful"
+2. **The archived-content exception is for truly archival content:** kept only for reference, research, or recordkeeping, not "documents we published last year that are still useful"
 
 3. **Don't assume — verify:** Before claiming an exception, have legal counsel review the specific content against the regulatory criteria
 
@@ -1583,21 +1587,21 @@ This is a legal determination, not an administrative one.
 
 6. **For everything else:** Prioritize remediation based on traffic, importance, and legal exposure
 
-7. **When in doubt, consult legal counsel** — They make the final determination on whether content qualifies for an exception
+7. **When in doubt, consult legal counsel** — Whether content qualifies for an exception is a legal question, and counsel advises the agency on it
 
 **Important Legal Notes**
 
 - **Web pages and documents have different rules** — Don't apply the § 35.201(a) "archive area" requirement to documents. The § 35.201(b) document exception asks three things: Is it a PDF, word processor, presentation, or spreadsheet file posted before April 26, 2027? Has it stayed unrevised since then? Is it currently used to "apply for, gain access to, or participate in" services?
 
-- **"Linked" ≠ "in use" for documents** — A pre-existing PDF linked on your publications page for reference is NOT the same as a PDF used to apply for a grant. The former may be exempt; the latter is not.
+- **"Linked" is not the same as "in use" for documents** — A pre-existing PDF linked on your publications page for reference is NOT the same as a PDF used to apply for a grant. The former may be exempt; the latter is not.
 
-- **For web pages, the archive area requirement is strict** — Old HTML pages that are still part of your working site, rather than a clearly identified archive area, don't qualify for § 35.201(a). To qualify, a page has to meet all four § 35.104 criteria: (1) created before April 26, 2027 (or a reproduction of paper or other physical media from before then), (2) kept only for reference, research, or recordkeeping, (3) not altered or updated after the date you archive it, and (4) stored in a dedicated area that users can see is labeled as archived — a visible "This content is archived" banner, not just an `/archive/` folder name.
+- **For web pages, the archive area requirement is strict** — Old HTML pages that are still part of your working site, rather than a clearly identified archive area, don't qualify for § 35.201(a). To qualify, a page has to meet all four § 35.104 criteria: (1) created before April 26, 2027 (or a reproduction of paper or other physical media from before then), (2) kept only for reference, research, or recordkeeping, (3) not altered or updated after the date you archive it, and (4) stored in a dedicated area clearly identified as archived. DOJ sets no specific method, but the label must be clear enough that people with disabilities can tell — a visible "This content is archived" banner is the safe way; an `/archive/` folder name alone probably is not.
 
 - **"Archived" labeling alone is not enough** — The DOJ explicitly says that putting content in an "archive" section doesn't make it exempt if the content provides current information or serves a current purpose.
 
 - **Any edit disqualifies archived web content** — Even fixing a typo removes the exception for web pages under § 35.201(a).
 
-- **Effective communication is still required** — You must provide accessible alternatives upon request even for legitimately excepted content.
+- **Effective communication is still required** — § 35.160 still applies to excepted content; DOJ says you "would likely still need to provide the content" in an accessible format to a person who needs it (subject only to § 35.164).
 
 - **Verify the exact language** — for questions about whether specific content qualifies, have your agency's legal counsel check the current regulation text on eCFR (28 CFR §§ 35.104 and 35.201).
 
@@ -1605,20 +1609,19 @@ This is a legal determination, not an administrative one.
 
 **U.S. Department of Justice (Primary Authority):**
 
-- <a href="https://www.ada.gov/resources/web-rule-first-steps/" target="_blank" rel="noopener noreferrer">DOJ: First Steps Toward an Accessible Web</a> — Official DOJ guidance on first steps for compliance
+- <a href="https://www.ada.gov/resources/web-rule-first-steps/" target="_blank" rel="noopener noreferrer">DOJ: First Steps Toward Complying with the ADA Title II Web and Mobile App Rule</a> — Official DOJ guidance on first steps for compliance
 - <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">DOJ: ADA Title II Web Rule Fact Sheet</a> — Plain language summary of the rule including exceptions and examples
 - <a href="https://www.ada.gov/resources/effective-communication/" target="_blank" rel="noopener noreferrer">DOJ: Effective Communication</a> — Guidance on the effective communication obligation that applies even to excepted content
 
 **Federal Regulations (Legal Text):**
 
-- <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">Federal Register: Final Rule (28 CFR Part 35)</a> — Full legal text (2024 text; its original dates were extended in 2026 — the eCFR has the dates in force) of the rule; see § 35.201 for exceptions
+- <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">Federal Register: Final Rule (28 CFR Part 35)</a> — Full legal text of the 2024 rule (its original dates were extended in 2026; the eCFR has the dates in force); see § 35.201 for exceptions
 - <a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35" target="_blank" rel="noopener noreferrer">28 CFR Part 35 (eCFR)</a> — Current Code of Federal Regulations text
 
 **Further reading (not legal authority):**
 
 - <a href="https://accessibility.osu.edu/title-ii/archived-content-exception" target="_blank" rel="noopener noreferrer">Ohio State University ADA Digital Accessibility Center: Archived Content Exception</a> — Analysis and checklist for evaluating content against exception criteria
-- <a href="https://www.ala.org/accessibility/ada-rule-exceptions" target="_blank" rel="noopener noreferrer">American Library Association: ADA Web Rule Exceptions</a> — Guidance for public institutions on understanding exceptions
-- <a href="https://www.section508.gov/manage/laws-and-policies/update-maintain-agency-accessibility-policy/" target="_blank" rel="noopener noreferrer">Section508.gov: Update and Maintain Agency Accessibility Policy</a> — Federal guidance on accessibility policy updates
+- <a href="https://www.ala.org/accessibility/ada-rule-exceptions" target="_blank" rel="noopener noreferrer">American Library Association: Balancing ADA Title II Exceptions and Patron Needs</a> — Written for libraries
 
 **Illinois-Specific:**
 
@@ -1626,11 +1629,11 @@ This is a legal determination, not an administrative one.
 
 ### How do we prioritize accessibility work with limited resources and a ticking clock?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **Quick answer:** Focus on highest-impact content first. Don't fix everything at once — remove the biggest barriers first.
 
-**Important context:** ICJIA's public websites are already being remediated by the web team. The priority now is ensuring **content creators understand and fix their content** — documents, PDFs, articles, newsletters, videos, and other materials that content teams produce.
+**Important context:** This answer covers websites and the content published on them — documents, PDFs, articles, newsletters, videos, and other materials that content teams produce.
 
 **Priority tiers:**
 
@@ -1647,15 +1650,15 @@ This is a legal determination, not an administrative one.
 3. **Stop creating new barriers** — All new content accessible immediately (this is where content creators have the most control)
 4. **Track progress and allocate weekly time for remediation**
 
-**Key takeaway:** Websites are being addressed. Content creators need to prioritize their materials — articles, newsletters, PDFs, videos — by impact and traffic. Fixing 50% is better than 0%.
+**Key takeaway:** Rank everything — pages, articles, newsletters, PDFs, videos — by impact and traffic, and start at the top. Fixing 50% is better than 0%.
 
 **References:** <a href="https://www.w3.org/WAI/planning/interim-repairs/" target="_blank" rel="noopener noreferrer">W3C: Interim Repairs</a> | <a href="https://www.section508.gov/manage/identify-user-needs/" target="_blank" rel="noopener noreferrer">Section508.gov: Identify User Needs</a>
 
 ### What's the bare minimum we need to do by April 2027?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
-**Quick answer:** According to ADA Title II and IITAA, the standard is WCAG 2.1 Level AA — the regulations have no general "partial compliance" option, only the narrow § 35.205 minimal-impact provision. But if you're overwhelmed: make new content accessible now, fix highest-impact barriers first, document your plan.
+**Quick answer:** According to ADA Title II and IITAA, the standard is WCAG 2.1 Level AA — the regulations have no general "partial compliance" option. Beyond the five § 35.201 exceptions, the only relief is narrow: the § 35.205 minimal-impact provision, and the § 35.204 fundamental-alteration / undue-burden limit, which needs a written decision by the agency head or a designee and still requires compliance to the maximum extent possible. But if you're overwhelmed: make new content accessible now, fix highest-impact barriers first, document your plan.
 
 **Minimum viable approach:**
 
@@ -1664,7 +1667,7 @@ This is a legal determination, not an administrative one.
 3. **Document your plan** — Inventory, priorities, timeline, responsibilities
 4. **Respond to requests** — Process for accessible alternatives; track complaints
 
-**What can wait:** Content an exception may cover (archived web content that meets all four criteria, pre-2027 social posts), then low-traffic pages — which are still covered by the rule, just later in your work order.
+**What can wait:** Content an exception may cover (archived web content that meets all four criteria, social media posts made before April 26, 2027), then low-traffic pages — which are still covered by the rule, just later in your work order.
 
 **What can't wait:** New content accessible going forward; high-impact services; accessible alternatives upon request (<a href="https://www.ada.gov/resources/effective-communication/" target="_blank" rel="noopener noreferrer">ADA.gov: Effective Communication</a>).
 
@@ -1676,7 +1679,7 @@ This is a legal determination, not an administrative one.
 
 ### What is the IITAA?
 
-{updated:2026-05-14}
+{updated:2026-12-05}
 
 **The IITAA (Illinois Information Technology Accessibility Act)** requires Illinois agencies and universities to ensure that their websites, information systems, and information technologies are accessible to people with disabilities. The current IITAA 2.1 Standards (effective June 24, 2024) require conformance with WCAG 2.1 Level AA.
 
@@ -1688,9 +1691,9 @@ This is a legal determination, not an administrative one.
 
 — <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: IITAA</a>
 
-**The statute itself (primary source):** The IITAA itself lives at <a href="https://www.ilga.gov/Legislation/ILCS/Articles?ActID=2918&ChapterID=7" target="_blank" rel="noopener noreferrer">30 ILCS 587</a>. **Section 5** sets the State policy that information technology developed, purchased, or provided by the State be accessible to individuals with disabilities; **Section 10** defines the broad range of covered "electronic and information technology"; and **Section 15** directs the State to develop and publish the technical accessibility standards (now the IITAA 2.1 Standards). When you need a primary source for the IITAA, cite the statute — the DoIT page is the plain-language explainer, not the law itself.
+**The statute itself (primary source):** The IITAA is at <a href="https://www.ilga.gov/Legislation/ILCS/Articles?ActID=2918&ChapterID=7" target="_blank" rel="noopener noreferrer">30 ILCS 587</a>. **Section 5** sets the State policy that information technology developed, purchased, or provided by the State be accessible to individuals with disabilities; **Section 10** defines the broad range of covered "electronic and information technology"; and **Section 15** directs the State to develop and publish the technical accessibility standards (now the IITAA 2.1 Standards). When you need a primary source for the IITAA, cite the statute — the DoIT page is the plain-language explainer, not the law itself.
 
-**Official IITAA page:** <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">https://doit.illinois.gov/initiatives/accessibility/iitaa.html</a>
+**Official IITAA page:** <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: IITAA</a>
 
 **See also:** [What is the ADA Title II digital accessibility rule?](#compliance-requirements-iitaa-and-ada-title-ii-what-is-the-ada-title-ii-digital-accessibility-rule) for the federal requirements that apply alongside IITAA.
 
@@ -1783,7 +1786,7 @@ The IITAA covers all "information and communication technology," including:
 
 ### When did the current IITAA standards take effect?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 - **IITAA 1.0** — August 20, 2008 (original standards).
 - **IITAA 2.0** — January 18, 2018 (aligned with WCAG 2.0 AA).
@@ -1795,7 +1798,7 @@ The IITAA covers all "information and communication technology," including:
 
 — <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: IITAA</a>
 
-**Important takeaway for managers:** The IITAA technical standard is in effect **today** — it isn't waiting for April 26, 2027. DoIT spells out what it applies to: "IITAA 2.1 Standards apply to information technology developed, procured, or substantially modified by State of Illinois entities after June 24, 2024. Technologies developed or procured prior to this date are subject to the IITAA 2.0 Standards which required compliance [with] WCAG 2.0 Level AA." (<a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-2-1-standards.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: IITAA 2.1 Standards</a>) So anything you build, buy, or substantially change now must meet WCAG 2.1 Level AA under state law, and older content was already held to WCAG 2.0 Level AA. The federal April 26, 2027 date works differently: it reaches your existing web content too, apart from the rule's narrow exceptions.
+**Important takeaway for managers:** The IITAA technical standard is in effect **today** — it isn't waiting for April 26, 2027. DoIT spells out what it applies to: "IITAA 2.1 Standards apply to information technology developed, procured, or substantially modified by State of Illinois entities after June 24, 2024. Technologies developed or procured prior to this date are subject to the IITAA 2.0 Standards which required compliance [with] WCAG 2.0 Level AA." (<a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-2-1-standards.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: IITAA 2.1 Standards</a>) So anything you build, buy, or substantially change now must meet WCAG 2.1 Level AA under state law, and technology built, bought, or substantially changed between January 18, 2018 and that date was already held to WCAG 2.0 Level AA under IITAA 2.0. (Still-older technology that met the standard of its day and has not been altered since January 18, 2018 is not required to be modified: IITAA 2.1 Standards, E202.2.) The federal April 26, 2027 date works differently: it reaches your existing web content too, apart from the rule's narrow exceptions.
 
 **References:**
 
@@ -1804,9 +1807,9 @@ The IITAA covers all "information and communication technology," including:
 
 ### Could the IITAA standards change in 2026?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
-**Quick answer:** Possibly. The IITAA statute requires the State to review its accessibility standards **during calendar year 2026**, so an update — for example, alignment with WCAG 2.2 — is legally possible this year. As of November 25, 2026, DoIT has announced no change — no draft standards, workgroup, or comment period has been posted — and the IITAA 2.1 Standards (WCAG 2.1 Level AA) remain current. The statutory review window runs through December 31, 2026.
+**Quick answer:** Possibly. The IITAA statute requires the State to review its accessibility standards **during calendar year 2026**, so an update — for example, alignment with WCAG 2.2 — could follow from that review. As of December 5, 2026, DoIT has announced no change — no draft standards, workgroup, or comment period has been posted — and the IITAA 2.1 Standards (WCAG 2.1 Level AA) remain current. The statute requires the review in 2026; it sets no date by which amended standards must be published, so the IITAA 2.1 Standards stay in force until DoIT publishes new ones.
 
 **Verbatim from the statute (30 ILCS 587/25, "Review and amendment of standards"):**
 
@@ -1827,13 +1830,13 @@ The IITAA covers all "information and communication technology," including:
 
 ### Where can I get IITAA training?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 The Illinois Department of Innovation & Technology (DoIT) Office of Information Accessibility provides free help for state agencies. DoIT currently describes its offerings as **online guides, live trainings, and technical assistance** (<a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/doj-rule.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: DOJ Rule on Web Accessibility</a>); past topics have included accessible Word documents, PDFs, PowerPoint presentations, and web development.
 
 **Sign up for training:** State staff can use DoIT's <a href="https://ilgov.sharepoint.com/sites/DoIT-Accessibility/SitePages/Training-Sign-Up.aspx" target="_blank" rel="noopener noreferrer">Accessibility Training Sign-up</a> (Illinois staff only). Questions: DoIT.Accessibility@Illinois.gov
 
-**Accessibility guides:** <a href="https://doit.illinois.gov/initiatives/accessibility/guides.html" target="_blank" rel="noopener noreferrer">https://doit.illinois.gov/initiatives/accessibility/guides.html</a>
+**Accessibility guides:** <a href="https://doit.illinois.gov/initiatives/accessibility/guides.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: Accessibility guides</a>
 
 ### Who do I contact with IITAA questions?
 
@@ -1908,7 +1911,7 @@ That "directly or through contractual, licensing, or other arrangements" phrase 
 
 ### When must we comply with the ADA Title II rule?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 | Entity Size                                             | Compliance Deadline |
 | ------------------------------------------------------- | ------------------- |
@@ -1918,7 +1921,7 @@ That "directly or through contractual, licensing, or other arrangements" phrase 
 
 Both deadlines were extended by one year from the original dates (April 24, 2026 and April 26, 2027 respectively) by the DOJ <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">Interim Final Rule</a> published April 20, 2026.
 
-**The extension is under legal challenge (status as of November 25, 2026):** The National Federation of the Blind has sued DOJ and HHS in the U.S. District Court for the District of Maryland (_National Federation of the Blind v. Department of Justice_, filed May 21, 2026), arguing the extensions violated the Administrative Procedure Act and asking the court to restore the original deadlines. The NFB moved for summary judgment on September 28, 2026, and on November 13, 2026 the court granted the government's request for more time to respond. No ruling has been issued, and the extended dates remain the law today — but agencies planning around the extra year should treat it as provisional and keep remediating on their current schedule. (<a href="https://nfb.org/about-us/press-room/national-federation-blind-sues-government-over-delay-accessibility-rules" target="_blank" rel="noopener noreferrer">NFB press release</a> · <a href="https://www.courtlistener.com/docket/73378158/national-federation-of-the-blind-v-department-of-justice/" target="_blank" rel="noopener noreferrer">case docket</a>)
+**The extension is under legal challenge (status as of December 5, 2026):** The National Federation of the Blind has sued DOJ and HHS in the U.S. District Court for the District of Maryland (_National Federation of the Blind v. Department of Justice_, filed May 21, 2026), arguing the extensions violated the Administrative Procedure Act and asking the court to restore the original deadlines. The NFB moved for summary judgment on September 28, 2026, and on November 13, 2026 the court granted the government's request for more time to respond. The docket shows two more filings on November 25, 2026: a further motion for more time, and a response in opposition. No ruling has been issued, and the extended dates remain the law today — but agencies planning around the extra year should treat it as provisional and keep remediating on their current schedule. (<a href="https://nfb.org/about-us/press-room/national-federation-blind-sues-government-over-delay-accessibility-rules" target="_blank" rel="noopener noreferrer">NFB press release</a> · <a href="https://www.courtlistener.com/docket/73378158/national-federation-of-the-blind-v-department-of-justice/" target="_blank" rel="noopener noreferrer">case docket</a>)
 
 For all Illinois state agencies, the applicable deadline is **April 26, 2027** (since Illinois has over 12 million residents, state agencies fall under the 50,000+ population tier).
 
@@ -1930,14 +1933,14 @@ For all Illinois state agencies, the applicable deadline is **April 26, 2027** (
 
 — <a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200" target="_blank" rel="noopener noreferrer">28 CFR § 35.200(b) (eCFR)</a> — original dates of April 24, 2026 / April 26, 2027 were each extended one year by the <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">DOJ Interim Final Rule of April 20, 2026</a>. The technical standard (WCAG 2.1 Level AA) is unchanged.
 
-**Important — IITAA is already in effect:** The federal deadlines above only set the date by which **federal** ADA Title II web compliance becomes enforceable. **The IITAA 2.1 Standards (state law) have been in effect since June 24, 2024** and apply right now to anything your agency builds, buys, or substantially changes — see [When did the current IITAA standards take effect?](#compliance-requirements-iitaa-and-ada-title-ii-when-did-the-current-iitaa-standards-take-effect).
+**Important — IITAA is already in effect:** The federal deadlines above only set the date from which the **federal** web rule's WCAG 2.1 Level AA standard applies. **The IITAA 2.1 Standards (state law) have been in effect since June 24, 2024** and apply right now to anything your agency builds, buys, or substantially changes — see [When did the current IITAA standards take effect?](#compliance-requirements-iitaa-and-ada-title-ii-when-did-the-current-iitaa-standards-take-effect).
 
 **References:**
 
 **Federal sources:**
 
 - <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">ADA Title II Web Rule Fact Sheet</a> — DOJ plain-language summary with compliance deadlines
-- <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">Federal Register: Final Rule (28 CFR Part 35)</a> — Full legal text (2024 text; its original dates were extended in 2026 — the eCFR has the dates in force) of the 2024 rule (its original dates were extended in 2026; the eCFR has the dates in force)
+- <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">Federal Register: Final Rule (28 CFR Part 35)</a> — Full legal text of the 2024 rule (its original dates were extended in 2026; the eCFR has the dates in force)
 
 **Statewide sources:**
 
@@ -1946,17 +1949,17 @@ For all Illinois state agencies, the applicable deadline is **April 26, 2027** (
 
 ### Is the April 26, 2027 deadline final, or could a court move it back?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Quick answer:** April 26, 2027 is the compliance date in current federal law, but it is not beyond change. It was set by an Interim Final Rule that DOJ could still revise after reviewing public comments, a pending federal lawsuit asks a court to strike the extension and restore the original 2026 deadline, and DOJ's 2026 regulatory agenda flags a possible future proposal to revise parts of the rule itself. Plan your remediation so your agency would be in good shape under either date.
 
 **Three ways the date — or the rule — could move:**
 
-**1. DOJ could revise its own rule.** The extension was issued as an <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">Interim Final Rule</a> — effective immediately on April 20, 2026, with a public comment period that closed June 22, 2026. DOJ can still revise an interim final rule when it finalizes it. As of November 25, 2026, DOJ has published no follow-up rule confirming, revising, or withdrawing the extension.
+**1. DOJ could revise its own rule.** The extension was issued as an <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">Interim Final Rule</a> — effective immediately on April 20, 2026, with a public comment period that closed June 22, 2026. DOJ can still revise an interim final rule when it finalizes it. As of December 5, 2026, DOJ has published no follow-up rule confirming, revising, or withdrawing the extension.
 
-**2. A court could vacate the extension.** In _National Federation of the Blind v. Department of Justice_ (U.S. District Court for the District of Maryland, filed May 21, 2026), the NFB argues that DOJ and HHS violated the Administrative Procedure Act by extending the deadlines without notice-and-comment rulemaking, and asks the court to restore the original compliance dates. The NFB moved for summary judgment on September 28, 2026 (a request that the court decide the case on the written record, without a trial), and on November 13, 2026 the court granted the government's request for more time to respond. As of November 25, 2026, no ruling has been issued. (<a href="https://nfb.org/about-us/press-room/national-federation-blind-sues-government-over-delay-accessibility-rules" target="_blank" rel="noopener noreferrer">NFB press release</a> · <a href="https://www.courtlistener.com/docket/73378158/national-federation-of-the-blind-v-department-of-justice/" target="_blank" rel="noopener noreferrer">case docket</a>)
+**2. A court could vacate the extension.** In _National Federation of the Blind v. Department of Justice_ (U.S. District Court for the District of Maryland, filed May 21, 2026), the NFB argues that DOJ and HHS violated the Administrative Procedure Act by extending the deadlines without notice-and-comment rulemaking, and asks the court to restore the original compliance dates. The NFB moved for summary judgment on September 28, 2026 (a request that the court decide the case on the written record, without a trial), and on November 13, 2026 the court granted the government's request for more time to respond. The docket shows two more filings on November 25, 2026: a further motion for more time, and a response in opposition. As of December 5, 2026, no ruling has been issued. (<a href="https://nfb.org/about-us/press-room/national-federation-blind-sues-government-over-delay-accessibility-rules" target="_blank" rel="noopener noreferrer">NFB press release</a> · <a href="https://www.courtlistener.com/docket/73378158/national-federation-of-the-blind-v-department-of-justice/" target="_blank" rel="noopener noreferrer">case docket</a>)
 
-**3. DOJ could propose changes to the rule itself, not just its date.** DOJ's 2026 regulatory agenda, published August 14, 2026, lists this rulemaking at the final-rule stage and says the Department "is considering whether to extend the deadlines for implementation of the final rule then publish a Notice of Proposed Rulemaking (NPRM) to reconsider whether some of the regulatory provisions imposed by the April 24, 2024 rule could be made less burdensome." The NPRM's timing is listed as "To Be Determined," and no proposal has been published. The interim rule itself says DOJ "will consider issuing an NPRM providing members of the public with an opportunity to comment on the substance of the 2024 final rule." If DOJ does issue one, it would go through public notice and comment before anything changed — and the IITAA would still require WCAG 2.1 Level AA in the meantime. (<a href="https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=1190-AA82" target="_blank" rel="noopener noreferrer">2026 Unified Agenda entry, RIN 1190-AA82 (reginfo.gov)</a>)
+**3. DOJ could propose changes to the rule itself, not just its date.** DOJ's 2026 regulatory agenda, published August 14, 2026, lists this rulemaking at the final-rule stage and says the Department "is considering whether to extend the deadlines for implementation of the final rule then publish a Notice of Proposed Rulemaking (NPRM) to reconsider whether some of the regulatory provisions imposed by the April 24, 2024 rule could be made less burdensome." (The entry does not mention the April 20, 2026 extension. Its timetable lists an interim final rule for July 2026 and the NPRM as "To Be Determined"; as of December 5, 2026, DOJ has published neither a second interim rule nor a proposal.) The interim rule itself says DOJ "will consider issuing an NPRM providing members of the public with an opportunity to comment on the substance of the 2024 final rule and any changes proposed by the Department." If DOJ does issue one, it would go through public notice and comment before anything changed — and the IITAA would still require WCAG 2.1 Level AA in the meantime. (<a href="https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=1190-AA82" target="_blank" rel="noopener noreferrer">2026 Unified Agenda entry, RIN 1190-AA82 (reginfo.gov)</a>)
 
 **What this means in practice:**
 
@@ -1975,9 +1978,9 @@ For all Illinois state agencies, the applicable deadline is **April 26, 2027** (
 
 ### Did the federal deadline extension give Illinois agencies an extra year?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
-**Quick answer:** No — not for the standard your content must meet. The extension moved only the date when the **federal ADA Title II web rule** becomes enforceable. Under the IITAA, anything your agency builds, buys, or substantially changes has had to meet WCAG 2.1 Level AA since **June 24, 2024** (older technology was held to WCAG 2.0 Level AA under IITAA 2.0), and that obligation never moved.
+**Quick answer:** No — not for the standard your content must meet. The extension moved only the date from which the **federal ADA Title II web rule's** WCAG 2.1 Level AA standard applies. Under the IITAA, anything your agency builds, buys, or substantially changes has had to meet WCAG 2.1 Level AA since **June 24, 2024** (technology built or bought from January 18, 2018 up to that date was held to WCAG 2.0 Level AA under IITAA 2.0), and that obligation never moved.
 
 **Illinois DoIT said this directly when the extension was announced (April 20, 2026):**
 
@@ -1989,8 +1992,8 @@ For all Illinois state agencies, the applicable deadline is **April 26, 2027** (
 
 | Obligation | Standard | Status for Illinois state agencies |
 | ---------- | -------- | ---------------------------------- |
-| **IITAA 2.1 Standards** (state law) | WCAG 2.1 Level AA | **In effect since June 24, 2024** for anything you build, buy, or substantially change (older technology: WCAG 2.0 Level AA under IITAA 2.0) |
-| **ADA Title II web rule** (federal) | WCAG 2.1 Level AA | Enforceable **beginning April 26, 2027** (as extended) |
+| **IITAA 2.1 Standards** (state law) | WCAG 2.1 Level AA | **In effect since June 24, 2024** for anything you build, buy, or substantially change (technology built or bought from January 18, 2018 up to that date: WCAG 2.0 Level AA under IITAA 2.0) |
+| **ADA Title II web rule** (federal) | WCAG 2.1 Level AA | Compliance required **beginning April 26, 2027** (as extended) |
 
 **The practical takeaway:** the federal extension is breathing room for the *enforcement* clock, not a pause on the *requirement*. DoIT's framing — that the extended timeline "provides welcome opportunity to build on this momentum" — treats the extra year as implementation time, which is exactly how agencies should use it. DoIT's own guidance page on the federal rule puts it plainly: "Because this is the same requirement as the Illinois Information Technology Accessibility Act (IITAA), Illinois agencies have a head start, but there is still work to do." (<a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/doj-rule.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: DOJ Rule on Web Accessibility</a>)
 
@@ -2003,13 +2006,13 @@ For all Illinois state agencies, the applicable deadline is **April 26, 2027** (
 
 ### Can we face complaints or lawsuits before April 2027?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
-**Quick answer:** Yes. April 26, 2027 is when the web rule's **specific WCAG 2.1 AA technical standard** becomes enforceable — it isn't a grace period. Title II's general nondiscrimination and effective-communication obligations have bound state agencies since the early 1990s and are enforceable today.
+**Quick answer:** Yes. April 26, 2027 is the date from which the web rule's **specific WCAG 2.1 AA technical standard** applies — it isn't a grace period. Title II's general nondiscrimination and effective-communication obligations have bound state agencies since the early 1990s and are enforceable today.
 
 **Three ways that can happen right now:**
 
-1. **DOJ complaints and investigations under existing Title II duties.** The general regulation (28 CFR § 35.130) has required equal access to services, programs, and activities since 1992 — inaccessible web content can violate it today, without waiting for the web rule's date. Individuals don't have to wait for 2027 to file. A Title II complaint is generally due within 180 days of the barrier they ran into (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-F/section-35.170" target="_blank" rel="noopener noreferrer">28 CFR § 35.170</a>), and DOJ says public entities "still must comply with these ADA obligations with respect to their web content and mobile apps, including before this rule's effective date" (<a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">89 FR 31320</a>).
+1. **DOJ complaints and investigations under existing Title II duties.** The general regulation (28 CFR § 35.130) has required equal access to services, programs, and activities since it took effect in January 1992 (it was published in 1991) — inaccessible web content can violate it today, without waiting for the web rule's date. Individuals don't have to wait for 2027 to file. A Title II complaint is generally due within 180 days of the barrier they ran into (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-F/section-35.170" target="_blank" rel="noopener noreferrer">28 CFR § 35.170</a>), and DOJ says public entities "still must comply with these ADA obligations with respect to their web content and mobile apps, including before this rule's effective date" (<a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">89 FR 31320</a>).
 
 2. **Private lawsuits.** People can sue under Title II directly (42 U.S.C. § 12133), and suits over effective communication or program access don't have to wait for the web rule's dates.
 
@@ -2019,9 +2022,9 @@ For all Illinois state agencies, the applicable deadline is **April 26, 2027** (
 
 — <a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-E/section-35.160" target="_blank" rel="noopener noreferrer">28 CFR § 35.160(a)(1) (eCFR)</a>
 
-If a person with a disability cannot use your PDF, form, or page today, § 35.160 already requires an accessible alternative today — the 2027 date doesn't push that back.
+If a person with a disability cannot use your PDF, form, or page today, § 35.160 already requires you to take appropriate steps today so that the communication is as effective for that person as for others — the 2027 date doesn't push that back.
 
-**And separately: the IITAA applies now.** The state-law requirement has applied for years — WCAG 2.1 Level AA under IITAA 2.1 since June 24, 2024 for anything built, bought, or substantially changed, and WCAG 2.0 Level AA under IITAA 2.0 before that — see [How is the IITAA enforced?](#compliance-requirements-iitaa-and-ada-title-ii-how-is-the-iitaa-enforced)
+**And separately: the IITAA applies now.** The state-law requirement has applied for years — WCAG 2.1 Level AA under IITAA 2.1 since June 24, 2024 for anything built, bought, or substantially changed, and WCAG 2.0 Level AA under IITAA 2.0 from January 18, 2018 — see [How is the IITAA enforced?](#compliance-requirements-iitaa-and-ada-title-ii-how-is-the-iitaa-enforced)
 
 **See also:** [Who's going to notice if we're not compliant by April 26, 2027?](#common-concerns-who-s-going-to-notice-if-we-re-not-compliant-by-april-26-2027) | [When must we comply with the ADA Title II rule?](#compliance-requirements-iitaa-and-ada-title-ii-when-must-we-comply-with-the-ada-title-ii-rule)
 
@@ -2033,7 +2036,7 @@ If a person with a disability cannot use your PDF, form, or page today, § 35.16
 
 ### What does the April 2027 deadline cover?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **See also:** [What does the IITAA cover?](#compliance-requirements-iitaa-and-ada-title-ii-what-does-the-iitaa-cover) for comparison with Illinois state requirements.
 
@@ -2046,7 +2049,7 @@ If a person with a disability cannot use your PDF, form, or page today, § 35.16
 - **Social media** — Posts, images, and videos shared on social platforms (going forward).
 - **Third-party content** — Embedded tools, maps, dashboards, widgets provided through contracts.
 
-**Why the scope is so broad:** Government services have moved online rapidly, especially since 2020. What used to be in-person services are now digital, making digital accessibility essential for equal access.
+**Why the scope is so broad:** Services that used to be in person are now often digital, which makes digital accessibility essential for equal access.
 
 **Verbatim from 28 CFR § 35.200(a):**
 
@@ -2062,7 +2065,7 @@ The "directly or through contractual, licensing, or other arrangements" language
 
 ### Does ADA Title II apply to internal documents?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **See also:** [Does our agency's password-protected intranet need to be accessible?](#website-accessibility-does-our-agency-s-password-protected-intranet-need-to-be-accessible) | [What about archived documents on the intranet?](#website-accessibility-what-about-archived-documents-on-the-intranet) | [Do all documents need to be accessible?](#content-accessibility-documents-pdfs-presentations-do-all-documents-need-to-be-accessible)
 
@@ -2079,7 +2082,7 @@ The "directly or through contractual, licensing, or other arrangements" language
 - **Internal databases and systems** — Administrative systems, internal reporting tools, and employee-facing applications not accessible to the public
 - **Draft documents** — Work-in-progress content that has not been published or shared publicly
 
-**Public-facing documents/content** (clearly covered by ADA Title II) includes:
+**Public-facing documents/content** (covered by the web rule when posted on the web or in an app) includes:
 
 - **Public websites** — Any content accessible to the public, even if primarily intended for specific audiences
 - **Publicly shared documents** — PDFs, Word docs, or presentations posted on public websites or shared via public links
@@ -2087,7 +2090,7 @@ The "directly or through contractual, licensing, or other arrangements" language
 - **Content accessible without login** — Any digital content that can be accessed without authentication, even if not actively promoted
 - **Documents shared with external partners** — Content shared with contractors, grantees, or other external parties
 
-**Important distinction:** If a document is accessible to anyone outside your organization (even if not widely publicized), it may be considered public-facing and subject to ADA Title II requirements.
+**Important:** The federal rule doesn't turn on whether content is "public-facing" (see the start of this answer). The two lists are here because the IITAA's E205.2 and E205.3 treat public-facing and non-public-facing content differently.
 
 **Internal content is covered by these rules:**
 
@@ -2101,7 +2104,7 @@ The "directly or through contractual, licensing, or other arrangements" language
 
 — <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: IITAA</a>
 
-The IITAA reaches "information systems and information technologies" — language that is **not** limited to public-facing content. For Illinois state agencies, internal portals, employee tools, kiosks, office multifunction printers, and telecommunications equipment all fall within IITAA's scope, regardless of whether the federal ADA Title II web rule reaches them. Whatever the federal rule's reach, the IITAA requires intranet pages and the internal content types listed in E205.3 to meet WCAG 2.1 Level AA.
+The IITAA reaches "information systems and information technologies" — language that is **not** limited to public-facing content. For Illinois state agencies, internal portals, employee tools, kiosks, office multifunction printers, and telecommunications equipment all fall within IITAA's scope, regardless of whether the federal ADA Title II web rule reaches them. Whatever the federal rule's reach, the IITAA 2.1 Standards require intranet pages and the internal content types listed in E205.3 to meet WCAG 2.1 Level AA when they are built, bought, or substantially changed (for unaltered legacy technology, see E202.2).
 
 **Best practice:** Make internal documents accessible proactively. It's easier than retrofitting later, and you may have employees with disabilities who need access. Additionally, internal documents often become public-facing over time, and making them accessible from the start avoids future remediation work.
 
@@ -2110,7 +2113,7 @@ The IITAA reaches "information systems and information technologies" — languag
 **Federal sources:**
 
 - <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">ADA Title II Web Rule Fact Sheet</a> — DOJ's plain-language summary; it says the rule "applies to web content that a state or local government provides or makes available"
-- <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">Federal Register: Final Rule (28 CFR Part 35)</a> — Full legal text (2024 text; its original dates were extended in 2026 — the eCFR has the dates in force) defining scope of covered content
+- <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">Federal Register: Final Rule (28 CFR Part 35)</a> — Full legal text of the 2024 rule (its original dates were extended in 2026; the eCFR has the dates in force), defining the scope of covered content
 - <a href="https://archive.ada.gov/ada_title_I.htm" target="_blank" rel="noopener noreferrer">ADA Title I Overview (archive.ada.gov)</a> — Employment provisions requiring reasonable accommodations
 - <a href="https://www.ada.gov/law-and-regs/ada/" target="_blank" rel="noopener noreferrer">ADA Statute (as amended)</a> — Full ADA text including Title I employment provisions (the Title I regulations themselves are EEOC's, at 29 CFR part 1630)
 - <a href="https://www.hhs.gov/civil-rights/for-individuals/disability/section-504-rehabilitation-act-of-1973/part-84-final-rule-fact-sheet/index.html" target="_blank" rel="noopener noreferrer">HHS: Section 504 Final Rule Fact Sheet (45 CFR Part 84)</a> — Requirements for recipients of HHS funding, including web and mobile accessibility
@@ -2122,9 +2125,9 @@ The IITAA reaches "information systems and information technologies" — languag
 
 ### Did the Section 504 web deadlines change too?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
-**Quick answer:** Yes — in a move parallel to DOJ's, HHS extended the web and mobile-app compliance dates of its 2024 Section 504 rule by one year. This is **context, not a new obligation to track for its own sake**: your load-bearing requirements remain the IITAA, ADA Title II, and WCAG 2.1 Level AA. But if your agency receives HHS funding, the parallel clock is worth knowing about.
+**Quick answer:** Yes — in a move parallel to DOJ's, HHS extended the web and mobile-app compliance dates of its 2024 Section 504 rule by one year. This is **context, not a new obligation to track for its own sake**: the requirements that apply to you remain the IITAA, ADA Title II, and WCAG 2.1 Level AA. But if your agency receives HHS funding, the parallel clock is worth knowing about.
 
 **What happened:** HHS's 2024 rule updating its Section 504 regulations (45 CFR part 84) set web/mobile accessibility deadlines for recipients of HHS federal financial assistance, using the same WCAG 2.1 Level AA standard. HHS then published an <a href="https://www.federalregister.gov/documents/2026/05/11/2026-09266/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">Interim Final Rule</a> — effective May 7, 2026, published May 11, 2026, with a comment period that closed July 6, 2026 — extending those dates by one year:
 
@@ -2133,7 +2136,7 @@ The IITAA reaches "information systems and information technologies" — languag
 | Fifteen or more employees | May 11, 2027 |
 | Fewer than fifteen employees | May 10, 2028 |
 
-The technical standard (WCAG 2.1 Level AA) is unchanged. As of November 25, 2026, HHS has not finalized, revised, or withdrawn the interim rule. Like DOJ's extension, the HHS extension is challenged in the pending _National Federation of the Blind_ lawsuit — see [Is the April 26, 2027 deadline final, or could a court move it back?](#compliance-requirements-iitaa-and-ada-title-ii-is-the-april-26-2027-deadline-final-or-could-a-court-move-it-back)
+The technical standard (WCAG 2.1 Level AA) is unchanged. As of December 5, 2026, HHS has not finalized, revised, or withdrawn the interim rule. Like DOJ's extension, the HHS extension is challenged in the pending _National Federation of the Blind_ lawsuit — see [Is the April 26, 2027 deadline final, or could a court move it back?](#compliance-requirements-iitaa-and-ada-title-ii-is-the-april-26-2027-deadline-final-or-could-a-court-move-it-back)
 
 **Why this doesn't change your plan:**
 
@@ -2152,7 +2155,7 @@ The technical standard (WCAG 2.1 Level AA) is unchanged. As of November 25, 2026
 
 ### How do I test my website for accessibility?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **See also:** [Is there a quick way to test PDF files for accessibility?](#content-accessibility-documents-pdfs-presentations-is-there-a-quick-way-to-test-pdf-files-for-accessibility) (for testing PDF documents specifically)
 
@@ -2162,9 +2165,9 @@ Use a combination of automated and manual testing:
 
 **Automated Testing Tools (free):**
 
-- **WAVE** — <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">https://wave.webaim.org/</a> (browser extension). Illinois DoIT notes that WAVE "can't (yet) test within shadow DOMs," and advises that unless you're sure your site doesn't use them, you probably shouldn't use WAVE (<a href="https://doit.illinois.gov/initiatives/accessibility/testing.html" target="_blank" rel="noopener noreferrer">DoIT: Testing</a>). axe DevTools, which DoIT also lists, is a good alternative
-- **axe DevTools** — <a href="https://www.deque.com/axe/" target="_blank" rel="noopener noreferrer">https://www.deque.com/axe/</a> (browser extension)
-- **ANDI** — <a href="https://www.ssa.gov/accessibility/andi/help/install.html" target="_blank" rel="noopener noreferrer">https://www.ssa.gov/accessibility/andi/help/install.html</a> (bookmarklet)
+- **WAVE** — <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">WAVE web accessibility evaluation tool</a> (browser extension). Illinois DoIT notes that WAVE "can't (yet) test within shadow DOMs," and advises that unless you're sure your site doesn't use them, you probably shouldn't use WAVE (<a href="https://doit.illinois.gov/initiatives/accessibility/testing.html" target="_blank" rel="noopener noreferrer">DoIT: Testing</a>). axe DevTools, which DoIT also lists, is a good alternative
+- **axe DevTools** — <a href="https://www.deque.com/axe/" target="_blank" rel="noopener noreferrer">Deque: axe tools</a> (browser extension)
+- **ANDI** — <a href="https://www.ssa.gov/accessibility/andi/help/install.html" target="_blank" rel="noopener noreferrer">Social Security Administration: install ANDI</a> (bookmarklet)
 - **Lighthouse** — Built into Chrome DevTools.
 
 **Manual Testing:**
@@ -2176,7 +2179,7 @@ Use a combination of automated and manual testing:
 
 **Screen Reader Testing (practical approach):**
 
-You don't need to become a screen reader expert, but basic testing helps identify critical barriers:
+A basic pass can reveal critical barriers, but Illinois DoIT cautions that screen reader testing "is harder than it seems" and says not to do it "without getting some training" (<a href="https://doit.illinois.gov/initiatives/accessibility/testing.html" target="_blank" rel="noopener noreferrer">DoIT: Accessibility testing</a>). Treat the steps below as a first look, not a full test:
 
 | Screen Reader | Platform  | Cost     | Best For                       |
 | ------------- | --------- | -------- | ------------------------------ |
@@ -2200,13 +2203,13 @@ You don't need to become a screen reader expert, but basic testing helps identif
 
 - Are headings announced with their level (Heading Level 1, Heading Level 2)?
 - Are form fields announced with their labels?
-- Are images described meaningfully (or announced as decorative)?
+- Are meaningful images described, and are decorative images skipped (not read at all)?
 - Can you complete key tasks (submit a form, navigate to important content)?
 - Are error messages announced when they appear?
 
 **Testing a whole site with a real screen reader?** Pressing through every page by hand is slow, and what NVDA says is gone unless someone writes it down. ICJIA's free **voicecap** tool takes NVDA through every page on a site's sitemap or a list of pages — line by line, heading by heading, and control by control — and saves every word NVDA says as transcripts, with a plain-language report and a dated, fingerprinted record. A person still reviews the results; voicecap does the key presses and the record keeping. See [What is voicecap, and why did ICJIA build it?](#screen-reader-testing-voicecap-what-is-voicecap-and-why-did-icjia-build-it)
 
-**Illinois testing guidance:** <a href="https://doit.illinois.gov/initiatives/accessibility/testing.html" target="_blank" rel="noopener noreferrer">https://doit.illinois.gov/initiatives/accessibility/testing.html</a>
+**Illinois testing guidance:** <a href="https://doit.illinois.gov/initiatives/accessibility/testing.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: Accessibility testing</a>
 
 **See also:** [What are the most common accessibility mistakes and issues to avoid?](#common-concerns-what-are-the-most-common-accessibility-mistakes-and-issues-to-avoid) | [I'm a web developer. Where do I start?](#getting-started-i-m-a-web-developer-where-do-i-start) | [How do we ensure accessibility compliance with third-party tools?](#procurement-and-third-party-tools-how-do-we-ensure-accessibility-compliance-with-third-party-tools-like-lmss-docebo-docusign-tableau-arcgis-and-canva) | [How is voicecap different from automated checkers like axe, Pa11y, Lighthouse, or SiteImprove?](#screen-reader-testing-voicecap-how-is-voicecap-different-from-automated-checkers-like-axe-pa11y-lighthouse-or-siteimprove)
 
@@ -2219,9 +2222,9 @@ You don't need to become a screen reader expert, but basic testing helps identif
 
 ### Why does SiteImprove (or another scanner) show 98% when axe-core shows 100%?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
-**Quick answer:** The two tools are scoring different rule sets. **axe-core**, when it's run with only its WCAG 2.0/2.1 Level A and Level AA rule tags, checks the actual ADA Title II / IITAA 2.1 target. **SiteImprove's overall score** rolls in WCAG **AAA** criteria, ARIA authoring practices, and SiteImprove's own "best practices" alongside AA. Items in those extra categories pull the score below 100 even when every Level A and Level AA rule is satisfied. So the 2-point gap between "100" and "98" often sits in AAA or best-practice rules the law doesn't require — the per-finding breakdown will tell you for sure.
+**Quick answer:** The two tools are scoring different rule sets. **axe-core**, when it's run with only its WCAG 2.0/2.1 Level A and Level AA rule tags, checks the actual ADA Title II / IITAA 2.1 target. **SiteImprove's overall score** rolls in WCAG **AAA** criteria, ARIA authoring practices, and SiteImprove's own "best practices" alongside AA. Items in those extra categories pull the score below 100 even when every Level A and Level AA rule is satisfied. (axe-core itself reports no score — it lists violations. "100" here means zero violations, or the 100 that Lighthouse and similar tools compute from axe's results.) So the 2-point gap between "100" and "98" often sits in AAA or best-practice rules the law doesn't require — the per-finding breakdown will tell you for sure.
 
 **A worked example (real ICJIA SiteImprove export, May 6, 2026):**
 
@@ -2251,29 +2254,29 @@ The ~98 rollup score is being pulled down by three AAA criteria and one editoria
 - The **ADA Title II web rule** (28 CFR § 35.200(b)(1)–(2) requires **WCAG 2.1 Level A and AA**, full stop — no AAA mandate; paragraph (b)(3) is the one that incorporates WCAG 2.1 by reference).
 - **IITAA 2.1 Standards** (also cite **WCAG 2.1 Level AA** — see [When did the current IITAA standards take effect?](#compliance-requirements-iitaa-and-ada-title-ii-when-did-the-current-iitaa-standards-take-effect)).
 
-**Why axe-core stays at 100 here:**
+**Why axe-core reports zero violations here:**
 
 When axe-core is run with only its WCAG 2.0/2.1 Level A and Level AA tags (`runOnly`: `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`), axe's own "best practice" rules stay out of the run. (The axe check built into voicecap is broader: it adds WCAG 2.2 Level AA and best-practice rules.) AAA rules are disabled in axe-core by default regardless. (Note: a bare `axe.run()` with no tag filter *would* include best-practice rules — the tag restriction is what scopes the audit to the legal standard.) So axe-core and SiteImprove aren't disagreeing about the WCAG 2.1 AA result — they're scoring different rule sets.
 
 **How to read a SiteImprove report when AA is your target:**
 
-When a manager or auditor cites "your SiteImprove score is X," ask three questions:
+When you read a SiteImprove score, ask three questions:
 
 1. **What conformance level are the sub-100 items at?** AAA findings don't fail an AA audit. The "Conformance" column in SiteImprove's CSV exports tells you this directly.
 2. **Are any of them "best practices" rather than WCAG criteria?** Editorial rules like "overuse of italics" aren't in WCAG. SiteImprove labels these as "Accessibility best practices" — not "A," "AA," or "AAA."
-3. **What's the score if you filter to Level A + Level AA only?** That's the number that lines up with the ADA Title II / IITAA 2.1 target, for the parts of WCAG a scanner can check. In the worked example above, it's 100%.
+3. **What's the result with the filter set to the conformance target?** Illinois DoIT's Siteimprove guide tells state staff to select Level A, Level AA, and WAI-ARIA Authoring Practices (<a href="https://doit.illinois.gov/initiatives/accessibility/guides/siteimprove.html" target="_blank" rel="noopener noreferrer">DoIT: Siteimprove</a>). Level A plus Level AA is what lines up with the ADA Title II / IITAA 2.1 target, for the parts of WCAG a scanner can check. In the worked example above, no Level A or AA finding remained.
 
-If the answer is "all sub-100 findings are AAA or best-practice," the rollup score is misleading for legal-compliance purposes — on the automated checks for the standard the law actually requires, the site is at 100%.
+If the answer is "all sub-100 findings are AAA or best-practice," the overall score is not the WCAG 2.1 AA result — on the automated checks for the standard the law requires, the site has no Level A or AA failures. (Automated checks cover only part of WCAG; a clean scan is not a finding of conformance.)
 
 **Why is the rollup formula like this?**
 
-SiteImprove sells a single accessibility score because customers want a single number to track over time. To compute it, the platform mixes multiple rule families into one weighted average. That's reasonable as an editorial-quality dashboard. It's just not the right number to point at when the question is "are we WCAG 2.1 AA compliant under ADA Title II?" — that question wants the AA-only result.
+SiteImprove's overall score combines several rule families into one number. That is useful as a quality dashboard. It's just not the right number to point at when the question is "are we WCAG 2.1 AA compliant under ADA Title II?" — that question wants the Level A and AA result.
 
 **Practical takeaway:**
 
 Three rules of thumb when scanners disagree:
 
-- **Aiming for AAA is admirable but not required.** WCAG 2.1 AAA is a stretch goal. Hitting AA is what the law asks for. Ship at AA, then chase AAA where it adds real value (e.g., enhanced contrast for vision-impaired users, larger tap targets for motor-impaired users).
+- **Aiming for AAA is admirable but not required.** WCAG 2.1 AAA is a stretch goal. Hitting AA is what the law asks for. Meet AA first, then add AAA where it helps (for example, higher contrast for people with low vision, or larger tap targets for people with limited dexterity).
 - **SiteImprove "best practices" are editorial guidance, not law.** Treat them like internal style-guide items: useful, opinion-bearing, sometimes worth fixing, but not part of compliance.
 - **When tools disagree, look at rule sets first, not scores.** Two tools showing different scores on the same site usually means they're testing different criteria, not that one is wrong. Get the per-finding breakdown — it almost always explains the gap.
 
@@ -2322,15 +2325,15 @@ Three rules of thumb when scanners disagree:
 
 ### Can’t we just use an accessibility overlay/widget (a “one-click fix”) instead of doing remediation?
 
-{updated:2026-11-06}
+{updated:2026-12-05}
 
 **Quick answer:** No. Overlays/widgets can add UI features, but they **do not reliably make a site conform to WCAG 2.1 Level AA** because accessibility issues usually require **fixing the underlying code and content**. Also, **conformance cannot be validated by automation alone**.
 
 **Why overlays don’t solve compliance:**
 
-- **WCAG issues are often structural** (labels, headings, keyboard behavior, focus order, meaningful text alternatives, error handling). These require real fixes in templates, components, and content—not a layer on top.
+- **WCAG issues are often structural** (labels, headings, keyboard behavior, focus order, meaningful text alternatives, error handling). These require real fixes in templates, components, and content — not a layer on top.
 - **Automation limits still apply.** If a tool can’t determine conformance on its own, an overlay (which is largely automation) can’t guarantee compliance either.
-- **Practitioners rate them poorly, and Illinois DoIT advises against them.** In WebAIM's latest survey of accessibility practitioners, 67% rated overlays "not very" or "not at all" effective. Illinois DoIT's Office of Information Accessibility "currently advises against including overlays on State websites."
+- **Practitioners rate them poorly, and Illinois DoIT advises against them.** In WebAIM's most recent survey of accessibility practitioners (January 2021), 67% rated overlays "not very" or "not at all" effective. Illinois DoIT's Office of Information Accessibility "currently advises against including overlays on State websites."
 
 **What to do instead (the practical manager approach):**
 
@@ -2349,7 +2352,7 @@ Three rules of thumb when scanners disagree:
 
 ### What WCAG requirements are commonly overlooked?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **See also:** [What are the most common accessibility mistakes and issues to avoid?](#common-concerns-what-are-the-most-common-accessibility-mistakes-and-issues-to-avoid) | [How do I test my website for accessibility?](#website-accessibility-how-do-i-test-my-website-for-accessibility) | [How is voicecap different from automated checkers like axe, Pa11y, Lighthouse, or SiteImprove?](#screen-reader-testing-voicecap-how-is-voicecap-different-from-automated-checkers-like-axe-pa11y-lighthouse-or-siteimprove)
 
@@ -2387,7 +2390,7 @@ Beyond the most common issues (alt text, color contrast, headings), these WCAG 2
 
 #### Document-Specific Requirements Often Missed (PDFs, Word, Excel, PowerPoint)
 
-These requirements apply to all documents, not just websites:
+These apply to documents as well as web pages:
 
 1. **Document language (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#language-of-page" target="_blank" rel="noopener noreferrer">SC 3.1.1 - Level A</a>)** — Set the document language in document properties. Screen readers use this to pronounce words correctly.
 
@@ -2409,7 +2412,7 @@ These requirements apply to all documents, not just websites:
 
 When your agency uses third-party platforms (Docebo, DocuSign, Tableau, ArcGIS, survey tools, etc.):
 
-1. **Vendor claims ≠ your compliance** — A vendor saying "we're accessible" doesn't mean your implementation is accessible. Your content, configurations, and customizations must also be accessible.
+1. **A vendor's claim is not your compliance** — A vendor saying "we're accessible" doesn't mean your implementation is accessible. Your content, configurations, and customizations must also be accessible.
 
 2. **Interactive elements must be keyboard accessible (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#keyboard" target="_blank" rel="noopener noreferrer">SC 2.1.1 - Level A</a>)** — If users can't complete a workflow using only a keyboard, it fails. Test all critical user paths.
 
@@ -2447,7 +2450,7 @@ These requirements are often missed because:
 
 ### What color contrast ratio is required?
 
-{updated:2026-08-13}
+{updated:2026-12-05}
 
 > **Note:** "SC" = Success Criterion. Look up any SC number at the <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1" target="_blank" rel="noopener noreferrer">WCAG 2.1 Quick Reference</a>.
 
@@ -2467,7 +2470,7 @@ For WCAG 2.1 Level AA:
 
 — <a href="https://www.w3.org/TR/WCAG21/#contrast-minimum" target="_blank" rel="noopener noreferrer">WCAG 2.1 SC 1.4.3 (W3C, normative)</a>
 
-**Check contrast:** <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer">https://webaim.org/resources/contrastchecker/</a>
+**Check contrast:** <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer">WebAIM Contrast Checker</a>
 
 **Visual example: Color contrast ratios**
 
@@ -2489,7 +2492,7 @@ For WCAG 2.1 Level AA:
 
 ### What are focus indicators and why do they matter?
 
-{updated:2026-01-06}
+{updated:2026-12-05}
 
 > **Note:** "SC" = Success Criterion. Look up any SC number at the <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1" target="_blank" rel="noopener noreferrer">WCAG 2.1 Quick Reference</a>.
 
@@ -2507,7 +2510,7 @@ Users who navigate by keyboard (including screen reader users, users with motor 
 
 1. **Removing outlines with CSS** — `outline: none` or `outline: 0` without providing an alternative focus style removes focus indicators entirely. This is a WCAG failure.
 
-2. **Low-contrast focus indicators** — Focus indicators must meet the 3:1 contrast requirement against adjacent colors (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#non-text-contrast" target="_blank" rel="noopener noreferrer">SC 1.4.11 Non-text Contrast - Level AA</a>).
+2. **Low-contrast focus indicators** — A focus indicator you style yourself must have 3:1 contrast against adjacent colors; the browser's unmodified default indicator is exempt (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#non-text-contrast" target="_blank" rel="noopener noreferrer">SC 1.4.11 Non-text Contrast - Level AA</a>).
 
 3. **Invisible focus on certain backgrounds** — A blue outline may be visible on white but invisible on dark blue backgrounds.
 
@@ -2542,13 +2545,13 @@ Users who navigate by keyboard (including screen reader users, users with motor 
 **WCAG Reference:**
 
 - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#focus-visible" target="_blank" rel="noopener noreferrer">Success Criterion 2.4.7 Focus Visible - Level AA</a> — Focus indicator must be visible
-- <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#non-text-contrast" target="_blank" rel="noopener noreferrer">Success Criterion 1.4.11 Non-text Contrast - Level AA</a> — Focus indicators need 3:1 contrast
+- <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#non-text-contrast" target="_blank" rel="noopener noreferrer">Success Criterion 1.4.11 Non-text Contrast - Level AA</a> — Focus indicators you style yourself need 3:1 contrast against adjacent colors
 
 **See also:** [What color contrast ratio is required?](#website-accessibility-what-color-contrast-ratio-is-required) | [I'm a web developer. Where do I start?](#getting-started-i-m-a-web-developer-where-do-i-start) | [How do I test my website?](#website-accessibility-how-do-i-test-my-website-for-accessibility)
 
 ### Do I need to caption all videos?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 > **Note:** "SC" = Success Criterion. Look up any SC number at the <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1" target="_blank" rel="noopener noreferrer">WCAG 2.1 Quick Reference</a>.
 
@@ -2573,9 +2576,9 @@ Users who navigate by keyboard (including screen reader users, users with motor 
 
 — <a href="https://www.w3.org/TR/WCAG21/#audio-description-prerecorded" target="_blank" rel="noopener noreferrer">WCAG 2.1 SC 1.2.5 (W3C)</a>
 
-**Are AI-generated subtitles (like YouTube's auto-captions) enough?**
+**Are auto-generated captions (like YouTube's) enough?**
 
-**No.** AI-generated subtitles are a **starting point**, but they typically contain errors that must be corrected. Success Criterion 1.2.2 requires captions for prerecorded video, and W3C is clear about auto-captions: "Automatically-generated captions do not meet user needs or accessibility requirements, unless they are confirmed to be fully accurate. Usually they need significant editing." (<a href="https://www.w3.org/WAI/media/av/captions/" target="_blank" rel="noopener noreferrer">W3C: Captions/Subtitles</a>)
+**No.** Auto-generated captions are a **starting point**, but they typically contain errors that must be corrected. Success Criterion 1.2.2 requires captions for prerecorded video, and W3C is clear about auto-captions: "Automatically-generated captions do not meet user needs or accessibility requirements, unless they are confirmed to be fully accurate. Usually they need significant editing." (<a href="https://www.w3.org/WAI/media/av/captions/" target="_blank" rel="noopener noreferrer">W3C: Captions/Subtitles</a>)
 
 **Common accuracy issues with AI-generated captions:**
 
@@ -2587,7 +2590,7 @@ Users who navigate by keyboard (including screen reader users, users with motor 
 
 **What to do instead:**
 
-1. **Use AI subtitles as a starting point** — YouTube's auto-generated captions can save time, but to get to compliance you'll need to:
+1. **Use auto-generated captions as a starting point** — YouTube's auto-generated captions can save time, but to get to compliance you'll need to:
    - Review and edit the captions for accuracy
    - Correct misspellings and word errors
    - Add proper punctuation and capitalization
@@ -2631,7 +2634,7 @@ Users who navigate by keyboard (including screen reader users, users with motor 
 
 ### What about cognitive accessibility and plain language?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **Quick answer:** WCAG 2.1 Level AA includes several requirements that support cognitive accessibility: readable text, predictable navigation, error prevention, and sufficient time. Beyond WCAG compliance, plain language principles help make content accessible to users with cognitive disabilities, learning disabilities, limited literacy, and non-native speakers.
 
@@ -2649,7 +2652,7 @@ Users who navigate by keyboard (including screen reader users, users with motor 
 
 5. **Error suggestion** (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#error-suggestion" target="_blank" rel="noopener noreferrer">SC 3.3.3 - Level AA</a>) — When errors are detected, provide specific suggestions for correction.
 
-6. **Error prevention** (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#error-prevention-legal-financial-data" target="_blank" rel="noopener noreferrer">SC 3.3.4 - Level AA</a>) — For pages with legal commitments or financial transactions, allow users to review, correct, or confirm before final submission.
+6. **Error prevention** (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#error-prevention-legal-financial-data" target="_blank" rel="noopener noreferrer">SC 3.3.4 - Level AA</a>) — For pages that create legal commitments or financial transactions, change or delete a user's stored data, or submit test answers, make the submission reversible, check it for errors, or let the user review and confirm first.
 
 7. **Timing adjustable** (<a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#timing-adjustable" target="_blank" rel="noopener noreferrer">SC 2.2.1 - Level A</a>) — Users can extend time limits, important for users who need more time to read and process content.
 
@@ -2684,9 +2687,9 @@ Cognitive disabilities are the most common type of disability. According to the 
 
 ### How do I make forms accessible?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
-**Quick answer:** Give every form field a visible label that's programmatically associated with it, error messages must be clear and specific, and users must be able to navigate and complete the form using only a keyboard.
+**Quick answer:** Give every form field a visible label that's programmatically associated with it, write error messages that are clear and specific, and make sure the whole form can be completed using only a keyboard.
 
 **Critical elements of accessible forms:**
 
@@ -2696,12 +2699,13 @@ Cognitive disabilities are the most common type of disability. According to the 
 - Placeholder text is **not** a substitute for labels (it disappears when users start typing)
 - Group related fields (like address components) using `<fieldset>` and `<legend>`
 - Provide clear instructions before the form, not just inline
+- For fields that collect information about the user (name, email, phone, address), add the matching `autocomplete` value (SC 1.3.5 Identify Input Purpose - Level AA)
 
 **Example of correct labeling:**
 
 ```html
 <label for="email">Email Address</label>
-<input type="email" id="email" name="email" required />
+<input type="email" id="email" name="email" autocomplete="email" required />
 ```
 
 **2. Error Handling**
@@ -2763,13 +2767,14 @@ Cognitive disabilities are the most common type of disability. According to the 
 **WCAG References:**
 
 - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#labels-or-instructions" target="_blank" rel="noopener noreferrer">Success Criterion 3.3.2 Labels or Instructions - Level A</a>
+- <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#identify-input-purpose" target="_blank" rel="noopener noreferrer">Success Criterion 1.3.5 Identify Input Purpose - Level AA</a>
 - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#error-identification" target="_blank" rel="noopener noreferrer">Success Criterion 3.3.1 Error Identification - Level A</a>
 - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#error-suggestion" target="_blank" rel="noopener noreferrer">Success Criterion 3.3.3 Error Suggestion - Level AA</a>
 - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#error-prevention-legal-financial-data" target="_blank" rel="noopener noreferrer">Success Criterion 3.3.4 Error Prevention (Legal, Financial, Data) - Level AA</a>
 
 ### How do I make mobile apps accessible?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Quick answer:** Mobile apps your agency provides or makes available must meet the same WCAG 2.1 Level AA standards as websites. This includes proper labeling, keyboard/gesture navigation, sufficient color contrast, and compatibility with mobile screen readers (VoiceOver on iOS, TalkBack on Android).
 
@@ -2794,6 +2799,8 @@ Mobile apps that state and local governments provide or make available must meet
    - Voice control
 
 5. **Dynamic content** — Announce updates to screen readers (e.g., form validation, loading states)
+6. **Orientation** — Don't lock the app to portrait or landscape unless that is essential (SC 1.3.4 Orientation - Level AA)
+7. **Simple gestures** — Anything done with a multi-finger or path-based gesture (pinch, swipe) must also work with one finger and no traced path (a tap, double tap, or long press, for example), unless the gesture is essential (SC 2.5.1 Pointer Gestures - Level A)
 
 **Platform-specific guidance:**
 
@@ -2844,7 +2851,7 @@ Mobile apps that state and local governments provide or make available must meet
 - **Too-small touch targets** — Buttons or links that are hard to tap.
 - **Missing labels** — Icons without text descriptions.
 - **Poor focus management** — Focus gets lost or trapped.
-- **Inaccessible gestures** — Complex swipe patterns that can't be performed with assistive technology.
+- **Gesture-only controls** — Pinch, multi-finger, or swipe-path actions with no simple single-finger alternative such as a tap or long press (SC 2.5.1).
 - **No keyboard support** — App doesn't work with external keyboards.
 
 **Resources:**
@@ -2860,13 +2867,13 @@ Mobile apps that state and local governments provide or make available must meet
 
 ### Does our agency's password-protected intranet need to be accessible?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **See also:** [Does ADA Title II apply to internal documents?](#compliance-requirements-iitaa-and-ada-title-ii-does-ada-title-ii-apply-to-internal-documents) | [What about archived documents on the intranet?](#website-accessibility-what-about-archived-documents-on-the-intranet)
 
 **Quick answer:** Yes — for Illinois state agencies, plan on it. The IITAA 2.1 Standards require internal content to meet WCAG 2.1 Level AA when it's official agency business delivered as "Intranet content designed as a Web page" (or another listed kind of official communication, such as training materials, forms, and policy announcements). Whether the federal ADA Title II web rule also reaches an employee-only intranet is unsettled: the rule covers web content an agency "provides or makes available," with no "to the public" limit, and DOJ didn't exempt employee-only content when commenters asked. If an employee requests an accommodation, treat that as the top priority.
 
-**Verbatim from Illinois IITAA — why the intranet may still need to be accessible under state law:**
+**Verbatim from Illinois DoIT — why the intranet is covered under state law:**
 
 > "The Illinois Information Technology Accessibility Act (IITAA) requires Illinois agencies and universities to ensure that their **web sites, information systems, and information technologies** are accessible to people with disabilities." _(emphasis added)_
 
@@ -2876,7 +2883,7 @@ The IITAA's "information systems and information technologies" language is **bro
 
 **Full explanation:**
 
-**What the federal rule says — and doesn't:** The ADA Title II web rule covers "web content that a public entity provides or makes available, directly or through contractual, licensing, or other arrangements" (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200" target="_blank" rel="noopener noreferrer">28 CFR § 35.200(a)</a>). It doesn't say "to the public," and § 35.201 has no intranet exception. When commenters asked whether the rule covers "internal, non-public applications, such as web content used solely by employees," DOJ didn't say no. It said the rule covers web content "provided or made available by public entities within the scope of title II," and that complying with it "will not relieve title II entities of their distinct employment-related obligations under title I of the ADA" (<a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">89 FR 31320</a>). A login doesn't take content out of the rule either: DOJ said the password-protected documents exception "is not intended to apply to all content or functionality that a public entity offers that is password-protected." So don't count on an employee-only intranet being exempt from the federal rule. For Illinois agencies it doesn't change the to-do list: the IITAA already requires it.
+**What the federal rule says — and doesn't:** The ADA Title II web rule covers "web content that a public entity provides or makes available, directly or through contractual, licensing, or other arrangements" (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200" target="_blank" rel="noopener noreferrer">28 CFR § 35.200(a)</a>). It doesn't say "to the public," and § 35.201 has no intranet exception. When commenters asked whether the rule's definition of "web content" would cover "internal, non-public applications, such as web content used solely by employees," DOJ didn't say no. It said the rule covers web content "provided or made available by public entities within the scope of title II," and that complying with it "will not relieve title II entities of their distinct employment-related obligations under title I of the ADA" (<a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">89 FR 31320</a>). A login doesn't take content out of the rule either: DOJ said the password-protected documents exception "is not intended to apply to all content or functionality that a public entity offers that is password-protected." So don't count on an employee-only intranet being exempt from the federal rule. For Illinois agencies it doesn't change the to-do list: the IITAA already requires it.
 
 **What requires it, in order of weight:**
 
@@ -2888,9 +2895,9 @@ The IITAA's "information systems and information technologies" language is **bro
 
 **Resources:**
 
-- **IITAA Requirements:** <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">https://doit.illinois.gov/initiatives/accessibility/iitaa.html</a>
-- **ADA Title I (Employment):** <a href="https://archive.ada.gov/ada_title_I.htm" target="_blank" rel="noopener noreferrer">https://archive.ada.gov/ada_title_I.htm</a>
-- **ADA Title II Web Rule (scope):** <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">https://www.ada.gov/resources/2024-03-08-web-rule/</a>
+- **IITAA Requirements:** <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: IITAA</a>
+- **ADA Title I (Employment):** <a href="https://archive.ada.gov/ada_title_I.htm" target="_blank" rel="noopener noreferrer">ADA.gov archive: ADA Title I</a>
+- **ADA Title II Web Rule (scope):** <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">ADA.gov fact sheet on the Title II web rule</a>
 
 ### What about archived documents on the intranet?
 
@@ -2918,7 +2925,7 @@ The IITAA's "information systems and information technologies" language is **bro
 
 ### What is voicecap, and why did ICJIA build it?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Quick answer:** **voicecap** is a free, open-source tool from ICJIA that has a real screen reader — **NVDA** — read each page of a website (every page on its sitemap or a page list), and saves every word it says as plain-text transcripts. Automated checkers such as axe, Pa11y, Lighthouse, and SiteImprove test a page's _code_; voicecap captures what a blind visitor actually _hears_. It turns screen reader testing — normally slow, one page at a time, and undocumented — into something one person can do across a whole site, with a dated record that managers and auditors can check.
 
@@ -2926,14 +2933,14 @@ The IITAA's "information systems and information technologies" language is **bro
 
 **Why ICJIA built it:** ICJIA has more than a dozen websites to review before the April 26, 2027 ADA Title II compliance date. Automated scans can come back clean while a screen reader user still hits real barriers — and checking by hand with NVDA goes one page at a time, depends on what the tester remembers to write down, and leaves no record anyone else can check. voicecap was built to close that gap: hear every page on the list, keep every word, and turn the result into something a manager can read and an auditor can verify.
 
-> **Full disclosure:** voicecap is ICJIA's own tool, built by the same team that maintains this FAQ. It's included here because it fills a specific gap in testing — capturing what a real screen reader says across a whole site — not because it's the only way to test. Its code is public under the MIT license, so anyone can see exactly how it works.
+> **Full disclosure:** voicecap is ICJIA's own tool, written by the ICJIA developer who also writes this FAQ. It has not been reviewed or endorsed by Illinois DoIT or any outside body. It's included here because it fills a specific gap in testing — capturing what a real screen reader says across a whole site — not because it's the only way to test. Its code is public under the MIT license, so anyone can see exactly how it works.
 
 **What you get from a run:**
 
 - **Transcripts** — every word NVDA said on every page, read three ways (line by line, heading by heading, and control by control), with each line tied to the key press that produced it.
 - **Flags** — pointers to spots worth a closer listen, such as an unlabeled graphic or a string of "click here" links, each with its likely cause and fix.
 - **axe-core results** for each page, shown beside what NVDA said.
-- **A plain-language report** — one web page (plus a Word copy) that leads with a verdict a manager can read in seconds, then shows each page's screenshot and what NVDA said.
+- **A plain-language report** — one web page (plus a Word copy) that leads with a one-line summary a manager can read in seconds (a summary of what was flagged, not a finding that the site passes), then shows each page's screenshot and what NVDA said.
 - **Recordings of NVDA's voice** (on Windows 11), which start slowed down so a person can follow them, and play beside the page's screenshot and transcripts, with the line NVDA is saying outlined as it plays.
 - **A sealed, fingerprinted record** that can be checked later for any change to the files it lists.
 
@@ -2949,9 +2956,9 @@ The IITAA's "information systems and information technologies" language is **bro
 
 ### How is voicecap different from automated checkers like axe, Pa11y, Lighthouse, or SiteImprove?
 
-{new:2026-10-26}
+{updated:2026-12-05}
 
-**Quick answer:** They answer different questions, and a site needs both. Automated checkers read a page's **code** and test it against rules: _Is there alt text? Does this field have a label? Is the contrast high enough?_ voicecap has NVDA read the page **aloud** and records what it says: _What does a screen reader user actually hear — and does it make sense?_ A page can pass every automated rule and still sound confusing, and a page can sound fine and still fail a contrast rule that nobody can hear.
+**Quick answer:** They answer different questions, and a site needs both kinds of check. Automated checkers read a page's **code** and test it against rules: _Is there alt text? Does this field have a label? Is the contrast high enough?_ voicecap has NVDA read the page **aloud** and records what it says: _What does a screen reader user actually hear — and does it make sense?_ A page can pass every automated rule and still sound confusing, and a page can sound fine and still fail a contrast rule that nobody can hear.
 
 | | Automated checkers (axe, Pa11y, Lighthouse, SiteImprove, WAVE) | voicecap (with NVDA) |
 | --- | --- | --- |
@@ -2980,7 +2987,7 @@ The IITAA's "information systems and information technologies" language is **bro
 
 An automated checker can confirm that a text alternative exists. Only a person listening — or reading exactly what the screen reader said — can tell whether it "serves the equivalent purpose."
 
-**voicecap runs axe too.** On each page's first load, before NVDA starts reading, voicecap runs axe-core and shows what axe found beside what NVDA said — as evidence for the person's review, never as the verdict. One thing to know: voicecap's axe check also includes WCAG 2.2 Level AA rules and axe's "best practice" rules, so some of its findings can go beyond the WCAG 2.1 Level AA legal target. See [Why does SiteImprove (or another scanner) show 98% when axe-core shows 100%?](#website-accessibility-why-does-siteimprove-or-another-scanner-show-98-when-axe-core-shows-100) for how to sort findings by rule set.
+**voicecap runs axe too.** On each page's first load, before NVDA starts reading, voicecap runs axe-core and shows what axe found beside what NVDA said — as evidence for the person's review, never as the conclusion. One thing to know: voicecap's axe check also includes WCAG 2.2 Level AA rules and axe's "best practice" rules, so some of its findings can go beyond the WCAG 2.1 Level AA legal target. See [Why does SiteImprove (or another scanner) show 98% when axe-core shows 100%?](#website-accessibility-why-does-siteimprove-or-another-scanner-show-98-when-axe-core-shows-100) for how to sort findings by rule set.
 
 **Why NVDA?** NVDA is a free, open-source screen reader for Windows and, along with JAWS, one of the two most widely used. In <a href="https://webaim.org/projects/screenreadersurvey11/" target="_blank" rel="noopener noreferrer">WebAIM's Screen Reader User Survey #11</a> (July–August 2026, 1,780 respondents), 59.3% said they commonly use NVDA — second only to JAWS, at 69.2%. Every screen reader gets a page from the same place — what the browser makes of the page's code — so a button with no name has no name in JAWS either, and a link that only says "click here" says it in every screen reader. And because NVDA is free, anyone — an auditor, a vendor, a developer — can repeat a run without buying a license.
 
@@ -2996,19 +3003,19 @@ An automated checker can confirm that a text alternative exists. Only a person l
 
 ### How does voicecap work, step by step?
 
-{new:2026-10-26}
+{updated:2026-12-05}
 
 **Quick answer:** You give voicecap a website and a list of pages — its sitemap, a spreadsheet of chosen pages, or a single page. For each page it opens a fresh Chrome browser and has NVDA go through the page three ways — line by line, heading by heading, and control by control — saving every word NVDA says. Then a person reads the transcripts, records what they found, and shares a report.
 
 **The six steps:**
 
-1. **Every page on the list.** voicecap works from the site's sitemap, a CSV or JSON list of chosen pages, or one page at a time. Each page is read once, in full — or recorded with the reason it couldn't be. None is missed or done twice, an easy slip when clicking through a site by hand. (Linked PDFs and other non-HTML files are skipped; for documents, see [Is there a quick way to test PDF files for accessibility?](#content-accessibility-documents-pdfs-presentations-is-there-a-quick-way-to-test-pdf-files-for-accessibility))
+1. **Every page on the list.** voicecap works from the site's sitemap, a CSV or JSON list of chosen pages, or one page at a time. Each page is read once, in full — or recorded with the reason it couldn't be. Pages aren't skipped or repeated by accident, an easy slip when clicking through a site by hand. (Linked PDFs and other non-HTML files are skipped; for documents, see [Is there a quick way to test PDF files for accessibility?](#content-accessibility-documents-pdfs-presentations-is-there-a-quick-way-to-test-pdf-files-for-accessibility))
 2. **The real screen reader.** voicecap runs NVDA itself — never a simulation — with a fresh browser and an empty profile for every page, so no page's results depend on the pages before it: no "visited" links, cookies, or saved state.
 3. **Three passes through each page:**
    - **Read (Down Arrow)** — line by line, top to bottom, the way a screen reader user reads a page.
    - **Headings (H)** — heading by heading, the way many screen reader users skim a page.
    - **Tab (Tab)** — control by control: every link, button, and field a keyboard user can reach.
-4. **Every word, checked.** After each key press, voicecap waits until NVDA has been quiet for a full second, so nothing is cut off. Before and after every key press, it checks that its browser still has the screen. If another window got in the way, it throws the step out and tries the page again, with NVDA and the browser started fresh.
+4. **Every word, checked.** After each key press, voicecap waits until NVDA has been quiet for a full second, so speech is rarely cut off. Before and after every key press, it checks that its browser still has the screen. If another window got in the way, it throws the step out and tries the page again, with NVDA and the browser started fresh.
 5. **A person reviews.** NVDA speaks very fast during a run, so the transcripts are where its words get read. The person running voicecap reads them, records what they found and fixed (`voicecap review`), and can have any page's saved words read aloud at a normal speaking pace (`voicecap review --replay`). Flags point to the moments worth a closer listen.
 6. **A sealed record.** Every file the run records gets a SHA-256 fingerprint and every finished run is sealed, so `voicecap verify` can later show whether any of those files has changed. (Keep the record in a Git repository with a protected branch, too: Git history is what shows a record that was deleted, or edited and sealed again.)
 
@@ -3024,15 +3031,15 @@ That "Unlabeled graphic" was the one problem the review found on the site: its l
 
 **What else each run keeps:** a screenshot of each page as it loaded; axe-core's results for each page; NVDA's own log (from voicecap 0.17.0), which the shareable report checks against the transcripts, line by line; on Windows 11, a recording of NVDA's voice for each page; and an event log of everything that happened during the run.
 
-**What you share:** a single, self-contained report page that opens in any browser, even offline. It leads with **"At a glance"** — a plain-language verdict such as "Nothing needs attention" or "1 problem needs attention, on 32 pages," how many pages NVDA read, and how long it took. Next comes **what needs attention**, with NVDA's exact words, the likely cause, and the fix; then **every page**, with its screenshot and what NVDA said first; and last, **the details** for reviewers and auditors. Alongside it come a **Word copy** for the files, a **voice page** that plays NVDA's recordings slowed to 0.3× from the first press of play (with full speed, 0.75×, and 0.5× a click away), beside each page's screenshot and transcripts, and outlines the line NVDA is saying as it plays, and **Markdown and JSON copies** for AI tools.
+**What you share:** a single, self-contained report page that opens in any browser, even offline. It leads with **"At a glance"** — a plain-language summary such as "Nothing needs attention" or "1 problem needs attention, on 32 pages," how many pages NVDA read, and how long it took. Next comes **what needs attention**, with NVDA's exact words, the likely cause, and the fix; then **every page**, with its screenshot and what NVDA said first; and last, **the details** for reviewers and auditors. Alongside it come a **Word copy** for the files, a **voice page** that plays NVDA's recordings slowed to 0.3× from the first press of play (with full speed, 0.75×, and 0.5× a click away), beside each page's screenshot and transcripts, and outlines the line NVDA is saying as it plays, and **Markdown and JSON copies** for AI tools.
 
 **See also:** [How much time does voicecap save?](#screen-reader-testing-voicecap-how-much-time-does-voicecap-save) | [How accurate is voicecap, and how can a manager or auditor check its results?](#screen-reader-testing-voicecap-how-accurate-is-voicecap-and-how-can-a-manager-or-auditor-check-its-results)
 
 ### How much time does voicecap save?
 
-{new:2026-10-26}
+{updated:2026-12-05}
 
-**Quick answer:** A lot of _people_ time. The run itself still takes real time — NVDA has to say every line, and voicecap waits a full second after each key press so nothing is cut off — but nobody has to sit at the keyboard pressing keys and typing what NVDA said. Re-checking after a fix is one command instead of another full session, and the report writes itself.
+**Quick answer:** A lot of _people_ time. The run itself still takes real time — NVDA has to say every line, and voicecap waits a full second after each key press so speech is rarely cut off — but nobody has to sit at the keyboard pressing keys and typing what NVDA said. Re-checking after a fix is one command instead of another full session, and the report writes itself.
 
 **Run times** (Windows 11, NVDA 2026.2, Chrome 153, from voicecap's documentation — the 1.3 seconds a key press and the sampled i2i pages were measured; the rest is worked out from them, at about 1.3 seconds a key press plus 17 seconds a page):
 
@@ -3060,7 +3067,7 @@ For a real site: the redesigned i2i site — 32 pages, 2,219 spoken lines — to
 
 ### How accurate is voicecap, and how can a manager or auditor check its results?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Quick answer:** Every line of a voicecap transcript is NVDA's own words, captured as text straight from NVDA — not simulated, and not guessed from a recording. voicecap guards against the usual ways a listen-through goes wrong (cut-off speech, another window stealing the screen, leftovers from the page before), cross-checks its transcripts against NVDA's own log, and fingerprints every file it records, so anyone can later check whether a recorded file has changed.
 
@@ -3080,7 +3087,7 @@ For a real site: the redesigned i2i site — 32 pages, 2,219 spoken lines — to
 - **Fingerprints and seals.** Each transcript, screenshot, axe result, and recording gets a SHA-256 fingerprint; each finished run is sealed; and each review decision is chained to the one before it. `voicecap verify` checks every seal, the review chain, and every recorded file, and names any file that's missing or has changed. What it can't catch on its own — a record edited and sealed again, or a whole run deleted — shows in Git history, when the record is kept in a repository whose main branch is protected.
 - **The report checks itself — and you can check the report.** The shareable report's "Check the fingerprints" button checks, in the browser and with no network connection, that its transcripts, screenshots, and axe results match their sealed records. The voice page has the same button, for its recordings, transcripts, and screenshots. That shows the page agrees with itself, not that nobody changed it — so also check the file: `Get-FileHash` in PowerShell, or `shasum -a 256` on a Mac, gives its fingerprint, to compare with the one the sender gave you (`voicecap share` prints it) or the one listed on the results website.
 - **Anyone can repeat the run.** Each report offers a "walkthrough file" — the run's recipe. Anyone with a Windows PC set up for voicecap can repeat the same pages, passes, and order with NVDA, and voicecap says page by page whether each one "sounds the same" as the original or "sounds different." A changed site, a newer NVDA or Chrome, or timing can change the words, so "sounds different" means "look here," not "the record was wrong."
-- **voicecap tests itself.** About 8,300 automated tests run on every change, on Windows, macOS, and Linux, and, per its documentation, changes to the part that drives NVDA are checked with real NVDA before they're released.
+- **voicecap has its own tests.** About 8,300 automated tests run on every change, on Windows, macOS, and Linux. They check voicecap's own logic against recordings of real NVDA runs; they do not run NVDA. Its documentation says changes to the part that drives NVDA are also tried with real NVDA before release — that part you do have to take on trust.
 
 **The honest limits on accuracy:**
 
@@ -3097,9 +3104,9 @@ For a real site: the redesigned i2i site — 32 pages, 2,219 spoken lines — to
 
 ### What doesn't voicecap do? Does a clean voicecap report mean our site is compliant?
 
-{new:2026-10-26}
+{updated:2026-12-05}
 
-**Quick answer:** No — a clean voicecap report, with every page reviewed by a person, is strong, documented evidence about one important part of accessibility: how your pages read with a real screen reader. It isn't a compliance certificate. WCAG 2.1 Level AA — the standard under both the ADA Title II web rule and the IITAA — covers much more than what a screen reader says, and conformance has to be judged by a person across whole pages and complete processes.
+**Quick answer:** No — a clean voicecap report, with every page reviewed by a person, is a dated, documented record of one important part of accessibility: how your pages read with a real screen reader. It isn't a compliance certificate. WCAG 2.1 Level AA — the standard under both the ADA Title II web rule and the IITAA — covers much more than what a screen reader says, and conformance has to be judged by a person across whole pages and complete processes.
 
 **What voicecap doesn't do:**
 
@@ -3119,7 +3126,7 @@ For a real site: the redesigned i2i site — 32 pages, 2,219 spoken lines — to
 
 W3C is also direct about tools: "no tool alone can determine if a site meets accessibility standards" (<a href="https://www.w3.org/WAI/test-evaluate/" target="_blank" rel="noopener noreferrer">W3C WAI: Evaluating Web Accessibility Overview</a>). voicecap is built around that principle — it speeds up the human review instead of replacing it.
 
-**What a clean report _does_ tell you:** NVDA read every page on the list to its end; none of voicecap's flags is still open (none was raised, or a reviewer checked it and recorded it as not an issue); no recorded issue is still unfixed; and the record shows exactly what NVDA said, and when. On its own, a clean verdict doesn't show that a person read every transcript — a page with no flags counts as clean without a review. The report's details show that part ("Transcripts reviewed"), so record a decision for every page with `voicecap review` (or `voicecap review --replay --all`) before you file the report. A clean report with every page reviewed is solid evidence of systematic, good-faith testing — to keep alongside your other test results, your remediation log, and your sign-off process.
+**What a clean report _does_ tell you:** NVDA read every page on the list to its end; none of voicecap's flags is still open (none was raised, or a reviewer checked it and recorded it as not an issue); no recorded issue is still unfixed; and the record shows exactly what NVDA said, and when. On its own, a clean summary doesn't show that a person read every transcript — a page with no flags counts as clean without a review. The report's details show that part ("Transcripts reviewed"), so record a decision for every page with `voicecap review` (or `voicecap review --replay --all`) before you file the report. A clean report with every page reviewed is solid evidence of systematic, good-faith testing — to keep alongside your other test results, your remediation log, and your sign-off process.
 
 **See also:** [How can I track and demonstrate "good-faith progress" toward compliance?](#getting-started-how-can-i-track-and-demonstrate-good-faith-progress-toward-compliance) | [Who signs off that we're compliant? Can we "certify" WCAG 2.1 Level AA compliance?](#getting-started-who-signs-off-that-we-re-compliant-can-we-certify-wcag-2-1-level-aa-compliance) | [Do we need an independent (external) accessibility audit to prove compliance? When is it worth it?](#website-accessibility-do-we-need-an-independent-external-accessibility-audit-to-prove-compliance-when-is-it-worth-it)
 
@@ -3131,15 +3138,15 @@ W3C is also direct about tools: "no tool alone can determine if a site meets acc
 
 ### What do I need to run voicecap, and how do I get started?
 
-{new:2026-10-26}
+{updated:2026-12-05}
 
-**Quick answer:** A Windows PC (Windows 11 recommended), Node.js 22.19 or later, and Google Chrome (if Chrome is missing, setup installs a copy of Chromium instead). You don't need to install NVDA yourself, or have administrator rights for voicecap: one setup command downloads voicecap's own portable copy of NVDA. A guided command then asks a few questions and starts your first run.
+**Quick answer:** A Windows PC (voicecap's instructions assume Windows 11), Node.js 22.19 or later, and Google Chrome (if Chrome is missing, setup installs a copy of Chromium instead). You don't need to install NVDA yourself, or have administrator rights for voicecap: one setup command downloads voicecap's own portable copy of NVDA. Because it downloads and runs software on a state PC, check with your IT office before you install it. A guided command then asks a few questions and starts your first run.
 
 **What you need:**
 
 | Item | Notes |
 | --- | --- |
-| **A Windows PC** | Windows 11 recommended. Recording NVDA's voice needs Windows 11 (or Windows Server 2022) and a PC whose security policy lets PowerShell compile a small helper (a policy such as AppLocker or WDAC can block it); without either, runs work without the recordings. Audits don't run on a Mac or on Linux, though reviewing, reporting, and checking records work on any computer. |
+| **A Windows PC** | voicecap's instructions assume Windows 11. Recording NVDA's voice needs Windows 11 (or Windows Server 2022) and a PC whose security policy lets PowerShell compile a small helper (a policy such as AppLocker or WDAC can block it); if either is missing, runs still work, but without the recordings. Audits don't run on a Mac or on Linux, though reviewing, reporting, and checking records work on any computer. |
 | **Node.js 22.19 or later** (24 recommended) | Node's installer usually needs administrator rights once. On a managed agency PC, ask IT to install it. |
 | **Google Chrome** | If Chrome isn't installed, voicecap's setup installs a copy of Chromium for it to use. |
 | **PowerShell, in Windows Terminal** | Recommended over Git Bash, which rewrites any argument that starts with "/". If PowerShell says "running scripts is disabled," type `npx.cmd` in place of `npx`, or see the one-time fix in voicecap's README. |
@@ -3211,7 +3218,7 @@ npx @icjia/voicecap init
 
 ### My documents look fine — why do they need to be "accessible"?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Quick answer:** "Looking fine" means you can see the content visually. "Accessible" means people using screen readers, keyboard navigation, or other assistive technologies can also use the content — and that requires specific structure that's invisible to you but essential for them.
 
@@ -3228,7 +3235,7 @@ When you create a document, you see formatted text, images, and layout. But some
 | An image or chart                          | Alt text describing what's in the image                                     |
 | A clickable link                           | Descriptive link text (not "click here")                                    |
 | A form to fill out                         | Properly labeled form fields                                                |
-| Good-looking colors                        | Sufficient contrast (4.5:1 ratio for text)                                  |
+| Good-looking colors                        | Sufficient contrast (4.5:1; 3:1 for large text)                            |
 
 **Why this matters:**
 
@@ -3245,6 +3252,8 @@ When you create a document, you see formatted text, images, and layout. But some
 
 ### What about photos your agency takes at events — like speeches or awards ceremonies? Do those need to be accessible?
 
+{updated:2026-12-05}
+
 **Yes, if you're sharing them digitally.** Any photos published on your agency's website, social media, or in digital documents need alt text (alternative text) that describes the image for people who can't see it.
 
 **What is alt text?**
@@ -3256,7 +3265,7 @@ Alt text is a brief written description of an image that screen readers read alo
 - **Be specific and concise** — Describe what's actually happening in the photo.
 - **Include relevant names** — If someone is being recognized, name them.
 - **Describe the context** — What event is this? What's the setting?
-- **Keep it brief** — Usually 1-2 sentences is sufficient.
+- **Keep it brief** — Usually one sentence, occasionally two.
 
 **Examples:**
 
@@ -3283,7 +3292,7 @@ Alt text is a brief written description of an image that screen readers read alo
 
 ### How long should alt text be?
 
-{updated:2026-11-06}
+{updated:2026-12-05}
 
 **Best practice: Keep alt text short — usually a few words to one sentence, and rarely more than a sentence or two.** The commonly cited "125 character limit" isn't a technical requirement (modern screen readers handle longer text just fine), but brevity helps users process information quickly.
 
@@ -3293,8 +3302,6 @@ Alt text is a brief written description of an image that screen readers read alo
 - **Consider alternatives:** If you need extensive description (charts, infographics, diagrams), use a visible caption, long description, or linked text instead of cramming everything into alt text.
 
 **The key principle:** Alt text should be **concise but complete**. Describe what's meaningful about the image in as few words as necessary — but don't sacrifice clarity just to hit an arbitrary character limit.
-
-**Key takeaway:** If you took the photo because it captures something meaningful, that meaning needs to be conveyed in alt text for people who can't see it. Keep it concise when possible, but don't truncate important information just to stay under 125 characters — modern screen readers can handle more.
 
 **References:**
 
@@ -3306,11 +3313,13 @@ Alt text is a brief written description of an image that screen readers read alo
 
 ### How do I handle complex images like charts, graphs, or infographics?
 
+{updated:2026-12-05}
+
 Some images — like charts, graphs, infographics, or images containing lots of text — need more than a brief alt text. Here's how to handle them:
 
 **For charts and graphs with data:**
 
-1. **Alt text:** Provide a brief summary of what the chart shows (e.g., "Bar chart showing Illinois crime rates declining 15% from 2020 to 2024")
+1. **Alt text:** Provide a brief summary of what the chart shows (e.g., "Bar chart showing library visits rising each year from 2020 to 2024")
 2. **Data table:** Include the underlying data in an accessible table format, either directly below the chart or linked nearby
 3. **Long description:** If the trends or patterns matter, describe them in the body text
 
@@ -3354,13 +3363,13 @@ Some images — like charts, graphs, infographics, or images containing lots of 
 
 ### How do I make images accessible on social media, Constant Contact, or Canva?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 Sharing infographics, charts, or images with text on platforms like social media, Constant Contact, or Canva presents unique challenges because you often can't add data tables or long descriptions directly.
 
 **Social media (Facebook, X/Twitter, Instagram, LinkedIn):**
 
-- **Alt text limits vary** — Most platforms allow 100-1000 characters for alt text, but keep it concise.
+- **Alt text limits vary** — Limits differ by platform; check before you write, and keep it concise.
 - **Use the post text** — Put key information in the post caption itself, not just the image.
 - **Link to more** — If sharing a complex infographic, link to a webpage with the full accessible version.
 - **Don't rely on the image alone** — If the image contains important text or data, repeat it in your post.
@@ -3375,7 +3384,7 @@ Sharing infographics, charts, or images with text on platforms like social media
 
 - **Alt text field:** Constant Contact has an alt text field for images — use it.
 - **Character limit:** Keep alt text brief since email clients vary in support.
-- **Avoid image-only emails** — Don't put critical information only in images; many users have images disabled by default.
+- **Avoid image-only emails** — Don't put critical information only in images; some email programs block images until the reader chooses to show them.
 - **Provide text version** — Key messages should appear as actual text in the email, not just in graphics.
 
 **Example email approach:**
@@ -3388,7 +3397,7 @@ Sharing infographics, charts, or images with text on platforms like social media
 
 - **Canva supports alt text, but not in every download** — Alt text carries into PDF, PowerPoint (PPTX), and HTML downloads, share links, and Presentation mode. It doesn't carry into image or video downloads like PNG or MP4, and posts you schedule to social media from Canva go out without it. When you post a Canva graphic, add the alt text again on the platform
 - **Better approach:** Export important text content separately, not just as an image
-- **For presentations:** Use Canva's presentation mode which supports alt text, or export to PowerPoint and add alt text there
+- **For presentations:** Use Canva's Presentation mode, which supports alt text, or export to PowerPoint and add alt text there
 - **For print vs. digital:** If creating something for digital distribution, consider whether it needs to be an image at all
 
 **General rule for social/email:**
@@ -3447,9 +3456,9 @@ The alt text describes what's visually happening. The caption adds context that 
 
 ### Do all documents need to be accessible?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
-**Quick answer:** For public-facing documents, yes — with limited exceptions. Under both IITAA and ADA Title II, conventional electronic documents must be accessible. By April 26, 2027, **public-facing** documents must meet WCAG 2.1 Level AA under the ADA Title II web rule unless a narrow exception applies — and documents first posted on or after that date can't use the preexisting-document exception. (An older document posted later can still fit the archived-content exception, but only if it was created before the deadline, is kept only for reference, research, or recordkeeping, isn't changed after it's archived, and is stored in a clearly labeled archive.) **Internal** documents and intranet content are covered by the IITAA when they're official agency communication (IITAA 2.1 Standards, E205.3), and by employment and accommodation duties.
+**Quick answer:** For public-facing documents, yes — with limited exceptions. Under both IITAA and ADA Title II, conventional electronic documents must be accessible. By April 26, 2027, **public-facing** documents must meet WCAG 2.1 Level AA under the ADA Title II web rule unless a narrow exception applies — and documents first posted on or after that date can't use the preexisting-document exception. (An older document posted later can still fit the archived-content exception, but only if it was created before the deadline (or reproduces a paper document or other physical media created before it), is kept only for reference, research, or recordkeeping, isn't changed after it's archived, and is stored in a clearly labeled archive.) **Internal** documents and intranet content are covered by the IITAA when they're official agency communication (IITAA 2.1 Standards, E205.3), and by employment and accommodation duties.
 
 **See also:** [Are there exceptions to the April 2027 deadline?](#state-agency-applicability-are-there-exceptions-to-the-april-2027-deadline-what-qualifies) for comprehensive details on all five exceptions, their strict criteria, and practical examples. | [Is there a quick way to test PDF files for accessibility?](#content-accessibility-documents-pdfs-presentations-is-there-a-quick-way-to-test-pdf-files-for-accessibility)
 
@@ -3462,7 +3471,7 @@ The alt text describes what's visually happening. The caption adds context that 
 
 **For new public-facing documents (posted on or after April 26, 2027):**
 
-- **Yes** — New public-facing documents should be created accessibly by default.
+- **Yes** — New public-facing documents must meet WCAG 2.1 Level AA when they're posted, so create them accessibly from the start.
 - Make accessibility part of your document creation workflow
 - This includes documents created internally or received from external sources
 
@@ -3490,39 +3499,37 @@ Whatever the Title II web rule's reach inside an agency, Illinois state agencies
 3. **Respond to requests** — Have a process to quickly provide accessible versions of archived documents upon request
 4. **Document your efforts** — Keep records of what's accessible, what needs work, and any requests you've fulfilled
 
-**Key principle:** The requirement is to ensure people with disabilities can access the information they need. If a document is truly archived and never accessed, it may not need immediate remediation — but if access is needed, you should be prepared to provide an accessible alternative.
+**Key principle:** The requirement is to ensure people with disabilities can access the information they need. If a document meets every part of the archived-content exception, it doesn't have to be remediated in advance — but if someone needs it, be ready to provide an accessible version.
 
 ### How do I make a Word document accessible?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **See also:** [I'm a content creator. Where do I start?](#getting-started-i-m-a-content-creator-where-do-i-start) | [My documents look fine — why do they need to be "accessible"?](#content-accessibility-documents-pdfs-presentations-my-documents-look-fine-why-do-they-need-to-be-accessible) | [Do all documents need to be accessible?](#content-accessibility-documents-pdfs-presentations-do-all-documents-need-to-be-accessible)
 
 **Step-by-step workflow for creating an accessible Word document:**
 
-**Visual example: Accessible document structure**
+**Example: an accessible document outline:**
 
-```
-Document Title (Heading 1)
-├── Introduction (Heading 2)
-│   └── Paragraph text with proper formatting
-├── Main Content Section (Heading 2)
-│   ├── Subsection A (Heading 3)
-│   │   ├── Bullet list with proper formatting
-│   │   └── Table with header row
-│   └── Subsection B (Heading 3)
-│       └── Image with alt text
-├── Conclusion (Heading 2)
-└── References (Heading 2)
-```
+- Document Title (Heading 1)
+  - Introduction (Heading 2)
+    - Paragraph text with proper formatting
+  - Main Content Section (Heading 2)
+    - Subsection A (Heading 3)
+      - Bullet list with proper formatting
+      - Table with header row
+    - Subsection B (Heading 3)
+      - Image with alt text
+  - Conclusion (Heading 2)
+  - References (Heading 2)
 
 **Key elements:**
 
-- ✅ Proper heading hierarchy (H1 → H2 → H3)
-- ✅ Descriptive alt text for images
-- ✅ Table headers identified
-- ✅ Lists formatted as actual lists (not manual bullets)
-- ✅ Descriptive link text (not "click here")
+- Proper heading hierarchy (Heading 1, then Heading 2, then Heading 3)
+- Descriptive alt text for images
+- Table headers identified
+- Lists formatted as actual lists (not manual bullets)
+- Descriptive link text (not "click here")
 
 **Before you start:**
 
@@ -3533,20 +3540,20 @@ Document Title (Heading 1)
 
 1. **Set the document language** — Press Ctrl+A to select all the text, then go to Review > Language > Set Proofing Language and pick the language. (To make it the default for new documents, go to File > Options > Language, select the language, and choose **Set as Preferred**.)
 2. **Use built-in heading styles** (Heading 1, Heading 2, etc.) — don't just make text bold and large
-   - _Visual example:_ Instead of making text 18pt and bold, use the "Heading 1" style from the Styles pane
+   - _Example:_ Instead of making text 18pt and bold, use the "Heading 1" style from the Styles pane
    - _Why:_ Screen readers use heading styles to navigate; bold text doesn't create navigation structure
 3. **Add alt text to images** — Right-click image > View Alt Text (labeled "Edit Alt Text" in older versions of Word)
-   - _Visual example:_ For a photo of a meeting, alt text might be "Five people sitting around a conference table discussing a document"
+   - _Example:_ For a photo of a meeting, alt text might be "Five people sitting around a conference table discussing a document"
    - _Why:_ Screen readers read alt text aloud; without it, images are invisible to users who can't see them
 4. **Use simple table structures** — Avoid merged cells; designate header rows
-   - _Visual example:_ Click in the table, then on the **Table Design** tab check **Header Row** (on the single-line ribbon, it's the **Table** tab)
+   - _Example:_ Click in the table, then on the **Table Design** tab check **Header Row** (on the single-line ribbon, it's the **Table** tab)
    - _Why:_ Screen readers announce column headers when navigating table cells
 5. **Use meaningful link text** — Not "click here"
-   - _Visual example:_ "Download the 2025 Annual Report" instead of "Click here"
+   - _Example:_ "Download the 2025 Annual Report" instead of "Click here"
    - _Why:_ Screen readers can list all links on a page; "click here" provides no context
 6. **Ensure sufficient color contrast** — Use the Accessibility Checker to identify contrast issues
 7. **Use built-in lists** — Bulleted and numbered lists from the ribbon (not manually typed dashes or numbers)
-   - _Visual example:_ Use the bullet list button, not typing "-" before each item
+   - _Example:_ Use the bullet list button, not typing "-" before each item
    - _Why:_ Screen readers announce list structure and item count
 
 **Before publishing:**
@@ -3577,7 +3584,7 @@ Document Title (Heading 1)
 
 ### How do I make a PDF accessible?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **See also:** [I'm a content creator. Where do I start?](#getting-started-i-m-a-content-creator-where-do-i-start) | [My documents look fine — why do they need to be "accessible"?](#content-accessibility-documents-pdfs-presentations-my-documents-look-fine-why-do-they-need-to-be-accessible) | [Do all documents need to be accessible?](#content-accessibility-documents-pdfs-presentations-do-all-documents-need-to-be-accessible) | [Is there a quick way to test PDF files for accessibility?](#content-accessibility-documents-pdfs-presentations-is-there-a-quick-way-to-test-pdf-files-for-accessibility)
 
@@ -3626,7 +3633,7 @@ The best approach depends on the source:
 | **Links**         | Descriptive link text               | "Click here" or URLs as link text           |
 | **Forms**         | Form fields labeled                 | Unlabeled form fields                       |
 
-**Testing tool:** PAC — PDF Accessibility Checker, currently PAC 2026 (free) — <a href="https://pac.pdf-accessibility.org/" target="_blank" rel="noopener noreferrer">https://pac.pdf-accessibility.org/</a>
+**Testing tool:** PAC — PDF Accessibility Checker, currently PAC 2026 (free) — <a href="https://pac.pdf-accessibility.org/" target="_blank" rel="noopener noreferrer">PAC website</a>
 
 **Adobe guidance:**
 
@@ -3642,13 +3649,13 @@ The best approach depends on the source:
 
 ### Why fix the source document (Word) instead of fixing the PDF after it's published?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
-**Quick answer:** A PDF is an **export**, not an original. The structure that screen readers need — headings, lists, tables, alt text, language, reading order — lives in the source document. Whatever's wrong in the Word file is wrong in the PDF, and the next time someone exports the PDF again, every manual PDF fix evaporates. **Fix accessibility once at the source**, and every future PDF inherits it. **Patch it in Acrobat after the fact**, and you're paying for the same fixes every time the document changes.
+**Quick answer:** A PDF is an **export**, not an original. The structure that screen readers need — headings, lists, tables, alt text, language, reading order — lives in the source document. Whatever's wrong in the Word file is wrong in the PDF, and the next time someone exports the PDF again, every manual PDF fix evaporates. **Fix accessibility once at the source**, and every future PDF starts from it. **Patch it in Acrobat after the fact**, and you're paying for the same fixes every time the document changes.
 
 **Why this question exists:**
 
-Several agency managers have responded to "fix it in Word" with some version of: "We hired a remediation vendor — they fix any PDF we publish. Why does the source matter?" That sounds clean. Until you look at how documents actually move through an agency.
+A common question: if a vendor fixes every PDF we publish, why does the source matter? The answer is in how documents move through an agency.
 
 **The PDF lifecycle that's easy to overlook:**
 
@@ -3657,11 +3664,11 @@ Several agency managers have responded to "fix it in Word" with some version of:
 3. Author edits the Word document next quarter to update a number or fix a typo → "Save As PDF" again → **a fresh PDF with none of the previous tagging.** Back to step 2.
 4. Repeat forever.
 
-This is the round-trip problem. Every PDF remediation is paying for fixes that disappear the next time the underlying Word doc is touched. The accessibility debt isn't being retired — it's being rented, with recurring bills.
+This is the round-trip problem. Every PDF remediation is paying for fixes that disappear the next time the underlying Word doc is touched. Each PDF fix is lost the next time the Word file is exported, so it is paid for again.
 
 **Fixing at the source breaks the loop:**
 
-When the structure lives in the Word source — proper Heading 1/2/3 styles, real bulleted lists (not manually-typed `- `), table header rows, alt text on images, document language set to English — every PDF generated from that file inherits the structure automatically. The next "Save As PDF" is born accessible. No second remediation pass.
+When the structure lives in the Word source — proper Heading 1/2/3 styles, real bulleted lists (not manually typed `- `), table header rows, alt text on images, document language set to English — every PDF generated from that file carries the structure with it. The next "Save As PDF" starts out tagged, and usually needs only a quick check, not a second remediation pass.
 
 **Why Microsoft Word's accessibility checker matters:**
 
@@ -3674,7 +3681,7 @@ Word has a built-in checker (Review tab → "Check Accessibility") that catches 
 
 It doesn't catch everything. <a href="https://support.microsoft.com/en-us/accessibility/office-accessibility/rules-for-the-accessibility-checker" target="_blank" rel="noopener noreferrer">Microsoft's list of checker rules</a> has no check for document language, link text, or heading order, and says the checker can't detect color used as the only way to show meaning. Check those yourself: the document language (WCAG <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#language-of-page" target="_blank" rel="noopener noreferrer">SC 3.1.1</a>), link text like "click here" (WCAG <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#link-purpose-in-context" target="_blank" rel="noopener noreferrer">SC 2.4.4</a>), headings in a logical order, and color used alone (WCAG <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#use-of-color" target="_blank" rel="noopener noreferrer">SC 1.4.1</a>).
 
-The checker runs in seconds, surfaces issues in a clickable list that scrolls you to each problem, and explains the fix. **It usually takes an author a few minutes per document.** The same issues, found later by a remediation vendor in Acrobat Pro, take much longer to fix — because Acrobat is editing a finished output, not the structured source.
+The checker runs in seconds, surfaces issues in a clickable list that scrolls you to each problem, and explains the fix. For a typical document, working through its list takes an author minutes, not hours (our estimate, not a measurement). The same issues, found later by a remediation vendor in Acrobat Pro, take much longer to fix — because Acrobat is editing a finished output, not the structured source.
 
 **What the source carries that PDFs need:**
 
@@ -3705,12 +3712,12 @@ A single fix in your agency's Word template — turning on heading styles, setti
 **When PDF-side remediation is actually the right call:**
 
 - The source document is **lost** (legacy archive, only the PDF survived).
-- The source is in a **non-Microsoft tool** that doesn't carry tags into PDF cleanly (some InDesign workflows, scanned documents, paper-original PDFs).
+- The source was made in a **tool that doesn't carry tags into PDF cleanly** (some InDesign or Canva workflows), or there never was an electronic source (a scanned paper document).
 - The PDF is a **one-time deliverable** that genuinely won't be edited again — and even then, fixing the Word source first is usually faster.
 
 **The bottom line for managers:**
 
-A remediation vendor is the right answer for documents you can't fix at the source. For documents your staff are authoring this quarter, **the source is the leverage point.** Word's checker is free, fast, and prevents the work that vendors charge by the hour to do later. Every PDF born from a properly-structured Word file is one less invoice.
+A remediation vendor is the right answer for documents you can't fix at the source. For documents your staff are authoring this quarter, **the source is the leverage point.** Word's checker is free, fast, and prevents work that would otherwise be paid for later. Every PDF exported from a properly structured Word file needs far less remediation, and often none.
 
 **See also:**
 
@@ -3728,11 +3735,11 @@ A remediation vendor is the right answer for documents you can't fix at the sour
 
 ### Is there a quick way to test PDF files for accessibility?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **See also:** [How do I make a PDF accessible?](#content-accessibility-documents-pdfs-presentations-how-do-i-make-a-pdf-accessible) | [Do all documents need to be accessible?](#content-accessibility-documents-pdfs-presentations-do-all-documents-need-to-be-accessible)
 
-**Quick answer:** Yes. ICJIA has created a free, open-source drag-and-drop file accessibility checker at <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">https://audit.icjia.app</a>. It audits PDF, Word (.docx), PowerPoint (.pptx), and Excel (.xlsx) files against WCAG 2.1 Level AA (WCAG 2.2's newer criteria are listed for manual review) — no installation or account required.
+**Quick answer:** Yes. ICJIA has created a free, open-source drag-and-drop file accessibility checker at <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a>. It audits PDF, Word (.docx), PowerPoint (.pptx), and Excel (.xlsx) files against WCAG 2.1 Level AA (WCAG 2.2's newer criteria are listed for manual review) — no installation or account required.
 
 **What it does:**
 
@@ -3744,21 +3751,21 @@ Automated remediation can't fix everything — meaningful alt text, correct read
 
 **Why this is especially useful:**
 
-- **Free and open source** — Many PDF accessibility testing tools are expensive or require paid software licenses. This tool is completely free to use, with no hidden costs or subscriptions. Each file can be up to 25 MB, and you can check up to 25 at a time.
+- **Free and open source** — It costs nothing to use. (So does PAC, for PDFs.) Each file can be up to 25 MB, and you can check up to 25 at a time.
 - **No installation required** — It's a web page. Just drag and drop your file.
-- **Privacy-conscious** — Files are uploaded to ICJIA's server for processing but are handled in memory, never shared with external services, and deleted immediately after the audit (remediated files are deleted on first download or within 30 minutes). The tool keeps a usage log for a year (file name, score, and grade — never the file itself), so keep personal information out of file names.
+- **What happens to your file** — Files are uploaded to ICJIA's server for processing and never shared with external services. Word, PowerPoint, and Excel files are handled in memory; a PDF is also written to a short-lived temporary copy that is deleted when the audit ends. The tool does not keep your file after an audit; a PDF sent for remediation stays on the server until the repaired file is downloaded, or for 30 minutes, whichever comes first. Two exceptions, both in the data policy: if an audit is interrupted, a PDF's temporary copy can linger for about 20 minutes before cleanup, and the hosting provider's daily whole-disk backup (each kept 7 days) can include a PDF's temporary copy or a repair file that exists at the moment the backup runs. The tool keeps a usage log for a year (date, file name, score, grade, and a fingerprint of the file — never the file itself), and records of remediation jobs that hold no file contents for up to seven years; see its <a href="https://audit.icjia.app/data-retention" target="_blank" rel="noopener noreferrer">data policy</a>. Keep personal information out of file names, and check your agency's policy before uploading confidential documents.
 - **Fast triage** — Quickly test a batch of files to identify which ones need remediation and what specific issues to fix, helping you prioritize your remediation workload before the April 26, 2027 deadline.
 
 **Links:**
 
-- **App:** <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">https://audit.icjia.app</a>
-- **GitHub repository:** <a href="https://github.com/ICJIA/file-accessibility-audit" target="_blank" rel="noopener noreferrer">https://github.com/ICJIA/file-accessibility-audit</a>
+- **App:** <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a>
+- **GitHub repository:** <a href="https://github.com/ICJIA/file-accessibility-audit" target="_blank" rel="noopener noreferrer">file-accessibility-audit on GitHub</a>
 
 **Note:** Automated checkers (including this one) catch many common issues but cannot verify everything — for example, whether alt text accurately describes an image or whether reading order is logical. Pair automated testing with manual review — neither alone gives the full picture. This checker is for files; for your web pages, ICJIA's free voicecap tool records what a real screen reader says on each page. See: [What is voicecap, and why did ICJIA build it?](#screen-reader-testing-voicecap-what-is-voicecap-and-why-did-icjia-build-it)
 
 ### Is Canva accessible?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **Canva has made progress on accessibility** and offers several helpful features. However, tool capabilities change over time — check Canva's latest documentation for current features.
 
@@ -3769,7 +3776,7 @@ _Note: The information below reflects Canva's accessibility features as of Octob
 - **Design Accessibility checker** — Checks contrast, alt text, and typography
 - **Alt text support** — Ability to add alt text to images
 - **Reading order and heading tagging** — Better structure for PDFs
-- **Easier for non-designers** — More accessible than learning Adobe InDesign
+- **Easier for non-designers** — Easier to learn than Adobe InDesign
 
 **Important limitation:** Canva's own help pages say the Design Accessibility checker "isn't a compliance tool," and Canva PDFs may not be fully WCAG or PDF/UA compliant out of the box. Test exported content before publishing.
 
@@ -3778,7 +3785,7 @@ _Note: The information below reflects Canva's accessibility features as of Octob
 1. **Set the structure inside Canva first** — add alt text to images; mark headings with File > Accessibility > **Edit text semantics** (web and desktop apps only); and set reading order in the **Position** panel's layer list (the bottom layer is read first), then turn on **Match reading order to layers** (under **Advanced settings**) when you download
 2. **Download as a PDF with the Digital preset** — choose Share > Download, pick **PDF** as the file type, and choose **Digital** under Presets (Canva's older menus called this "PDF Standard"); the print preset is for output quality
 3. **Leave "Flatten PDF" unchecked** — flattening converts the page to an image and **strips all accessibility tags**
-4. **Verify the export in PAC** — Canva's tagged exports still commonly fail full PDF/UA checks (reading order, table markup), so test every export
+4. **Verify the export in PAC** — A tagged export can still fail PDF/UA checks (reading order and table markup are the usual places), so test every export
 5. **Remediate whatever remains** in Adobe Acrobat Pro, or rebuild the document in Word/HTML if the fixes run deep
 
 **Best practices for using Canva:**
@@ -3830,7 +3837,7 @@ Key steps for accessible Excel files:
 
 ### I work with complex data tables. Why does our website use Markdown, and how do I make my tables accessible?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **Quick answer:** Markdown is the bridge between your Word documents and live web content. It's a simple text format that content management systems (like Strapi) use to store and display content on websites. For complex tables, **start with an accessible Word table** — proper headers, simple structure, no merged cells — and the conversion to Markdown will be straightforward. The accessibility principles are the same in both formats.
 
@@ -3845,24 +3852,18 @@ Many people ask: _"Why can't I just upload my Word document to the website?"_ Th
 | **Word (.docx)** | Creating and editing content, internal review, printing | Not directly displayable on websites; requires download |
 | **PDF** | Preserving exact layout, printing | Hard to make accessible; not responsive on mobile; requires download |
 | **HTML** | Displaying on websites | Complex to write by hand; requires web development skills |
-| **Markdown** | Bridge between Word and HTML | Simple to learn; converts cleanly to HTML; works with CMS platforms |
+| **Markdown** | Bridge between Word and HTML | Table syntax is awkward; no row headers, captions, or merged cells |
 
 **Markdown is the translation layer.** Content management systems and site generators (Strapi, static-site tools, and others) use Markdown because:
 
-1. **It's simple** — You can learn the basics in 10 minutes
+1. **It's simple** — The basics are quick to learn
 2. **It converts to HTML automatically** — The CMS handles the technical conversion
 3. **It separates content from design** — Writers focus on content; the website handles how it looks
 4. **It maps cleanly to accessible HTML** — Markdown headings become real HTML headings, and a Markdown table's first row becomes its column headers. (Markdown can't mark row headers or add a table caption, so keep tables simple.)
 
 **The content workflow:**
 
-```
-Word Document → Markdown (in CMS) → HTML (on website)
-     ↑                                    ↓
-  You create                        Users view
-  and edit                          accessible
-  content                           web content
-```
+You create and edit content in Word. The CMS stores it as Markdown. The website shows it as HTML, which is what visitors read.
 
 **Why tables feel harder in Markdown:**
 
@@ -3875,7 +3876,7 @@ Markdown table syntax looks like this:
 | Data 4   | Data 5   | Data 6   |
 ```
 
-This is admittedly less intuitive than a Word table. However, **you don't necessarily need to write Markdown directly**. Many CMS platforms have visual editors that let you create tables without seeing the Markdown syntax.
+This is less intuitive than a Word table. However, **you don't necessarily need to write Markdown directly**. Many CMS platforms have visual editors that let you create tables without seeing the Markdown syntax.
 
 **Making tables accessible (regardless of format):**
 
@@ -3900,14 +3901,14 @@ If you're creating tables with many columns, merged headers, or nested data:
 
 **Example: Simplifying a complex table**
 
-❌ **Hard to make accessible:**
+**Hard to make accessible:**
 
 ```
 | Region | Q1 Sales | Q1 % | Q2 Sales | Q2 % | Q3 Sales | Q3 % | Q4 Sales | Q4 % | Total | YoY Change |
 | ------ | -------- | ---- | -------- | ---- | -------- | ---- | -------- | ---- | ----- | ---------- |
 ```
 
-✅ **Easier approach:** Split into multiple tables (one per quarter) or provide a summary with a link to detailed data.
+**Easier approach:** Split into multiple tables (one per quarter) or provide a summary with a link to detailed data.
 
 **Practical tips for Word → Markdown workflow:**
 
@@ -4030,7 +4031,7 @@ If your message still makes sense in all those scenarios, you're doing it right.
 
 ### Do social media posts need to be accessible? How do I make them accessible?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 **Yes.** Under the ADA Title II rule, new social media posts by state and local governments must meet accessibility standards. Pre-existing posts (made before the compliance date) may qualify for an exception under § 35.201(e) — see [Are there exceptions to the April 2027 deadline?](#state-agency-applicability-are-there-exceptions-to-the-april-2027-deadline-what-qualifies) for full details on all five exceptions and their limitations.
 
@@ -4068,12 +4069,12 @@ The exception is **only** for posts made before the agency's compliance date (Ap
 
 **For video:**
 
-- Add captions (not just auto-generated — review for accuracy)
-- Provide audio description for essential visual content if needed
+- Add captions to recorded video (not just auto-generated — review for accuracy), and turn on live captions for live streams (SC 1.2.4 - Level AA)
+- Provide audio description when a recorded video shows important information that its soundtrack doesn't convey (SC 1.2.5 - Level AA)
 
 **Resources:**
 
-- **Platform-specific guidance:** <a href="https://www.section508.gov/create/social-media/" target="_blank" rel="noopener noreferrer">https://www.section508.gov/create/social-media/</a>
+- **Platform-specific guidance:** <a href="https://www.section508.gov/create/social-media/" target="_blank" rel="noopener noreferrer">Section508.gov: Social media</a>
 - **ADA Title II Reference:** <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">ADA Title II Web Rule - Social Media</a> (see the "Preexisting social media posts" exception discussion)
 - **WCAG References:**
   - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#captions-prerecorded" target="_blank" rel="noopener noreferrer">Success Criterion 1.2.2 Captions (Prerecorded) - Level A</a> (captions)
@@ -4087,6 +4088,8 @@ The exception is **only** for posts made before the agency's compliance date (Ap
 
 ### What should I do when purchasing software or services?
 
+{updated:2026-12-05}
+
 When procuring technology products or services:
 
 1. **Include accessibility requirements** in RFPs and contracts
@@ -4097,12 +4100,12 @@ When procuring technology products or services:
 
 **References:**
 
-- <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-procurement.html" target="_blank" rel="noopener noreferrer">IITAA Procurement Guidance</a> — Illinois-specific procurement requirements
+- <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-procurement.html" target="_blank" rel="noopener noreferrer">IITAA Procurement Guidance</a> — DoIT's recommended contract language and the VPAT editions Illinois accepts
 - <a href="https://www.section508.gov/buy/define-accessibility-criteria/" target="_blank" rel="noopener noreferrer">Section508.gov: Define Accessibility Criteria</a> — Federal guidance on procurement
 
 ### How do we ensure accessibility compliance with third-party tools like LMSs (Docebo), DocuSign, Tableau, ArcGIS, and Canva?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Quick answer:** Your agency is responsible for accessibility of services delivered through third-party tools, even if you don't control the platform code and even if you only paste an embed iframe onto your page. "We just embed it — they design it" doesn't change who's responsible under the rule. This requires: (1) verifying the platform's accessibility claims, (2) ensuring your content and workflows are accessible, (3) testing real user workflows, and (4) providing accessible alternatives when needed.
 
@@ -4110,17 +4113,17 @@ When procuring technology products or services:
 
 Authors sometimes assume that because a dashboard (Tableau), a map (ArcGIS), an infographic (Canva), or a video (YouTube) is built on a vendor's platform and pulled in as an `<iframe>`, the vendor is solely responsible for accessibility. **That isn't what the rule says, and it isn't how the experience works for users.**
 
-Whoever **publishes** content for a public program or service is the one on the hook for whether people with disabilities can use it. The accessibility outcome doesn't follow the bytes back to whoever's server they came from — it sits with the page that brought them in. If your agency embeds it, the responsibility stays with your agency.
+Whoever **publishes** content for a public program or service is the one on the hook for whether people with disabilities can use it. Responsibility doesn't move to whoever hosts the embedded content — it sits with the page that brought it in. If your agency embeds it, the responsibility stays with your agency.
 
 **The relevant rules:**
 
 - **ADA Title II web rule — 28 CFR § 35.200** (89 FR 31320, April 24, 2024; compliance dates extended by the April 20, 2026 Interim Final Rule to April 26, 2027 for public entities with a total population of 50,000 or more, which includes every Illinois state agency). § 35.200(a) reaches "web content that a public entity **provides or makes available, directly or through contractual, licensing, or other arrangements**" — the contractual-arrangement language is in the rule itself, not just the preamble. The narrow third-party exception is at § 35.201(c), and it applies only to content posted by a third party "**unless** the third party is posting due to contractual, licensing, or other arrangements with the public entity." A forum comment from a member of the public qualifies for the exception; a Tableau, ArcGIS, or Canva license you pay for and embed does not.
 - **IITAA + IITAA 2.1 Standards** (30 ILCS 587; standards effective June 24, 2024). IITAA applies to "information and communication technology" that an Illinois state agency develops, procures, maintains, or uses (IITAA 2.1 Standards, E201.1: "ICT that is procured, developed, maintained, or used by agencies shall conform to these Standards"). **It doesn't exclude embedded or hosted content.** If you ship it to the public from a state agency site, IITAA 2.1 applies and the technical bar is WCAG 2.1 Level AA. Illinois DoIT's IITAA Procurement Guidance says the State "should include" IITAA language "whenever procuring information technology."
-- **WCAG 2.1 Level AA** — the technical standard cited by both rules. WCAG is **medium-agnostic**: it does not change behavior based on whether content is rendered in-line, in an iframe, or via a third-party SDK. If a screen-reader user can't operate the embedded map, the page doesn't meet WCAG 2.1 AA.
+- **WCAG 2.1 Level AA** — the technical standard cited by both rules. WCAG applies the same way whether content is on the page itself, inside an embedded frame (an iframe), or loaded by a third party's code. If a screen reader user can't operate the embedded map, the page doesn't meet WCAG 2.1 AA.
 
 **What the rules actually say (verbatim, with sources):**
 
-Don't take this FAQ's word for it. Here are the actual quotes from the rules — copy these directly into a memo if you need to. Each one links to its primary source.
+Here is the text of the rules, each quote linked to its primary source.
 
 **ADA Title II — 28 CFR § 35.200(a) "General":**
 
@@ -4194,12 +4197,12 @@ This is why testing the **whole workflow** matters, not just the landing page. A
 
 — <a href="https://www.w3.org/WAI/WCAG21/Understanding/conformance" target="_blank" rel="noopener noreferrer">W3C WAI: Understanding Conformance</a>
 
-W3C is unambiguous: **the author's page** does not conform unless the embedded third-party content also meets the success criteria. Choosing the embed is itself an accessibility decision.
+W3C's explanatory (non-normative) guidance says **the author's page** conforms only if the embedded third-party content also meets the success criteria. It does let an author make a "claim of partial conformance" when a page fails "only for reasons that are legitimately outside the author's control" — but W3C adds, "It is important to recognize that this is a statement of non-conformance." A tool your agency chose and pays for is hard to describe as outside its control. Choosing the embed is itself an accessibility decision.
 
 **What that means in practice for Tableau, ArcGIS, Canva, and similar embeds:**
 
 - **You are the publisher.** "The vendor says it's accessible" is a starting point, not the finish — verify with your own testing, in your own context.
-- **The embed wrapper is part of the page.** Your `<iframe>` needs an accessible name (`title`), focusable controls around it, and a path for keyboard users to reach and leave it.
+- **The embed wrapper is part of the page.** Your `<iframe>` needs an accessible name (a `title` attribute — SC 4.1.2), and keyboard users must be able to move into it and back out (SC 2.1.2 No Keyboard Trap).
 - **Configuration choices you make inside the third-party platform are yours.** Color combinations, font sizes, alt text on a Canva graphic, layer labels in ArcGIS, axis titles in Tableau — those are authored by your staff inside the vendor's tool and are your agency's responsibility.
 - **If the embed itself can't meet WCAG 2.1 AA, provide an accessible alternative.** A static data table next to a Tableau dashboard, a text/list alternative next to an ArcGIS map, an accessible PDF or HTML version of a Canva infographic, or a transcript and captions for embedded video. The alternative must convey the **same information** — not a stripped-down summary. One limit: under <a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.202" target="_blank" rel="noopener noreferrer">28 CFR § 35.202</a>, a separate accessible version counts toward compliance "only where it is not possible to make web content directly accessible due to technical or legal limitations." Running out of time isn't one of those.
 - **Procurement is the leverage point.** Require WCAG 2.1 AA conformance in the contract, request a current VPAT/ACR for the exact product version, and document remediation timelines for known issues. (See [What contract language should I use?](#procurement-and-third-party-tools-what-contract-language-should-i-use).)
@@ -4208,7 +4211,7 @@ W3C is unambiguous: **the author's page** does not conform unless the embedded t
 
 **Specifically for Canva embeds and exports:**
 
-Canva is a common source of inaccessible content because the design surface lets authors make choices that fail WCAG 2.1 AA: low-contrast text over photos (1.4.3), color-only emphasis (1.4.1), and text inside images that can't be resized or read by assistive tech (1.4.5). Decorative fonts at small sizes and undersized tap targets aren't AA-level violations on their own, but they compound the contrast and cognitive-load problems that are. The "embed" or PDF export does not fix any of those choices.
+Canva designs need checking because the design surface lets authors make choices that fail WCAG 2.1 AA: low-contrast text over photos (1.4.3), color-only emphasis (1.4.1), and text inside images that can't be resized or read by assistive tech (1.4.5). Decorative fonts at small sizes and undersized tap targets aren't AA-level violations on their own, but they compound the contrast and cognitive-load problems that are. The "embed" or PDF export does not fix any of those choices.
 
 - Treat Canva graphics like any other image: WCAG 1.1.1 requires a text alternative that conveys the same information. A short `alt` is not enough for a poster crammed with statistics — provide a long-description, a plain-text equivalent on the page, or both.
 - Avoid putting essential information **inside** the Canva graphic. Repeat the key facts as real text on the surrounding page so screen-reader and low-vision users get them without depending on the image.
@@ -4219,7 +4222,7 @@ Canva is a common source of inaccessible content because the design surface lets
 
 ArcGIS Online, Story Maps, Experience Builder, and Dashboards each render as embeds with their own keyboard and screen-reader behavior. Configuration choices you make in ArcGIS — pop-up content, layer labels, legend wording, color ramps — are **your** content and must meet WCAG 2.1 AA.
 
-- Esri publishes VPATs per product line; verify against the **specific product and version** you embed (ArcGIS Online ≠ Experience Builder ≠ JS API custom apps).
+- Esri publishes VPATs per product line; verify against the **specific product and version** you embed (ArcGIS Online, Experience Builder, and custom JS API apps are different products).
 - Provide a parallel accessible alternative: a sortable HTML data table, a list of locations with attributes, or a downloadable CSV. The map is a visualization; the underlying data must be available without it.
 - Test the keyboard path **into** and **out of** the iframe. Users who can't escape an embedded map are blocked from the rest of your page.
 
@@ -4239,7 +4242,7 @@ Under the ADA Title II web rule, public entities are responsible for the accessi
 - Payment processors, scheduling tools, chat widgets
 - Survey and form tools integrated into your site
 
-**Important note:** Vendor accessibility status changes over time. All major vendors (Docebo, DocuSign, Tableau, Esri/ArcGIS) publish accessibility information and VPATs on their websites. The guidance below reflects general principles — verify current accessibility status against the vendor's latest documentation for your specific product version and configuration.
+**Important note:** Vendor accessibility status changes over time. Many vendors (including Docebo, DocuSign, Tableau, and Esri/ArcGIS) publish accessibility information and VPATs on their websites. The guidance below reflects general principles — verify current accessibility status against the vendor's latest documentation for your specific product version and configuration.
 
 **For Learning Management Systems (LMSs) like Docebo:**
 
@@ -4268,7 +4271,7 @@ Compliance varies by platform, version, and configuration. Even if an LMS platfo
 3. **Test the complete workflow** — Test real user journeys (enrollment, course completion, quiz submission) using:
    - Keyboard-only navigation
    - Screen reader (NVDA, VoiceOver, or TalkBack)
-   - Automated checkers (axe DevTools or WAVE)
+   - Automated checkers (axe DevTools, or WAVE — Illinois DoIT cautions that WAVE "can't (yet) test within shadow DOMs," which many vendor widgets use)
 
 4. **Document and remediate** — Keep records of issues found, vendor responses, and remediation timelines.
 
@@ -4297,7 +4300,7 @@ Yes. If you use DocuSign for public-facing services, the **signing workflow** an
 
 Yes. If you use Tableau dashboards for public-facing services, the **dashboard interface** and the **data visualization** must be accessible, or you must provide an accessible alternative.
 
-**Common accessibility challenges with Tableau:**
+**Things to check in any Tableau dashboard:**
 
 - Interactive charts that rely on hover-only tooltips (not keyboard accessible)
 - Visualizations that rely on color alone to convey meaning
@@ -4332,7 +4335,7 @@ Yes. If you use Tableau dashboards for public-facing services, the **dashboard i
 
 Yes. If you use ArcGIS maps for public-facing services, the **map interface** and the **geographic information** must be accessible, or you must provide an accessible alternative.
 
-**Common accessibility challenges with ArcGIS:**
+**Things to check in any ArcGIS web map:**
 
 - Interactive maps that require mouse/touch interaction
 - Spatial information conveyed only visually
@@ -4370,16 +4373,16 @@ Yes. If you use ArcGIS maps for public-facing services, the **map interface** an
 
 1. **Pick 2–3 real workflows** (example: "sign a document," "enroll and complete a course," "view a dashboard," "search a map").
 
-2. **Run an automated scan** (axe DevTools or WAVE) on each workflow screen:
-   - **axe DevTools** — <a href="https://www.deque.com/axe/" target="_blank" rel="noopener noreferrer">https://www.deque.com/axe/</a>
-   - **WAVE** — <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">https://wave.webaim.org/</a>
+2. **Run an automated scan** (axe DevTools, or WAVE — see DoIT's shadow-DOM caution above) on each workflow screen:
+   - **axe DevTools** — <a href="https://www.deque.com/axe/" target="_blank" rel="noopener noreferrer">Deque: axe tools</a>
+   - **WAVE** — <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">WAVE web accessibility evaluation tool</a>
 
 3. **Keyboard-only check** (no mouse):
    - You can reach everything (Tab/Shift+Tab) and activate it (Enter/Space)
    - Focus is visible and never gets "stuck"
 
 4. **Screen reader spot-check** (at least one):
-   - **NVDA** (free) — <a href="https://www.nvaccess.org/" target="_blank" rel="noopener noreferrer">https://www.nvaccess.org/</a>
+   - **NVDA** (free) — <a href="https://www.nvaccess.org/" target="_blank" rel="noopener noreferrer">NV Access</a>
    - **VoiceOver** (built-in on Mac/iOS)
    - Confirm labels make sense, errors are announced, and the workflow can be completed
    - For a vendor's public web pages, ICJIA's free **voicecap** tool runs NVDA through each page on a sitemap or page list and saves what it says as transcripts you can keep with your test records — see [What is voicecap, and why did ICJIA build it?](#screen-reader-testing-voicecap-what-is-voicecap-and-why-did-icjia-build-it)
@@ -4417,8 +4420,8 @@ Yes. If you use ArcGIS maps for public-facing services, the **map interface** an
 
 - <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">ADA Title II Web Rule Fact Sheet</a> — See exception 3, "Content posted by a third party…"
 - <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">Federal Register: Final Rule</a> — § 35.200(a) on contractual arrangements
-- <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-procurement.html" target="_blank" rel="noopener noreferrer">IITAA Procurement Guidance</a> — Illinois-specific procurement requirements
-- <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1" target="_blank" rel="noopener noreferrer">WCAG 2.1 Quick Reference (Level AA)</a> — Filterable checklist of accessibility requirements
+- <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-procurement.html" target="_blank" rel="noopener noreferrer">IITAA Procurement Guidance</a> — DoIT's recommended contract language and the VPAT editions Illinois accepts
+- <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1&levels=aaa" target="_blank" rel="noopener noreferrer">WCAG 2.1 Quick Reference (Level AA)</a> — Filterable checklist of accessibility requirements
 - <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer">WebAIM Contrast Checker</a> — Tool for checking color contrast ratios
 - <a href="https://doit.illinois.gov/initiatives/accessibility/testing.html" target="_blank" rel="noopener noreferrer">DoIT Testing Resources</a> — Illinois-specific testing guidance
 - <a href="https://www.section508.gov/test/" target="_blank" rel="noopener noreferrer">Section 508 Testing Resources</a> — Federal testing guidance
@@ -4427,11 +4430,11 @@ Yes. If you use ArcGIS maps for public-facing services, the **map interface** an
 
 ### What contract language should I use?
 
-{updated:2026-10-26}
+{updated:2026-12-05}
 
 Illinois DoIT says the State "should include a requirement similar to the following whenever procuring information technology":
 
-> "All information technology, including electronic information, software, systems, and equipment, developed or provided under this contract or procurement must comply with the applicable requirements of the Illinois Information Technology Accessibility Act (30 ILCS 587) Standards as published at <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">https://doit.illinois.gov/accessibility/iitaa</a>
+> "All information technology, including electronic information, software, systems, and equipment, developed or provided under this contract or procurement must comply with the applicable requirements of the Illinois Information Technology Accessibility Act (30 ILCS 587) Standards as published at `https://doit.illinois.gov/accessibility/iitaa`
 >
 > Where applicable, vendor shall provide the State of Illinois their most recent Voluntary Product Accessibility Template/Accessibility Conformance Report (VPAT/ACR)."
 
@@ -4446,7 +4449,7 @@ DoIT also suggests this optional clause:
 
 ### What is a VPAT? What is an ACR?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Quick answer:** A **VPAT (Voluntary Product Accessibility Template)** is a standardized form vendors fill out to describe how their product meets accessibility standards. An **ACR (Accessibility Conformance Report)** is the completed VPAT — the actual document you request from vendors. ITI's template uses only these two terms, so if a solicitation asks for a document by another name, ask the buyer what they mean.
 
@@ -4472,6 +4475,7 @@ DoIT also suggests this optional clause:
 
 1. **Request a current VPAT/ACR** — Ask for one dated within the last 12 months
 2. **Check the version** — Ensure it covers the exact product and version you're purchasing
+   - **Check the edition** — DoIT says "The State of Illinois accepts ACRs based on the 508, WCAG, and INT versions of the VPAT." If a vendor sends only the EU (EN 301 549) edition, ask for one of those three.
 3. **Look for "Supports"** — Products with many "Partially Supports" or "Does Not Support" ratings may require accessible alternatives
 4. **Ask about remediation** — If issues exist, ask the vendor for a remediation timeline
 5. **Include in contracts** — Require WCAG 2.1 Level AA compliance and ongoing accessibility support
@@ -4480,11 +4484,11 @@ DoIT also suggests this optional clause:
 
 - Check the vendor's website (often under "Accessibility" or "Legal")
 - Request directly from your sales representative
-- ITI's <a href="https://www.itic.org/policy/accessibility/vpat" target="_blank" rel="noopener noreferrer">VPAT template page</a> has only the blank templates (useful for checking that a vendor used a current version) — it doesn't host vendors' completed reports
+- ITI's <a href="https://www.itic.org/voluntary-product-accessibility-template-vpat/" target="_blank" rel="noopener noreferrer">VPAT template page</a> has only the blank templates (useful for checking that a vendor used a current version) — it doesn't host vendors' completed reports
 
 **Red flags in a VPAT:**
 
-- Very old date (more than 12-18 months)
+- Dated more than 12 months ago, or older than the product version you're buying
 - Wrong product version
 - Many "Does Not Support" ratings for critical criteria
 - Vague or missing explanations
@@ -4494,18 +4498,18 @@ DoIT also suggests this optional clause:
 
 **References:**
 
-- <a href="https://www.itic.org/policy/accessibility/vpat" target="_blank" rel="noopener noreferrer">ITI VPAT Template</a> — Official VPAT template and guidance
+- <a href="https://www.itic.org/voluntary-product-accessibility-template-vpat/" target="_blank" rel="noopener noreferrer">ITI VPAT Template</a> — Official VPAT template and guidance
 - <a href="https://www.section508.gov/sell/how-to-create-acr-with-vpat/" target="_blank" rel="noopener noreferrer">Section508.gov: How to Create an ACR</a> — Federal guidance on VPATs
 
 ### What if a vendor has no VPAT or refuses to provide one?
 
-{new:2026-08-13}
+{updated:2026-12-05}
 
 **Quick answer:** A missing VPAT doesn't excuse the purchase — your agency stays responsible for vendor-provided content under 28 CFR § 35.200(a), which covers content made available "directly or through contractual, licensing, or other arrangements." Treat "no VPAT" as a risk signal, and shift the burden back onto the vendor before you sign.
 
 **Escalation path when a vendor can't produce accessibility documentation:**
 
-1. **Ask again, in writing, with the template.** Some vendors simply haven't been asked before. Point them to the <a href="https://www.itic.org/policy/accessibility/vpat" target="_blank" rel="noopener noreferrer">ITI VPAT template</a> and Section508.gov's <a href="https://www.section508.gov/buy/request-accessibility-information/" target="_blank" rel="noopener noreferrer">guidance on requesting accessibility information</a>.
+1. **Ask again, in writing, with the template.** Some vendors simply haven't been asked before. Point them to the <a href="https://www.itic.org/voluntary-product-accessibility-template-vpat/" target="_blank" rel="noopener noreferrer">ITI VPAT template</a> and Section508.gov's <a href="https://www.section508.gov/buy/request-accessibility-information/" target="_blank" rel="noopener noreferrer">guidance on requesting accessibility information</a>.
 2. **Test the actual product yourself.** A VPAT is a self-report anyway — run the product's key workflows with keyboard-only navigation, a screen reader, and an automated checker (axe, WAVE). A live demo you can test beats paperwork you can't verify.
 3. **Put the obligation in the contract.** Require WCAG 2.1 Level AA conformance, a remediation timeline for defects, and delivery of an ACR — see [What contract language should I use?](#procurement-and-third-party-tools-what-contract-language-should-i-use)
 4. **Weigh competitors that can document conformance.** An available ACR is a real differentiator between otherwise similar products.
@@ -4519,15 +4523,15 @@ DoIT also suggests this optional clause:
 
 - <a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200" target="_blank" rel="noopener noreferrer">28 CFR § 35.200(a) (eCFR)</a> — "directly or through contractual, licensing, or other arrangements"
 - <a href="https://www.section508.gov/buy/request-accessibility-information/" target="_blank" rel="noopener noreferrer">Section508.gov: Request Accessibility Information</a> — Federal procurement practice for exactly this situation
-- <a href="https://www.itic.org/policy/accessibility/vpat" target="_blank" rel="noopener noreferrer">ITI: VPAT Template</a> — The template to hand a vendor who doesn't have one
+- <a href="https://www.itic.org/voluntary-product-accessibility-template-vpat/" target="_blank" rel="noopener noreferrer">ITI: VPAT Template</a> — The template to hand a vendor who doesn't have one
 
 ### A vendor's VPAT uses WCAG 2.2 — does it satisfy our WCAG 2.1 AA requirement?
 
-{updated:2026-09-02}
+{updated:2026-12-05}
 
-**Quick answer:** Usually yes — if the report genuinely covers the criteria that matter. WCAG 2.2 includes every WCAG 2.1 Level A/AA success criterion (it retires only the obsolete parsing criterion, 4.1.1), so a credible WCAG 2.2 Level AA conformance report speaks directly to your WCAG 2.1 Level AA target. The version label is less important than whether the 2.1-relevant rows say "Supports."
+**Quick answer:** Usually yes — if the report genuinely covers the criteria that matter. WCAG 2.2 includes every WCAG 2.1 Level A/AA success criterion except one — 4.1.1 Parsing, which W3C removed as obsolete — so a credible WCAG 2.2 Level AA conformance report speaks directly to your WCAG 2.1 Level AA target. The version label is less important than whether the 2.1-relevant rows say "Supports."
 
-**Why you're seeing this:** the current <a href="https://www.itic.org/policy/accessibility/vpat" target="_blank" rel="noopener noreferrer">ITI VPAT template</a> covers WCAG 2.2, and major vendors (Docebo, Tableau/Salesforce, and others) now publish ACRs against WCAG 2.2. That's a good sign, not a mismatch problem.
+**Why you're seeing this:** the current <a href="https://www.itic.org/voluntary-product-accessibility-template-vpat/" target="_blank" rel="noopener noreferrer">ITI VPAT template</a> covers WCAG 2.2, and major vendors (Docebo, Tableau/Salesforce, and others) now publish ACRs against WCAG 2.2. That's a good sign, not a mismatch problem.
 
 **How to read a WCAG 2.2-based ACR against a 2.1 requirement:**
 
@@ -4542,12 +4546,12 @@ DoIT also suggests this optional clause:
 
 **References:**
 
-- <a href="https://www.itic.org/policy/accessibility/vpat" target="_blank" rel="noopener noreferrer">ITI: VPAT Template</a> — Current template editions and covered standards
+- <a href="https://www.itic.org/voluntary-product-accessibility-template-vpat/" target="_blank" rel="noopener noreferrer">ITI: VPAT Template</a> — Current template editions and covered standards
 - <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">WCAG 2.2 (W3C Recommendation)</a> — Relationship between 2.2 and 2.1
 
 ### We hired a third-party remediation firm — does that mean authors don't need to learn accessibility anymore?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Quick answer:** No. Hiring a remediation consultant **doesn't move the responsibility off your agency** under ADA Title II or IITAA, and it does not stop the daily creation of new inaccessible content. A remediator cleans up the **past**; only trained authors keep the **future** clean. Both are needed.
 
@@ -4559,7 +4563,7 @@ DoIT also suggests this optional clause:
 
 **Why IITAA matters even if you think you're "covered" by ADA Title II:**
 
-Managers often hear "ADA Title II web rule" and assume that's the entire universe of rules they need to worry about. It isn't the whole picture. Illinois has had its own digital-accessibility statute on the books since 2007 (with technical standards in effect since 2008) — long before the federal rule existed — and that statute applies to your agency *independently* of the federal rule. The DoIT site is unambiguous about this:
+The ADA Title II web rule is not the only rule that applies. Illinois has had its own digital-accessibility statute on the books since 2007 (with technical standards in effect since 2008) — long before the federal rule existed — and that statute applies to your agency *independently* of the federal rule. DoIT sums it up this way:
 
 > "While the Americans with Disabilities Act and Section 504 of the Rehabilitation Act already require the State to ensure its communications and services are accessible, the IITAA establishes specific technical standards and encourages the State to address accessibility proactively."
 >
@@ -4569,7 +4573,7 @@ In practical terms, that means:
 
 - **Two laws apply at once.** ADA Title II (federal) and IITAA (state) both apply to Illinois state agencies. They share the same technical standard (WCAG 2.1 Level AA) but work differently — DOJ enforces ADA Title II; the IITAA has no complaint process of its own and is carried out through each agency's own procurement and development rules, under standards DoIT publishes. Doing one well doesn't get you a pass on the other.
 - **IITAA is broader than the federal web rule in scope.** The federal rule is specifically about web content and mobile apps. IITAA covers all "information and communication technology" — websites, electronic documents, software, computers and peripherals, information kiosks, multifunction office machines, telecommunications equipment. A remediator focused only on web/PDF leaves a chunk of your IITAA exposure untouched.
-- **IITAA has been law since 2007, with technical standards since 2008.** The IITAA 2.1 Standards (effective June 24, 2024) require WCAG 2.1 AA — but the underlying obligation predates the federal rule by 16 years. "We'll get to it by April 2027" is a federal-deadline answer, not an IITAA answer; under IITAA, the duty is already in effect today.
+- **IITAA has been law since 2007, with technical standards since 2008** — about 16 years before the federal web rule. The IITAA 2.1 Standards (effective June 24, 2024) require WCAG 2.1 AA for technology the State develops, buys, or substantially modifies; DoIT's notice says "Information technology developed, purchased, or provided by the State of Illinois after this date will need to conform with WCAG 2.1 Level AA." The April 2027 date is the federal rule's: for anything built, bought, or substantially changed since June 24, 2024, the IITAA standard already applies. (The Standards' legacy provision, E202.2, does not require changes to older technology that met an earlier standard and has not been altered since January 18, 2018.)
 - **DoIT says IT contracts should carry IITAA language.** DoIT's guidance is that the State "should include a requirement similar to" its recommended language (quoted below) "whenever procuring information technology," and the Act has each State entity build the standards into its procurement rules, policies, and procedures (30 ILCS 587/20). A remediation contract without that reference skips that step.
 - **Both laws point at the agency, not the vendor.** Hiring a remediator doesn't give you a "we paid someone to handle it" answer under either one. In both rules, your agency is the entity being asked to comply.
 
@@ -4579,11 +4583,11 @@ If a manager only reads one quote on this point, this is the one:
 >
 > — <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: IITAA</a>
 
-The duty is on the **agency**, not its vendors, and the verb is **"ensure"** — not "delegate," not "outsource," not "contract for."
+That is DoIT's summary, and its verb is **"ensure."** The Act itself puts it as State policy "that information technology developed, purchased, or provided by the State is accessible to individuals with disabilities" (30 ILCS 587/5(b)) — "purchased" is in the sentence, so buying the work from a vendor doesn't take it outside the Act.
 
 **What the rules actually say (verbatim, with sources):**
 
-If a manager is going to push back on this guidance, the regulatory text itself is the most persuasive answer. Each block below is a verbatim quote linked to its primary source.
+Each block below is a verbatim quote linked to its primary source.
 
 **ADA Title II — 28 CFR § 35.200(a) "General":**
 
@@ -4625,7 +4629,7 @@ The duty under state law is on the **agency**. The scope of "information and com
 
 — <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: IITAA</a>
 
-The IITAA technical bar is in effect **now** (since June 24, 2024) — not on the federal-rule timeline.
+The IITAA 2.1 technical bar has applied to newly developed, procured, or substantially modified technology since June 24, 2024 — not on the federal-rule timeline.
 
 **Illinois IITAA — Procurement contract language (DoIT-recommended):**
 
@@ -4651,7 +4655,7 @@ A remediated page that is later joined by a fresh non-conforming widget, embed, 
 
 Even W3C — which does not enforce anything — places the choice of third-party content on the **author** and conditions page conformance on the third-party content meeting the same success criteria. Hiring a remediator does not change who the "author" is for new content.
 
-**Why "the firm will catch it" is a treadmill, not a strategy:**
+**Why "the firm will catch it" doesn't work as a plan:**
 
 Most remediation engagements have a **finite scope** — a specific list of pages, documents, or sites, audited and fixed once. The agency keeps creating content. Without trained authors:
 
@@ -4664,9 +4668,9 @@ Most remediation engagements have a **finite scope** — a specific list of page
 
 | Remediation firm                                                                | Agency authors                                                                  |
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Audits the existing inventory and produces a prioritized backlog                | Stop the bleeding: every new document/page authored to WCAG 2.1 AA from day one |
+| Audits the existing inventory and produces a prioritized backlog                | Stop adding to the backlog: every new document/page authored to WCAG 2.1 AA from day one |
 | Tags legacy PDFs, adds alt text, fixes color contrast, repairs broken structure | Write descriptive headings, meaningful link text, real alt text at creation     |
-| Provides VPAT-style evidence and remediation logs for procurement records (VPAT = the vendor's accessibility self-assessment; see [What is a VPAT?](#procurement-and-third-party-tools-what-is-a-vpat-what-is-an-acr)) | Maintain the accessibility of pages they own after remediation hand-back |
+| Provides audit reports and remediation logs for your records | Maintain the accessibility of pages they own after remediation hand-back |
 | Trains staff and writes templates/style guides                                  | Use the templates; raise issues the templates don't cover                       |
 | Re-tests after major platform changes                                           | Run a quick checklist (headings, alt text, contrast, link text) before publish  |
 
@@ -4682,13 +4686,13 @@ If you are bringing in a remediator, write the contract so the work compounds in
 
 **What changes for individual authors:**
 
-- **Less ambiguity, not less work.** A good remediator will give you concrete templates and patterns. Use them. The expectation is that **new** content goes out accessible — the remediator isn't signing up to check every new piece you publish.
-- **Faster review cycles.** When the remediator finds a recurring issue (every Word export missing language metadata, every image lacking alt text), that is a workflow problem the author needs to fix at the source, not a one-off the consultant should keep patching.
+- **Clearer patterns to follow.** A good remediator will give you concrete templates and patterns. Use them. The expectation is that **new** content goes out accessible — the remediator isn't signing up to check every new piece you publish.
+- **Fix recurring problems at the source.** When the remediator finds a recurring issue (every Word export missing language metadata, every image lacking alt text), that is a workflow problem the author needs to fix at the source, not a one-off the consultant should keep patching.
 - **Better tools, same duty.** Authors should expect training, checklists, and style guides as part of the engagement — and should ask for them if they're not offered.
 
 **The bottom line:**
 
-A remediation firm is leverage, not a substitute. The agency is the entity named in both rules (ADA Title II § 35.200 and IITAA 2.1); WCAG 2.1 Level AA is a bar your pages and digital documents have to clear every time you publish, not a one-time grade; and the only way the math works is if **new** content is authored accessible while the firm clears the **legacy** content. Treat remediation as a one-time floor-clearing exercise that gives your trained authors a clean room to work in — not a service that takes the work off your authors' plates.
+A remediation firm is leverage, not a substitute. The agency is the entity named in both rules (ADA Title II § 35.200 and IITAA 2.1); WCAG 2.1 Level AA is a bar your pages and digital documents have to clear every time you publish, not a one-time grade; and the only way the math works is if **new** content is authored accessible while the firm clears the **legacy** content. Treat remediation as a one-time cleanup of the backlog — not a service that takes the work off your authors' plates.
 
 **See also:**
 
@@ -4702,11 +4706,11 @@ A remediation firm is leverage, not a substitute. The agency is the entity named
 - <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">DOJ Interim Final Rule (April 20, 2026)</a> — extended compliance to April 26, 2027 (technical standard unchanged)
 - <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: IITAA</a> — state-law obligations on agencies (30 ILCS 587)
 - <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-procurement.html" target="_blank" rel="noopener noreferrer">IITAA Procurement Guidance</a> — flowing accessibility duties into vendor contracts
-- <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1" target="_blank" rel="noopener noreferrer">WCAG 2.1 Quick Reference (Level AA)</a> — the technical bar both rules reference
+- <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1&levels=aaa" target="_blank" rel="noopener noreferrer">WCAG 2.1 Quick Reference (Level AA)</a> — the technical bar both rules reference
 
 ### Does hiring a remediator shield our agency from compliance liability?
 
-{updated:2026-11-25}
+{updated:2026-12-05}
 
 **Quick answer:** No. A remediation vendor can do the _work_, but it cannot become the entity that is _responsible_ for the result. Both rules put the duty on your agency. The ADA Title II web rule reaches content a public entity provides "directly or through contractual, licensing, or other arrangements," and the IITAA standards cover technology that is "procured, developed, maintained, or used by agencies" — so buying the work from a vendor doesn't move the duty. A contract can shift **cost** (through indemnification), but the **liability** stays with the agency. When DOJ investigates or a member of the public files a complaint, it is the agency's name on the matter, not the vendor's.
 
@@ -4750,17 +4754,17 @@ Same structure under state law: DoIT describes the duty as the **agency's**, and
 
 **2. Enforcement runs against the agency, not the vendor.**
 
-If a member of the public encounters a barrier, they file a complaint against your agency with DOJ — or bring a private suit against your agency. DOJ investigates the **public entity's** compliance. The remediation firm is not the respondent and is not the entity a settlement or consent decree binds. You can hire a vendor to _do_ the remediation; you cannot hire a vendor to _be the one the regulator is asking about._
+If a member of the public runs into a barrier and complains to DOJ or sues, the complaint or suit would name the agency, not its vendor (whether and how a suit can proceed is a question for counsel). DOJ investigates the **public entity's** compliance. The remediation firm is not the respondent and is not the entity a settlement or consent decree binds. You can hire a vendor to _do_ the remediation; you cannot hire a vendor to _be the one the regulator is asking about._
 
 **3. A contract shifts cost — not liability. Know the difference.**
 
 |  | What it does | What it does **not** do |
 | --- | --- | --- |
-| **Indemnification clause** | May let the agency recover _money_ from the vendor if a vendor failure causes a loss — assuming the clause is well-drafted, the failure is within scope, and the vendor is solvent | Does **not** change who answers to DOJ, a court, DoIT, or a complainant. The agency is still the responsible party. |
+| **Indemnification clause** | May let the agency recover _money_ from the vendor if a vendor failure causes a loss — assuming the clause is well-drafted, the failure is within scope, and the vendor is solvent | Does **not** change who answers to DOJ, a court, or a complainant. The agency is still the responsible party. |
 | **"WCAG 2.1 AA" acceptance criteria** | Gives the agency leverage to make the vendor fix substandard work, plus a paper trail | Does **not** make the vendor the legally responsible party for the public-facing result |
-| **A VPAT/ACR or audit report from the vendor** | Useful _evidence_ the agency can show DOJ or DoIT | Is **not** a liability shield — it is the agency's evidence, in the agency's file |
+| **A VPAT/ACR or audit report from the vendor** | Useful _evidence_ the agency can show DOJ or a complainant | Is **not** a liability shield — it is the agency's evidence, in the agency's file |
 
-Indemnification is risk _allocation between two private parties_. Regulatory liability is a relationship _between the agency and the public/government_. A contract can only touch the first one.
+Indemnification allocates risk _between the two parties to the contract_. Regulatory liability is a relationship _between the agency and the public/government_. A contract can only touch the first one.
 
 **4. So what is a remediator actually good for?**
 
@@ -4800,7 +4804,7 @@ This section contains information specific to the Illinois Criminal Justice Info
 
 ### How do we handle accessibility complaints?
 
-{updated:2026-11-06}
+{updated:2026-12-05}
 
 **Quick answer:** ICJIA has had a formal ADA grievance procedure since 1993: <a href="https://ilga.gov/agencies/JCAR/EntirePart?titlepart=00400150" target="_blank" rel="noopener noreferrer">4 Ill. Adm. Code Part 150</a>. Formal complaints of disability discrimination go to ICJIA's Equal Employment Opportunity (EEO) Officer, who investigates; the Executive Director makes the final decision. The guidance below covers everyday reports of accessibility barriers, which you can often resolve before they become formal complaints.
 
@@ -4837,7 +4841,7 @@ Under ADA Title II, individuals may file complaints with the U.S. Department of 
 1. **Notify executive staff immediately** — This requires leadership involvement
 2. **Contact your agency's legal counsel** — They will guide the formal response
 3. **Document everything** — Preserve records of the complaint, your accessibility efforts, and any communication
-4. **Send it to ICJIA's EEO Officer** — Part 150 makes the EEO Officer responsible for the investigation. If the barrier is on a website or in a digital file, bring in **ICJIA's IT department** too, so the fix can start right away
+4. **If the complaint was filed with ICJIA itself, send it to ICJIA's EEO Officer** — Part 150 makes the EEO Officer responsible for investigating grievances filed under it. A DOJ complaint or a lawsuit goes to legal counsel (step 2). Either way, if the barrier is on a website or in a digital file, bring in **ICJIA's IT department** too, so the fix can start right away
 
 **The goal:** Treat accessibility reports as service improvement opportunities, not as problems to defend against. Most people who report barriers just want to access the service — they're not looking for legal action.
 
@@ -4854,20 +4858,20 @@ Under ADA Title II, individuals may file complaints with the U.S. Department of 
 | Resource                                 | Contact/Link                                                                                                                                                                                |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | DoIT Office of Information Accessibility | DoIT.Accessibility@Illinois.gov                                                                                                                                                             |
-| DoIT Accessibility Website               | <a href="https://doit.illinois.gov/initiatives/accessibility.html" target="_blank" rel="noopener noreferrer">https://doit.illinois.gov/initiatives/accessibility.html</a>                   |
-| IITAA 2.1 Standards | <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-2-1-standards.html" target="_blank" rel="noopener noreferrer">https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-2-1-standards.html</a> |
+| DoIT Accessibility Website               | <a href="https://doit.illinois.gov/initiatives/accessibility.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: Accessibility</a>                   |
+| IITAA 2.1 Standards | <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-2-1-standards.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: IITAA 2.1 Standards</a> |
 | Accessibility Training Sign-up (Illinois staff only) | <a href="https://ilgov.sharepoint.com/sites/DoIT-Accessibility/SitePages/Training-Sign-Up.aspx" target="_blank" rel="noopener noreferrer">DoIT Accessibility Training Sign-up</a> |
-| Accessibility Guides & Training          | <a href="https://doit.illinois.gov/initiatives/accessibility/guides.html" target="_blank" rel="noopener noreferrer">https://doit.illinois.gov/initiatives/accessibility/guides.html</a> |
-| Testing Resources                        | <a href="https://doit.illinois.gov/initiatives/accessibility/testing.html" target="_blank" rel="noopener noreferrer">https://doit.illinois.gov/initiatives/accessibility/testing.html</a>   |
+| Accessibility Guides & Training          | <a href="https://doit.illinois.gov/initiatives/accessibility/guides.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: Accessibility guides</a> |
+| Testing Resources                        | <a href="https://doit.illinois.gov/initiatives/accessibility/testing.html" target="_blank" rel="noopener noreferrer">Illinois DoIT: Accessibility testing</a>   |
 
 ### Federal Resources
 
 | Resource                    | Link                                                                                                                                  |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| ADA.gov — Title II web rule overview and webinar | <a href="https://www.ada.gov/title-ii-web-rule/" target="_blank" rel="noopener noreferrer">https://www.ada.gov/title-ii-web-rule/</a> |
-| Section508.gov              | <a href="https://www.section508.gov/" target="_blank" rel="noopener noreferrer">https://www.section508.gov/</a>                       |
-| W3C WCAG 2.1                | <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer">https://www.w3.org/TR/WCAG21/</a>                   |
-| WebAIM                      | <a href="https://webaim.org/" target="_blank" rel="noopener noreferrer">https://webaim.org/</a>                                       |
+| ADA.gov — Title II web rule webinar (DOJ's recorded summary) | <a href="https://www.ada.gov/title-ii-web-rule/" target="_blank" rel="noopener noreferrer">ADA.gov: Title II web rule webinar</a> |
+| Section508.gov              | <a href="https://www.section508.gov/" target="_blank" rel="noopener noreferrer">Section508.gov</a>                       |
+| W3C WCAG 2.1 (international standard, not a federal site) | <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer">W3C: WCAG 2.1</a>                   |
+| WebAIM (Utah State University, not a federal site) | <a href="https://webaim.org/" target="_blank" rel="noopener noreferrer">WebAIM</a>                                       |
 
 ### Free Testing Tools
 
@@ -4875,19 +4879,19 @@ Under ADA Title II, individuals may file complaints with the U.S. Department of 
 
 | Tool                    | Link                                                                                                                                                                      |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| WAVE                    | <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">https://wave.webaim.org/</a>                                                                 |
-| axe DevTools            | <a href="https://www.deque.com/axe/" target="_blank" rel="noopener noreferrer">https://www.deque.com/axe/</a>                                                             |
-| ANDI                    | <a href="https://www.ssa.gov/accessibility/andi/help/install.html" target="_blank" rel="noopener noreferrer">https://www.ssa.gov/accessibility/andi/help/install.html</a> |
-| WebAIM Contrast Checker | <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer">https://webaim.org/resources/contrastchecker/</a>                       |
-| PAC (PDF checker)       | <a href="https://pac.pdf-accessibility.org/" target="_blank" rel="noopener noreferrer">https://pac.pdf-accessibility.org/</a>                                             |
-| ICJIA File Accessibility Audit (PDF, Word, PowerPoint, Excel) | <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">https://audit.icjia.app</a> |
-| voicecap (NVDA screen reader transcripts, Windows) | <a href="https://github.com/ICJIA/voicecap" target="_blank" rel="noopener noreferrer">https://github.com/ICJIA/voicecap</a> |
+| WAVE                    | <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">WAVE web accessibility evaluation tool</a>                                                                 |
+| axe DevTools            | <a href="https://www.deque.com/axe/" target="_blank" rel="noopener noreferrer">Deque: axe tools</a>                                                             |
+| ANDI                    | <a href="https://www.ssa.gov/accessibility/andi/help/install.html" target="_blank" rel="noopener noreferrer">Social Security Administration: install ANDI</a> |
+| WebAIM Contrast Checker | <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer">WebAIM Contrast Checker</a>                       |
+| PAC (PDF checker)       | <a href="https://pac.pdf-accessibility.org/" target="_blank" rel="noopener noreferrer">PAC website</a>                                             |
+| ICJIA File Accessibility Audit (PDF, Word, PowerPoint, Excel) | <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a> |
+| voicecap (NVDA screen reader transcripts, Windows) | <a href="https://github.com/ICJIA/voicecap" target="_blank" rel="noopener noreferrer">voicecap on GitHub</a> |
 
 ---
 
 ## Glossary
 
-**Confused by the jargon?** Here are plain-language definitions of common accessibility terms used throughout these FAQs:
+Here are plain-language definitions of common accessibility terms used throughout these FAQs:
 
 ### Legal and Standards Terms
 
@@ -4897,13 +4901,13 @@ Under ADA Title II, individuals may file complaints with the U.S. Department of 
 
 **ADA Title II Web Rule** — The 2024 Department of Justice rule that requires state and local governments to meet **WCAG 2.1 Level AA** for the web content and mobile apps they provide or make available — by April 26, 2027 for public entities with a total population of 50,000 or more (including every Illinois state agency), and by April 26, 2028 for smaller entities and special district governments. <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">Read the ADA Title II Web Rule Fact Sheet</a>
 
-**IITAA (Illinois Information Technology Accessibility Act)** — Illinois state law (30 ILCS 587) requiring Illinois state agencies and universities to ensure their digital content is accessible to people with disabilities. Current standards require **WCAG 2.1 Level AA** compliance. <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Learn more about IITAA</a>
+**IITAA (Illinois Information Technology Accessibility Act)** — Illinois state law (30 ILCS 587) requiring Illinois state agencies and universities to ensure that their websites, information systems, and information technologies are accessible to people with disabilities. Current standards require **WCAG 2.1 Level AA** compliance. <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">Learn more about IITAA</a>
 
 **Section 504** — Part of the Rehabilitation Act of 1973 that requires organizations receiving federal funding to ensure their programs and activities are accessible to people with disabilities. <a href="https://www.govinfo.gov/link/uscode/29/794" target="_blank" rel="noopener noreferrer">Read 29 U.S.C. § 794 (Section 504)</a>
 
 **WCAG (Web Content Accessibility Guidelines)** — International standards published by the World Wide Web Consortium (W3C) that explain how to make digital content accessible. Think of them as a detailed checklist for making websites, documents, and apps usable by everyone. <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer">Learn more about WCAG</a>
 
-**WCAG 2.1 Level AA** — The specific accessibility standard required by both IITAA and ADA Title II. "Level AA" means meeting both Level A (minimum) and Level AA (standard) criteria. It's the compliance target for the web content and documents your agency provides — and, under IITAA, for internal systems too. <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1" target="_blank" rel="noopener noreferrer">View WCAG 2.1 Level AA Quick Reference</a>
+**WCAG 2.1 Level AA** — The specific accessibility standard required by both IITAA and ADA Title II. "Level AA" means meeting both Level A (minimum) and Level AA (standard) criteria. It's the compliance target for the web content and documents your agency provides — and, under IITAA, for internal systems too. <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1&levels=aaa" target="_blank" rel="noopener noreferrer">View WCAG 2.1 Level AA Quick Reference</a>
 
 ### Procurement Terms
 
@@ -4911,7 +4915,7 @@ Under ADA Title II, individuals may file complaints with the U.S. Department of 
 
 **ACR (Accessibility Conformance Report)** — The completed document a vendor provides showing how their product meets (or doesn't meet) accessibility standards. This is the actual report you request from vendors — the filled-out version of a VPAT. <a href="https://www.section508.gov/sell/how-to-create-acr-with-vpat/" target="_blank" rel="noopener noreferrer">Learn how to create an ACR</a>
 
-**VPAT (Voluntary Product Accessibility Template)** — The blank template created by the Information Technology Industry Council (ITI) that provides a standard format for documenting accessibility conformance. Vendors fill out VPATs to create ACRs. <a href="https://www.itic.org/policy/accessibility/vpat" target="_blank" rel="noopener noreferrer">Download VPAT template</a>
+**VPAT (Voluntary Product Accessibility Template)** — The blank template created by the Information Technology Industry Council (ITI) that provides a standard format for documenting accessibility conformance. Vendors fill out VPATs to create ACRs. <a href="https://www.itic.org/voluntary-product-accessibility-template-vpat/" target="_blank" rel="noopener noreferrer">Download VPAT template</a>
 
 **VPAT ratings** — Common ratings in VPATs/ACRs include:
 
@@ -4983,6 +4987,7 @@ Under ADA Title II, individuals may file complaints with the U.S. Department of 
 
 ### Accessibility Basics
 
+- [What about cognitive accessibility and plain language?](#website-accessibility-what-about-cognitive-accessibility-and-plain-language)
 - [What is digital accessibility?](#understanding-accessibility-what-is-digital-accessibility)
 - [What is WCAG?](#common-concerns-what-is-wcag)
 - [What does "WCAG 2.1 Level AA" mean?](#common-concerns-what-does-wcag-2-1-level-aa-mean)
@@ -5078,7 +5083,6 @@ Under ADA Title II, individuals may file complaints with the U.S. Department of 
 ### Videos & Media
 
 - [Do I need to caption all videos?](#website-accessibility-do-i-need-to-caption-all-videos)
-- [What about cognitive accessibility and plain language?](#website-accessibility-what-about-cognitive-accessibility-and-plain-language)
 
 ### Website Development
 
@@ -5127,4 +5131,4 @@ Under ADA Title II, individuals may file complaints with the U.S. Department of 
 
 ---
 
-_Last updated: November 25, 2026 · Last reviewed: November 25, 2026_
+_Last updated: December 5, 2026 · Last reviewed: December 5, 2026_

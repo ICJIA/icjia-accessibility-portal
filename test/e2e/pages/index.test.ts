@@ -90,7 +90,7 @@ describe('Home Page', async () => {
     const page = await createPage('/')
     await waitForPageLoad(page)
     
-    const timer = page.locator('[aria-live="polite"]')
+    const timer = page.locator('[role="img"][aria-label*="deadline"]')
     await expect(timer).toBeVisible()
     
     // Timer should contain numbers

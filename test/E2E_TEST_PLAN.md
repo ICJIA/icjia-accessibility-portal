@@ -83,7 +83,7 @@ E2E tests validate the complete application stack in a real browser environment,
 
 #### ARIA Attributes
 
-- [ ] `aria-live="polite"` on countdown timer
+- [ ] Countdown is one labelled image (`role="img"` with an `aria-label` naming the days left)
 - [ ] `aria-describedby` on FAQ accordions
 - [ ] `aria-current="page"` on active nav items
 - [ ] `aria-hidden="true"` on decorative icons

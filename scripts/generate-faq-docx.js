@@ -25,8 +25,6 @@ import {
   ExternalHyperlink,
   Packer,
   Header,
-  Footer,
-  PageNumber,
   NumberFormat,
   TableOfContents,
   StyleLevel,
@@ -86,6 +84,15 @@ function parseInlineFormatting(text) {
   const linkPattern = /<a[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/gi;
   remaining = remaining.replace(linkPattern, "[$2]($1)");
 
+  // _italic_ with underscores: turn it into *italic* so the loop below handles
+  // it. Only where the underscores sit at word edges, so the underscores inside
+  // a web address or a snake_case word are left alone.
+  remaining = remaining.replace(/(^|[^\w/])_([^_\n]+?)_(?![\w/])/g, "$1*$2*");
+
+  // "\*" is a literal asterisk, not the start of italics. Park it as another
+  // character until the runs are built.
+  remaining = remaining.replace(/\\\*/g, "\u2217");
+
   // Parse the text character by character for markdown formatting
   let i = 0;
   let currentText = "";
@@ -93,6 +100,12 @@ function parseInlineFormatting(text) {
   let isItalic = false;
 
   while (i < remaining.length) {
+    // A parked literal asterisk (see above)
+    if (remaining[i] === "\u2217") {
+      currentText += "*";
+      i++;
+      continue;
+    }
     // Check for bold **
     if (remaining.slice(i, i + 2) === "**") {
       if (currentText) {
@@ -175,7 +188,16 @@ function parseInlineFormatting(text) {
             currentText = "";
           }
           const linkText = remaining.slice(i + 1, closeText);
-          const linkUrl = remaining.slice(closeText + 2, closeUrl);
+          let linkUrl = remaining.slice(closeText + 2, closeUrl);
+          // A site-relative link ("/trust") goes nowhere from a Word file
+          if (linkUrl.startsWith("/")) linkUrl = `https://accessibility.icjia.app${linkUrl}`;
+          // A link to another question ("#...") has nowhere to go in a Word
+          // file. Keep its words, without a dead hyperlink.
+          if (linkUrl.startsWith("#")) {
+            runs.push(new TextRun({ text: linkText, bold: isBold, italics: isItalic }));
+            i = closeUrl + 1;
+            continue;
+          }
           runs.push(
             new ExternalHyperlink({
               children: [
@@ -229,7 +251,8 @@ function parseTable(lines) {
     const cells = line
       .split("|")
       .slice(1, -1)
-      .map((c) => c.trim());
+      // A <br> inside a cell becomes "; " (the cell is one paragraph)
+      .map((c) => c.trim().replace(/\s*<br\s*\/?>\s*/gi, "; "));
 
     rows.push(
       new TableRow({
@@ -283,6 +306,9 @@ function markdownToDocxParagraphs(markdown) {
     i++; // Skip closing ---
   }
 
+  // Counts numbered lists, so each one restarts at 1 in Word
+  let listInstance = 0;
+
   while (i < lines.length) {
     const line = lines[i];
     const trimmed = line.trim();
@@ -295,6 +321,31 @@ function markdownToDocxParagraphs(markdown) {
 
     // Skip {new:YYYY-MM-DD} and {updated:YYYY-MM-DD} tags
     if (/^\{(?:new|updated):\s*\d{4}-\d{2}-\d{2}\}$/.test(trimmed)) {
+      i++;
+      continue;
+    }
+
+    // Fenced code block: keep every line as written, in a monospace font.
+    // (Without this the fences became stray "`" paragraphs and the HTML in a
+    // sample was stripped out.)
+    if (/^```/.test(trimmed)) {
+      i++;
+      while (i < lines.length && !/^\s*```/.test(lines[i])) {
+        paragraphs.push(
+          new Paragraph({
+            children: [new TextRun({ text: lines[i], font: "Courier New" })],
+            shading: { fill: "F2F2F2" },
+            spacing: { before: 0, after: 0 },
+          })
+        );
+        i++;
+      }
+      i++; // Skip the closing fence
+      continue;
+    }
+
+    // An empty line inside a blockquote
+    if (/^>\s*$/.test(trimmed)) {
       i++;
       continue;
     }
@@ -377,10 +428,22 @@ function markdownToDocxParagraphs(markdown) {
     }
 
     // Blockquote
-    if (trimmed.startsWith("> ")) {
+    if (/^>\s*[-*]\s/.test(trimmed)) {
       paragraphs.push(
         new Paragraph({
-          children: parseInlineFormatting(trimmed.slice(2)),
+          children: parseInlineFormatting(trimmed.replace(/^>\s*[-*]\s/, "")),
+          bullet: { level: 0 },
+          indent: { left: 1080, hanging: 360 },
+          spacing: { before: 60, after: 60 },
+        })
+      );
+      i++;
+      continue;
+    }
+    if (trimmed.startsWith(">")) {
+      paragraphs.push(
+        new Paragraph({
+          children: parseInlineFormatting(trimmed.replace(/^>\s?/, "")),
           indent: { left: 720 },
           border: {
             left: { style: BorderStyle.SINGLE, size: 12, color: "CCCCCC" },
@@ -397,7 +460,8 @@ function markdownToDocxParagraphs(markdown) {
       paragraphs.push(
         new Paragraph({
           children: parseInlineFormatting(trimmed.slice(2)),
-          bullet: { level: 0 },
+          // Two spaces of indent per level, so nested lists stay nested
+          bullet: { level: Math.min(2, Math.floor((line.length - line.trimStart().length) / 2)) },
           spacing: { before: 60, after: 60 },
         })
       );
@@ -408,10 +472,13 @@ function markdownToDocxParagraphs(markdown) {
     // Numbered list
     if (/^\d+\.\s/.test(trimmed)) {
       const content = trimmed.replace(/^\d+\.\s/, "");
+      // A list that starts at "1." is a new list, so its numbers start again.
+      // (Every numbered item used to share one list, so numbering never restarted.)
+      if (/^1\.\s/.test(trimmed)) listInstance++;
       paragraphs.push(
         new Paragraph({
           children: parseInlineFormatting(content),
-          numbering: { reference: "default-numbering", level: 0 },
+          numbering: { reference: "default-numbering", level: 0, instance: listInstance },
           spacing: { before: 60, after: 60 },
         })
       );
@@ -508,117 +575,22 @@ async function main() {
       heading: HeadingLevel.HEADING_2,
       spacing: { before: 400, after: 200 },
     }),
-    new Paragraph({
-      children: [
-        new TextRun({
-          text: "What these FAQs are: ",
-          bold: true,
-          size: 22,
-        }),
-        new TextRun({
-          text: "These FAQs represent ICJIA's best effort to provide accurate, helpful information about digital accessibility compliance. They are based on questions ICJIA staff have asked over the past several months and reflect common concerns and misconceptions we've encountered.",
-          size: 22,
-        }),
-      ],
-      spacing: { after: 200 },
-    }),
-    new Paragraph({
-      children: [
-        new TextRun({
-          text: "Why they exist: ",
-          bold: true,
-          size: 22,
-        }),
-        new TextRun({
-          text: "Many people are new to accessibility requirements and don't know where to start. This FAQ attempts to provide general guidance and answer common questions in plain language. It is not intended to be a comprehensive legal guide or to replace consultation with legal counsel or accessibility experts. These FAQs represent ICJIA's commitment to Diversity, Equity, Inclusion, and Accessibility (DEIA) by ensuring all staff have the information they need to create accessible content that serves all Illinois residents.",
-          size: 22,
-        }),
-      ],
-      spacing: { after: 200 },
-    }),
-    new Paragraph({
-      children: [
-        new TextRun({
-          text: "Who created them: ",
-          bold: true,
-          size: 22,
-        }),
-        new TextRun({
-          text: "These FAQs were created by ",
-          size: 22,
-        }),
-        new TextRun({
-          text: "ICJIA's IDS Unit",
-          bold: true,
-          size: 22,
-        }),
-        new TextRun({
-          text: ". ",
-          size: 22,
-        }),
-        new TextRun({
-          text: "Christopher Schweda",
-          bold: true,
-          size: 22,
-        }),
-        new TextRun({
-          text: " (christopher.schweda@illinois.gov) created the FAQs and maintains, updates, and reviews them. While ICJIA web developers have years of experience with accessibility work, creating comprehensive FAQs about accessibility compliance is new to ICJIA IT staff due to recent compliance requirements. This represents our best effort to translate the new ADA requirements into practical guidance, and we recognize that we may make mistakes as we navigate this new territory. We welcome feedback and corrections.",
-          size: 22,
-        }),
-      ],
-      spacing: { after: 200 },
-    }),
-    new Paragraph({
-      children: [
-        new TextRun({
-          text: "Accuracy and corrections: ",
-          bold: true,
-          size: 22,
-        }),
-        new TextRun({
-          text: "These FAQs cannot cover every accessibility issue or scenario. If you find any information that is incorrect, incomplete, or needs clarification, ",
-          size: 22,
-        }),
-        new TextRun({
-          text: "please contact ICJIA's IDS Unit",
-          bold: true,
-          size: 22,
-        }),
-        new TextRun({
-          text: " with specific corrections and accurate information. We are committed to keeping this resource as accurate and helpful as possible.",
-          size: 22,
-        }),
-      ],
-      spacing: { after: 200 },
-    }),
-    new Paragraph({
-      children: [
-        new TextRun({
-          text: "ICJIA's commitment to transparency: ",
-          bold: true,
-          size: 22,
-        }),
-        new TextRun({
-          text: "We believe in being forthright about accessibility requirements, compliance obligations, and the reality of enforcement. Some answers may be difficult to hear, particularly for managers facing resource constraints. However, hiding information doesn't help anyone — not the people who need accessible content, not the staff trying to do their jobs, and not the agency trying to meet its legal obligations. ICJIA's goal is to provide honest, practical information that helps ICJIA staff make informed decisions.",
-          size: 22,
-        }),
-      ],
-      spacing: { after: 200 },
-    }),
-    new Paragraph({
-      children: [
-        new TextRun({
-          text: "Not legal advice: ",
-          bold: true,
-          size: 22,
-        }),
-        new TextRun({
-          text: "This FAQ provides general guidance based on public information and common practices. It is not legal advice. For specific legal questions or interpretations, consult with ICJIA's legal counsel or Illinois DoIT's accessibility guidance.",
-          size: 22,
-        }),
-      ],
-      spacing: { after: 400 },
-    }),
+    // The same three notes the site shows under "About These FAQs"
+    // (the `disclaimer` list in content/faqs.md). Keep the wording in step with it.
+    ...[
+      ["Created by", "These FAQs were created by ICJIA's IDS Unit as a best-effort explanation of the ADA Title II web rule and Illinois's IITAA standards in practical terms. Christopher Schweda (christopher.schweda@illinois.gov) created the FAQs and maintains, updates, and reviews them."],
+      ["Corrections", "We make mistakes. We welcome feedback. If you find any incorrect or incomplete information, please contact ICJIA's IDS Unit with specific corrections."],
+      ["Not legal advice", "This FAQ provides general guidance based on public information and common practices. It is not legal advice. For specific legal questions or interpretations, consult with ICJIA's legal counsel or Illinois DoIT's accessibility guidance."],
+    ].map(
+      ([label, text]) =>
+        new Paragraph({
+          children: [
+            new TextRun({ text: `${label}: `, bold: true, size: 22 }),
+            new TextRun({ text, size: 22 }),
+          ],
+          spacing: { after: 200 },
+        })
+    ),
     new Paragraph({
       border: {
         bottom: { style: BorderStyle.SINGLE, size: 12 },
@@ -669,7 +641,7 @@ async function main() {
   // Create the document
   const doc = new Document({
     title: "ICJIA Digital Accessibility FAQ",
-    subject: "Comprehensive guide to digital accessibility compliance for ICJIA",
+    subject: "Practical guide to digital accessibility for ICJIA staff",
     creator: "Illinois Criminal Justice Information Authority",
     keywords: "accessibility, WCAG, ADA, IITAA, digital accessibility, compliance",
     description: "Accessible Word document version of the ICJIA Digital Accessibility FAQ",
@@ -726,37 +698,8 @@ async function main() {
             ],
           }),
         },
-        footers: {
-          default: new Footer({
-            children: [
-              new Paragraph({
-                children: [
-                  new TextRun({
-                    text: "Page ",
-                    size: 18,
-                    color: "666666",
-                  }),
-                  new TextRun({
-                    children: [PageNumber.CURRENT],
-                    size: 18,
-                    color: "666666",
-                  }),
-                  new TextRun({
-                    text: " of ",
-                    size: 18,
-                    color: "666666",
-                  }),
-                  new TextRun({
-                    children: [PageNumber.TOTAL_PAGES],
-                    size: 18,
-                    color: "666666",
-                  }),
-                ],
-                alignment: AlignmentType.CENTER,
-              }),
-            ],
-          }),
-        },
+        // No page-number footer: PAGE and NUMPAGES are Word field codes, and this
+        // file is generated without any.
         children: [
           ...headerParagraphs,
           ...contentParagraphs,

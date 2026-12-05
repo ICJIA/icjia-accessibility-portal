@@ -29,6 +29,12 @@ describe('searchConfig', () => {
       expect(searchConfig.minMatchCharLength).toBeGreaterThanOrEqual(1)
     })
 
+    it('should let the shortest allowed search return results', () => {
+      // Fuse drops matches shorter than minMatchCharLength, so a query the page
+      // accepts ("AI", "IT") must not be shorter than that.
+      expect(searchConfig.minMatchCharLength).toBeLessThanOrEqual(searchConfig.display.minSearchLength)
+    })
+
     it('should include score in results for ranking', () => {
       expect(searchConfig.includeScore).toBe(true)
     })

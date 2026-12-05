@@ -10,7 +10,7 @@
               <p class="pk-label">Error {{ error.statusCode || 404 }}</p>
               <h1 class="pk-page-title">{{ (error.statusCode || 404) === 404 ? "Page Not Found" : "Something Went Wrong" }}</h1>
               <p class="pk-page-intro">
-                We couldn't find that page — it may have moved.
+                {{ (error.statusCode || 404) === 404 ? "We couldn't find that page — it may have moved." : "Something went wrong on our end. Please try again." }}
               </p>
             </div>
 

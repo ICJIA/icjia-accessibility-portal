@@ -95,8 +95,18 @@ const scrollToFaqQuestion = (anchorId: string) => {
     // Try to find it after a delay in case it's not mounted yet
     setTimeout(() => {
       const retryPanel = findFaqQuestionById(anchorId);
+      // A link to a section (for example #glossary) points at a heading, not
+      // a question. If that heading is on this page, go to it; don't send the
+      // reader off to the home page.
+      const sectionTarget = retryPanel ? null : document.getElementById(anchorId);
       if (retryPanel) {
         performScrollAndExpand(retryPanel);
+      } else if (sectionTarget) {
+        const currentState = window.history.state;
+        window.history.replaceState(currentState, '', `#${anchorId}`);
+        if (!sectionTarget.hasAttribute('tabindex')) sectionTarget.setAttribute('tabindex', '-1');
+        sectionTarget.focus({ preventScroll: true });
+        sectionTarget.scrollIntoView({ block: 'start' });
       } else {
         // If the panel isn't on this page, navigate to the homepage with hash.
         navigateToHomeHash(anchorId);
@@ -130,6 +140,11 @@ const performScrollAndExpand = (panel: HTMLElement) => {
   if (!isExpanded) {
     panelTitle.click();
   }
+
+  // Move keyboard focus to the question that was opened. The accordion shows
+  // one answer at a time, so the answer holding the link that was just used
+  // closes; without this, focus is lost to the top of the page (WCAG 2.4.3).
+  panelTitle.focus({ preventScroll: true });
   
   // Update URL hash with the actual panel ID (preserving history state for Vue Router)
   const currentState = window.history.state;
@@ -144,7 +159,7 @@ const performScrollAndExpand = (panel: HTMLElement) => {
 
     window.scrollTo({
       top: Math.max(0, offsetPosition),
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     });
   }, isExpanded ? 50 : 350); // Longer delay if opening panel
 };
@@ -229,6 +244,19 @@ const processLinks = () => {
       if (!link.hasAttribute('target')) {
         link.setAttribute('target', '_blank');
         link.setAttribute('rel', 'noopener noreferrer');
+      }
+
+      // Say so when a link opens a new tab (WCAG technique G201). The note is
+      // for screen readers; the rest of the site's new-tab links carry one too.
+      if (
+        link.getAttribute('target') === '_blank' &&
+        !link.querySelector('.sr-only') &&
+        !/new tab/i.test(link.textContent || '')
+      ) {
+        const note = document.createElement('span');
+        note.className = 'sr-only';
+        note.textContent = ' (opens in a new tab)';
+        link.appendChild(note);
       }
     });
   });
@@ -348,7 +376,9 @@ export default defineNuxtPlugin(() => {
      * @returns {void}
      */
     const observeContent = () => {
-      const contentAreas = document.querySelectorAll('.faq-answer-content, .faq-content, .faq-intro, .links-content, [data-content]');
+      // .faq-accordion is included because an answer is only rendered when its
+      // question is first opened, after this observer has been set up.
+      const contentAreas = document.querySelectorAll('.faq-accordion, .faq-answer-content, .faq-content, .faq-intro, .links-content, [data-content]');
       contentAreas.forEach((area) => {
         observer.observe(area, {
           childList: true,

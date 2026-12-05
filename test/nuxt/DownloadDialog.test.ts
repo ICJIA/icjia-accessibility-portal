@@ -65,7 +65,7 @@ describe('DownloadDialog', () => {
 
     it('should display description text', () => {
       const wrapper = mountComponent()
-      expect(wrapper.text()).toContain('Choose your preferred accessible format')
+      expect(wrapper.text()).toContain('Choose a format')
     })
   })
 
@@ -172,16 +172,19 @@ describe('DownloadDialog', () => {
       expect(title.attributes('id')).toMatch(/download-dialog-title-/)
     })
 
-    it('should have download options with role="list"', () => {
+    it('should have the download options in a real list', () => {
       const wrapper = mountComponent()
-      const list = wrapper.find('[role="list"]')
+      const list = wrapper.find('ul.download-options')
       expect(list.exists()).toBe(true)
     })
 
-    it('should have download options with role="listitem"', () => {
+    it('should keep each download a link (no role that hides it)', () => {
+      // role="listitem" on the <a> replaced its link role, so a screen reader
+      // announced "list item" instead of a link (WCAG 4.1.2).
       const wrapper = mountComponent()
-      const items = wrapper.findAll('[role="listitem"]')
-      expect(items.length).toBe(3) // docx, md, txt
+      const links = wrapper.findAll('ul.download-options > li > a.download-option')
+      expect(links.length).toBe(3) // docx, md, txt
+      for (const link of links) expect(link.attributes('role')).toBeUndefined()
     })
 
     it('should have cancel button with aria-label', () => {

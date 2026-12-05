@@ -75,9 +75,8 @@
               {{ section.heading || `Section ${sectionIndex + 1}` }}
             </span>
             <span class="print-toc-count"
-              >({{ section.items.length }} question{{
-                section.items.length !== 1 ? "s" : ""
-              }})</span
+              >({{ section.items.length }}
+              {{ section.items.length !== 1 ? "entries" : "entry" }})</span
             >
           </li>
         </ol>
@@ -104,7 +103,9 @@
           class="print-faq-item"
         >
           <h3 class="print-question">
-            <span class="print-question-number"
+            <span
+              v-if="item.question.trim().endsWith('?')"
+              class="print-question-number"
               >Q{{ itemIndex + 1 }}:</span
             >
             {{ item.question }}

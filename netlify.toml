@@ -41,17 +41,14 @@ for = "/_nuxt/*"
 [headers.values]
 Cache-Control = "public, max-age=31536000, immutable"
 
+# Nuxt reads /_nuxt/builds/latest.json to learn that a new version is out; its
+# name never changes, so it must not be cached. (More specific rule, so it wins.)
 [[headers]]
-for = "/*.js"
+for = "/_nuxt/builds/*"
 [headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
+Cache-Control = "public, max-age=0, must-revalidate"
 
-[[headers]]
-for = "/*.css"
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-for = "/*.woff2"
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
+# Only /_nuxt/* is cached for a year: those file names carry a content hash
+# (except /_nuxt/builds/, above).
+# The .js and .css under /docs/ keep the same names from build to build, so a
+# year-long "immutable" rule on every .js/.css served stale documentation.

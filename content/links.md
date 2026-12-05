@@ -11,7 +11,7 @@ A curated collection of links for website and content accessibility compliance, 
 
 ### Official Government Resources
 
-- <a href="https://www.ada.gov/title-ii-web-rule/" target="_blank" rel="noopener noreferrer">**ADA.gov - Title II Web Rule Overview**</a> — Primary DOJ resource with webinar and rule summary
+- <a href="https://www.ada.gov/title-ii-web-rule/" target="_blank" rel="noopener noreferrer">**ADA.gov - Webinar: Title II Web & Mobile App Accessibility Rule**</a> — DOJ's recorded summary of the rule
 - <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">**ADA.gov - Fact Sheet: Web Content and Mobile Apps Rule**</a> — Plain language summary of requirements and exceptions
 - <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">**Federal Register - Final Rule (April 24, 2024)**</a> — Complete legal text of the rule
 
@@ -20,15 +20,14 @@ A curated collection of links for website and content accessibility compliance, 
 | Population Size  | Compliance Deadline |
 | ---------------- | ------------------- |
 | 50,000 or more   | April 26, 2027      |
-| Less than 50,000, or any special district government | April 26, 2028      |
+| Under 50,000, or any special district government    | April 26, 2028      |
 
 > **Extended (April 20, 2026):** DOJ published an <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">Interim Final Rule</a> extending both compliance dates by one year. Illinois state agencies fall under the 50,000+ tier; the applicable deadline is **April 26, 2027**.
 
 ### Third-Party Guidance
 
 - <a href="https://www.levelaccess.com/blog/ada-title-ii-updates/" target="_blank" rel="noopener noreferrer">**Level Access - ADA Title II Requirements Guide**</a> — Comprehensive breakdown with compliance steps
-- <a href="https://accessible.org/ada-title-ii-web-accessibility/" target="_blank" rel="noopener noreferrer">**Accessible.org - ADA Title II Web Accessibility Guide**</a> — FAQ and implementation guidance
-- <a href="https://www.deque.com/blog/ada-title-ii-urgent-digital-accessibility-requirements-for-us-state-and-local-governments-and-their-third-party-vendors/" target="_blank" rel="noopener noreferrer">**Deque - ADA Title II Requirements for Government**</a> — Focus on third-party vendor requirements
+- <a href="https://www.deque.com/blog/ada-title-ii-urgent-digital-accessibility-requirements-for-us-state-and-local-governments-and-their-third-party-vendors/" target="_blank" rel="noopener noreferrer">**Deque - ADA Title II Requirements for Government**</a> — Focus on third-party vendor requirements (written before the April 2026 extension, so its dates are a year early)
 
 ---
 
@@ -66,7 +65,7 @@ A curated collection of links for website and content accessibility compliance, 
 ### Agency-Specific Training
 
 - <a href="https://www.dhs.gov/508-training" target="_blank" rel="noopener noreferrer">**DHS Section 508 Training**</a> — Free training portal with Trusted Tester certification
-- <a href="https://training.section508testing.net/" target="_blank" rel="noopener noreferrer">**DHS CXD Training Portal**</a> — Course registration and access
+- <a href="https://training.section508testing.net/" target="_blank" rel="noopener noreferrer">**DHS Section 508 & CX Training Portal**</a> — Course registration and access
 
 ---
 
@@ -74,7 +73,7 @@ A curated collection of links for website and content accessibility compliance, 
 
 ### Browser Extensions (Free)
 
-- <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">**WAVE Web Accessibility Evaluator**</a> — Visual feedback tool from WebAIM (Chrome, Firefox, Edge)
+- <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">**WAVE Web Accessibility Evaluator**</a> — Visual feedback tool from WebAIM (Chrome, Firefox, Edge). Illinois DoIT cautions that it cannot test inside shadow DOM
 - <a href="https://www.deque.com/axe/" target="_blank" rel="noopener noreferrer">**axe DevTools Extension**</a> — Developer-focused testing from Deque
 - <a href="https://www.ssa.gov/accessibility/andi/help/install.html" target="_blank" rel="noopener noreferrer">**ANDI (Accessible Name & Description Inspector)**</a> — SSA bookmarklet for Section 508 testing
 - <a href="https://www.ibm.com/able/toolkit/verify/automated/" target="_blank" rel="noopener noreferrer">**IBM Equal Access Accessibility Checker**</a> — Browser extension with guided testing
@@ -94,7 +93,7 @@ A curated collection of links for website and content accessibility compliance, 
 ### Color Contrast Checkers
 
 - <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer">**WebAIM Contrast Checker**</a> — Simple ratio calculator
-- <a href="https://vispero.com/lp/color-contrast-checker/" target="_blank" rel="noopener noreferrer">**Colour Contrast Analyser (TPGi / Vispero)**</a> — Desktop application for Windows/Mac
+- <a href="https://vispero.com/colour-contrast-analyser/" target="_blank" rel="noopener noreferrer">**Colour Contrast Analyser (TPGi / Vispero)**</a> — Desktop application for Windows/Mac
 - <a href="https://accessible-colors.com/" target="_blank" rel="noopener noreferrer">**Accessible Colors**</a> — Suggests accessible color alternatives
 
 ---
@@ -138,7 +137,7 @@ A curated collection of links for website and content accessibility compliance, 
 - Limit emoji usage and avoid placing multiple emojis together
 - Use descriptive link text
 - Keep hashtags at the end of posts
-- Maintain 4.5:1 color contrast ratio in graphics
+- Keep text in graphics at 4.5:1 contrast (3:1 for large text and for meaningful non-text parts such as chart lines and icons)
 
 ---
 
@@ -190,7 +189,7 @@ A curated collection of links for website and content accessibility compliance, 
 - <a href="https://www.w3.org/WAI/test-evaluate/preliminary/" target="_blank" rel="noopener noreferrer">**Easy Checks - A First Review**</a> — Quick accessibility evaluation
 - <a href="https://www.w3.org/WAI/standards-guidelines/atag/" target="_blank" rel="noopener noreferrer">**Authoring Tool Accessibility Guidelines (ATAG)**</a> — Standards for content management systems
 - <a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener noreferrer">**ARIA Authoring Practices**</a> — Patterns for interactive components
-- <a href="https://www.w3.org/WAI/WCAG2/supplemental/objectives/o1-understandable/" target="_blank" rel="noopener noreferrer">**Content Usable - Cognitive Accessibility**</a> — Guidance for cognitive disabilities
+- <a href="https://www.w3.org/TR/coga-usable/" target="_blank" rel="noopener noreferrer">**Making Content Usable for People with Cognitive and Learning Disabilities**</a> — W3C guidance for cognitive accessibility
 
 ---
 

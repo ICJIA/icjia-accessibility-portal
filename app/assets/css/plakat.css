@@ -252,3 +252,23 @@
     color: #000000;
   }
 }
+
+/* Text for screen readers only (for example the "opens in a new tab" note
+   that content-links.client.ts adds to links in answers). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A long web address in inline code may break anywhere, so narrow screens
+   do not scroll sideways (WCAG 1.4.10 Reflow). */
+:not(pre) > code {
+  overflow-wrap: anywhere;
+}
