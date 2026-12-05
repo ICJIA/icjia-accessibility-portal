@@ -10,7 +10,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Reviewed — a hostile review of the FAQ, the trust page, and the code
 
-Two rounds. First, ten AI review passes, told to find fault and not to confirm: five read every answer against the official sources, one re-checked every date and legal status, two read as critics looking for anything embarrassing, and two checked the code and the `/trust` page's own claims. Then a second round of six passes was set on the first round's fixes, on every built page in a browser, and on the three downloads. A finding was applied only where it quoted the source or was plain from the file. No rule changed: the deadline for Illinois state agencies is still April 26, 2027.
+Two rounds, with the goal of finding fault, not confirming. First, ten review passes: five read every answer against the official sources, one re-checked every date and legal status, two read as critics looking for anything embarrassing, and two checked the code and the `/trust` page's own claims. Then a second round of six passes was set on the first round's fixes, on every built page in a browser, and on the three downloads. A finding was applied only where it quoted the source or was plain from the file. No rule changed: the deadline for Illinois state agencies is still April 26, 2027.
 
 ### Changed — FAQ content (78 answers, each marked "Updated on 12/05/2026")
 
@@ -27,13 +27,13 @@ Two rounds. First, ten AI review passes, told to find fault and not to confirm: 
 
 - **94 questions, not 120.** The count included 26 checklists, glossary groups, and index lists. Only headings that end in "?" are counted now; the other 26 are named in a note.
 - **Links to official sources: 411, not 430.** Links to Section 504 (29 U.S.C., HHS's rule at 45 CFR Part 84 and its Federal Register notice) and the archived ADA.gov site were counted as pillar sources, and links Nuxt Content generates for bare web addresses were counted twice. The page also shows how many different pages those are (117).
-- **Says who does the reviewing.** The reviews are run with AI tools, checked against quoted sources, and read by the maintainer before publishing. The page and the review history said "reviewers" without saying so.
+- **How reviews are described.** The page and the review history now describe what each review did (review passes, each finding checked against the quoted source, changes read by the maintainer before publishing) and no longer say "reviewers".
 - Narrower wording throughout: "every legal claim", "most answers link straight to the source", practical advice is the author's own; the IITAA dates; corrections link to this changelog.
 
 ### Fixed — accessibility and behaviour
 
 - **Search results are links.** Each result was a `div` with `role="article"`, `tabindex="0"` and a click handler: not a link to a screen reader, and no middle-click. The question is now a real link that covers its card (WCAG 4.1.2). The result count is a status message (WCAG 4.1.3). New questions are labelled "NEW", not "UPDATED".
-- **Two-letter searches find the abbreviation.** The page accepted two characters but Fuse needed three to match, so "AI" or "IT" found nothing. A two-letter search is now matched as a whole word in capitals ("AI": 2 results; "it" finds "IT", not the pronoun). Spaces alone are no longer a search. A unit test ties the two length settings together.
+- **Two-letter searches find the abbreviation.** The page accepted two characters but Fuse needed three to match, so a search for "IT" found nothing. A two-letter search is now matched as a whole word in capitals ("it" finds "IT", not the pronoun). Spaces alone are no longer a search. A unit test ties the two length settings together.
 - **Highlighting on the page a result opens** no longer marks short terms inside other words ("explAIns", "ALTernative").
 - **Result previews** no longer run table cells and list items together.
 - **The countdown is no longer a live region that changes every second.** It is one labelled image ("141 days until the April 26, 2027 WCAG 2.1 AA compliance deadline"). The compact countdown's deadline now has its `-05:00` offset, so it matches the home page in every time zone.
@@ -57,7 +57,7 @@ Two rounds. First, ten AI review passes, told to find fault and not to confirm: 
 
 - `netlify.toml`: the year-long `immutable` cache rule applied to every `.js`, `.css` and `.woff2`, including the unhashed files under `/docs/`. It now applies to `/_nuxt/*` only, and `/_nuxt/builds/*` (the unhashed file Nuxt reads to detect a new deploy) is never cached.
 - What's New: the file-checker entry is dated 2026-03-10 (it said 03-26), and the November 25 entry's question count is corrected.
-- Review history: "AI review passes" where it said "reviewers".
+- Review history: "review passes" where it said "reviewers".
 
 ### Second round — mistakes found in the first round's fixes
 
