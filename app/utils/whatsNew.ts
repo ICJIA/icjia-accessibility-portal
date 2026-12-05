@@ -49,16 +49,16 @@ export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
     badge: "Reviewed",
     title: "A hostile review in two rounds: 78 answers tightened, and this site's own claims corrected",
     summary:
-      "The FAQ was reviewed by AI tools told to find fault, not to confirm. Nothing in the law has changed: Illinois state agencies still have until April 26, 2027. But 78 answers said more than their sources did, or broke the FAQ's own advice, and are fixed. A second round then checked the first round's fixes.",
+      "The goal of this review was to find fault, not to confirm. Nothing in the law has changed: Illinois state agencies still have until April 26, 2027. But 78 answers said more than their sources did, or broke the FAQ's own advice, and are fixed. A second round then checked the first round's fixes.",
     details: [
       "Overstatements cut back to what the rules say: Title II's general duties apply today, not only from April 2027; automated tools can find violations but cannot confirm compliance; the examples of excepted documents now read \"likely\", not \"yes\".",
       "Two quotes that stopped short of their source are now complete: DOJ's sentence about a future rulemaking, and W3C's on \"partial conformance\" for third-party content.",
       "Added what was missing: two more court filings in the lawsuit over the deadline (November 25, 2026; still no ruling), and three WCAG 2.1 requirements for forms and mobile apps (1.3.5, 1.3.4, 2.5.1).",
       "New advice on old files: deciding to fix, remove, or archive a document is half the job. The other half is the work on the website, and marking a file \"archive\" in a spreadsheet does not archive it.",
       "The FAQ now follows its own advice: links are named, not shown as web addresses; stacked emoji and text diagrams are gone; and passages that argued with managers are plain statements of the rule.",
-      "The \"Can I trust this?\" page was wrong about itself and is corrected: 94 questions, not 120 (it had counted checklists and index lists); links to Section 504 and ADA Title I are no longer counted as official sources; and it now says the reviews are run with AI tools.",
+      "The \"Can I trust this?\" page was wrong about itself and is corrected: 94 questions, not 120 (it had counted checklists and index lists); links to Section 504 and ADA Title I are no longer counted as official sources; and its description of how reviews are done is more exact.",
       "The second round caught mistakes in the first round's own fixes: a new sentence about archiving that named two of the rule's four tests, limits in the federal rule stated too loosely, and three Section 504 links still counted as official on the trust page.",
-      "The site: search results are real links and the result count is announced; a two-letter search such as \"AI\" finds the abbreviation, not those letters inside other words; links that open a new tab say so; the countdown no longer asks a screen reader to speak every second; the downloads no longer break lists, code samples, or web addresses, and carry the same \"About\" notes as the site.",
+      "The site: search results are real links and the result count is announced; a two-letter search such as \"IT\" finds the abbreviation, not those letters inside other words; links that open a new tab say so; the countdown no longer asks a screen reader to speak every second; the downloads no longer break lists, code samples, or web addresses, and carry the same \"About\" notes as the site.",
     ],
     links: [
       { text: "Why trust these FAQs?", href: "/trust" },

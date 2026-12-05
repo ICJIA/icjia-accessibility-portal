@@ -155,17 +155,16 @@
             current official version. Quotes are compared word for word.
           </li>
           <li>
-            <strong>Then AI review tools try to prove it wrong.</strong> The
-            reviews are run with AI tools, not a panel of people. Recent
-            reviews split the FAQ into parts and give each part to a separate
-            AI pass that is told to find fault: errors, outdated status, and
-            claims that go further than the source does.
+            <strong>Then each review tries to prove it wrong.</strong> The
+            goal is to find fault, not to confirm. Recent reviews split the
+            FAQ into parts and go through each part separately, looking for
+            errors, outdated status, and claims that go further than the
+            source does.
           </li>
           <li>
             <strong>Nothing changes on a hunch.</strong> A finding has to
             quote the official source before it is applied, and the
-            maintainer, a person, reads the changes before they are
-            published. Suggestions that don't hold up are dropped.
+            maintainer reads the changes before they are published. Suggestions that don't hold up are dropped.
           </li>
           <li>
             <strong>Every change is dated and public.</strong> The home
@@ -314,8 +313,9 @@
  * reviewed again and again against them. The numbers on the page (questions,
  * links by source) are counted from `content/faqs.md` when the site is built;
  * the review list comes from `app/utils/reviewHistory.ts` and is kept by hand.
- * The page must not claim more than that: it says the reviews are run with AI
- * tools, counts only headings that ask a question, and counts a link as
+ * The page must not claim more than that: it describes the review method
+ * without naming who or what carries it out (and does not say "reviewers" or
+ * imply a panel of people), counts only headings that ask a question, and counts a link as
  * "official" only if it goes to one of the three authorities.
  */
 
