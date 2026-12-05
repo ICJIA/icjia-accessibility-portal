@@ -1314,6 +1314,34 @@ If accessibility is treated as a one-time “cleanup,” it will erode quickly. 
 - <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">ADA Title II Web Rule</a> — Requirements and exceptions (see "Highlights of the Requirements in the Rule" and "Summary of the Exceptions")
 - <a href="https://www.ada.gov/file-a-complaint/" target="_blank" rel="noopener noreferrer">ADA.gov: File a Complaint</a> — How individuals can file complaints
 
+### Can we claim "undue burden" if fixing something is too hard or too expensive?
+
+{new:2026-12-05}
+
+**Quick answer:** Rarely, and not on your own. The federal rule has an undue-burden limit, but it is narrow: the agency carries the burden of proof, the decision has to be made by the agency head or a designee, it has to be in writing, and even then the agency must still do everything else it can.
+
+**What the rule says** (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.204" target="_blank" rel="noopener noreferrer">28 CFR § 35.204</a>):
+
+- The agency has to be able to **demonstrate** that complying "would result in a fundamental alteration in the nature of a service, program, or activity or in undue financial and administrative burdens." The agency "has the burden of proving" it.
+- The decision "must be made by the head of a public entity or their designee after considering all resources available for use in the funding and operation of the service, program, or activity."
+- It "must be accompanied by a written statement of the reasons for reaching that conclusion."
+- Even then, compliance is still required "to the extent that it does not result in" such a burden, and the agency "shall take any other action" that would not, so that people with disabilities receive the benefits or services "to the maximum extent possible."
+
+**What that means in practice:**
+
+- **It is decided one action at a time.** There is no blanket claim for a whole website or a whole backlog.
+- **It is not a staff or unit decision.** "My unit has no budget for this" is not the test; the rule looks at all the resources available to the program.
+- **It needs paper.** A burden claim with no written decision from the agency head or designee does not meet the rule.
+- **It doesn't end the duty.** If one fix really is an undue burden, the agency still has to find another way to give people the information or service.
+
+**"We ran out of time" is not an undue burden.** The rule has no exception for effort, good intentions, or a late start. See [What if we can't meet the April 26, 2027 deadline?](#state-agency-applicability-what-if-we-can-t-meet-the-april-26-2027-deadline)
+
+**The other narrow limits** — § 35.202 (conforming alternate versions), § 35.203 (equivalent facilitation), and § 35.205 (noncompliance with a minimal impact on access) — are just as specific. None is a general escape.
+
+**The IITAA is separate.** These sections belong to the federal rule. For the state standards, see [What does the IITAA cover?](#compliance-requirements-iitaa-and-ada-title-ii-what-does-the-iitaa-cover)
+
+Whether a particular fix qualifies is a legal question for the agency's counsel and leadership. This answer describes the rule; it is not legal advice.
+
 ### Are there exceptions to the April 2027 deadline? What qualifies?
 
 {updated:2026-12-05}
@@ -2034,6 +2062,34 @@ If a person with a disability cannot use your PDF, form, or page today, § 35.16
 - <a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-E/section-35.160" target="_blank" rel="noopener noreferrer">28 CFR § 35.160 (eCFR)</a> — Effective communication requirement
 - <a href="https://www.govinfo.gov/link/uscode/42/12133" target="_blank" rel="noopener noreferrer">42 U.S.C. § 12133</a> — Title II remedies (private enforcement framework)
 
+### Someone asked for a document in an accessible format. What do we do?
+
+{new:2026-12-05}
+
+**Quick answer:** Provide it, promptly, in the form the person asked for if you can. This duty applies today. It does not wait for April 26, 2027, and it applies even to a file that an exception lets you leave as it is.
+
+**What the rule says.** ADA Title II's effective-communication rule (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-E/section-35.160" target="_blank" rel="noopener noreferrer">28 CFR § 35.160</a>) has been in force for decades:
+
+- An agency "shall take appropriate steps to ensure that communications with applicants, participants, members of the public, and companions with disabilities are as effective as communications with others."
+- In deciding what to provide, the agency "shall give primary consideration to the requests of individuals with disabilities."
+- What is provided must be "in accessible formats, in a timely manner, and in such a way as to protect the privacy and independence of the individual with a disability."
+
+**Why an exception doesn't settle it.** The exceptions in § 35.201 are exceptions to § 35.200, the WCAG technical standard. They are not exceptions to § 35.160. An old PDF can be exempt from the technical standard and still have to be provided in a usable form to the person who asks.
+
+**How fast?** The rule gives no number of days. It says "timely," and what is timely depends on what the document is for. A notice with a deadline can't wait three weeks.
+
+**What to do when a request comes in (practical advice, not a rule):**
+
+1. **Ask what works for them** — a tagged PDF, a Word file, large print, plain text in an email, or something else. Don't guess, and don't ask the person to explain or prove a disability.
+2. **Tell IT the same day** — so the work can start. At ICJIA, contact the IT department.
+3. **Send what you can now** — if the full fix will take time, send the content in a simpler form first (the text in an email, for example) and follow with the finished file.
+4. **Write it down** — what was asked, when, what was sent, and when.
+5. **Fix the published file** — if one person needed it, others do too.
+
+**The limit.** An agency doesn't have to take an action it can demonstrate would be a fundamental alteration or an undue financial and administrative burden, but that decision belongs to the agency head or a designee, has to be in writing, and still leaves a duty to do whatever else would work (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-E/section-35.164" target="_blank" rel="noopener noreferrer">28 CFR § 35.164</a>). It is not a decision for the staff member who receives the request.
+
+**See also:** [How do we handle accessibility complaints?](#icjia-specific-information-how-do-we-handle-accessibility-complaints)
+
 ### What does the April 2027 deadline cover?
 
 {updated:2026-12-05}
@@ -2122,6 +2178,32 @@ The IITAA reaches "information systems and information technologies" — languag
 
 - <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">IITAA (Illinois Information Technology Accessibility Act)</a> — Covers information systems and technologies used by state agencies, including internal systems
 - <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-2-1-standards.html" target="_blank" rel="noopener noreferrer">IITAA 2.1 Standards</a> — Current standards applicable to internal and external systems
+
+### Do our grantees and subrecipients have to make their content accessible?
+
+{new:2026-12-05}
+
+**Quick answer:** It depends on who the grantee is and whose content it is. A grantee that is a government body has its own ADA Title II duties. A private organization does not come under Title II, but anything it produces that the agency publishes, or that the public uses on the agency's behalf, is the agency's responsibility.
+
+**Grantees that are government bodies.** Title II applies to every "public entity": any state or local government and any of its departments, agencies, or other instrumentalities (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-A/section-35.104" target="_blank" rel="noopener noreferrer">28 CFR § 35.104</a>). A county, a city, a police department, a state's attorney's office, or a public university that receives a grant is covered in its own right, with its own deadline: April 26, 2027 for governments with a population of 50,000 or more, and April 26, 2028 for smaller ones and special districts (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200" target="_blank" rel="noopener noreferrer">28 CFR § 35.200(b)</a>).
+
+**Private grantees.** A nonprofit or other private organization is not a public entity under Title II. Other laws may apply to it (context only: this FAQ does not cover them), so the organization should ask its own counsel.
+
+**Content that becomes the agency's own.** The federal rule covers web content an agency "provides or makes available, directly or through contractual, licensing, or other arrangements" (§ 35.200(a)). So:
+
+- A report, toolkit, or training a grantee produces that **the agency posts on its own site** has to meet the standard like anything else the agency posts.
+- A website, application portal, or service a grantee or contractor **runs for the agency** is covered too.
+- A grantee's **own website about its own programs** is the grantee's responsibility.
+
+**The IITAA** applies to Illinois state agencies and universities, not to grantees as such. See [Who must comply with the IITAA?](#compliance-requirements-iitaa-and-ada-title-ii-who-must-comply-with-the-iitaa)
+
+**Practical steps (advice, not a rule):**
+
+- **Say it up front** — if a grantee will deliver something the agency plans to publish, ask for it in an accessible form from the start. Fixing it afterward costs more.
+- **Check deliverables before posting** — run files through <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a>.
+- **Ask before promising** — what a grant agreement can or should require of a grantee is a question for the agency's grants staff and legal counsel.
+
+**See also:** [What should I do when purchasing software or services?](#procurement-and-third-party-tools-what-should-i-do-when-purchasing-software-or-services)
 
 ### Did the Section 504 web deadlines change too?
 
@@ -2632,6 +2714,26 @@ Users who navigate by keyboard (including screen reader users, users with motor 
 
 **See also:** [I'm a content creator. Where do I start?](#getting-started-i-m-a-content-creator-where-do-i-start) | [What about cognitive accessibility and plain language?](#website-accessibility-what-about-cognitive-accessibility-and-plain-language)
 
+### Do live meetings and webinars need captions?
+
+{new:2026-12-05}
+
+**Quick answer:** A live stream or webinar the agency puts on the web needs live captions under WCAG 2.1 Level AA. For other meetings, ADA Title II requires the agency to provide what a participant with a disability needs in order to take part, and real-time captioning is one of the aids the rule names.
+
+**Live streams and public webinars.** WCAG 2.1 <a href="https://www.w3.org/TR/WCAG21/#captions-live" target="_blank" rel="noopener noreferrer">Success Criterion 1.2.4 Captions (Live)</a> (Level AA) says: "Captions are provided for all live audio content in synchronized media." A board meeting streamed on the agency's website or a public webinar is live audio with video, so it needs captions as it happens.
+
+**Meetings and trainings.** Whatever the platform, the effective-communication rule applies (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-E/section-35.160" target="_blank" rel="noopener noreferrer">28 CFR § 35.160</a>). The agency has to provide "appropriate auxiliary aids and services where necessary" and "give primary consideration to the requests of individuals with disabilities." The rule's list of auxiliary aids includes "open and closed captioning, including real-time captioning" and qualified interpreters (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-A/section-35.104" target="_blank" rel="noopener noreferrer">28 CFR § 35.104</a>).
+
+**Are automatic captions enough?** It depends on how accurate they are in that meeting. Automatic captions struggle with names, acronyms, accents, and poor audio. If the captions don't convey what was said, they aren't doing the job. For a public event, or when a participant has asked for captioning, a human captioner (often called CART) is the safer choice. For recordings, see [Do I need to caption all videos?](#website-accessibility-do-i-need-to-caption-all-videos)
+
+**Practical steps (advice, not a rule):**
+
+- **Turn captions on by default** in Teams, Zoom, or Webex, so nobody has to ask.
+- **Ask in the invitation** — include a line such as "To request an accommodation, contact [name] by [date]." Then act on what people ask for.
+- **Send materials ahead** — slides and documents in accessible form, so screen reader users can follow.
+- **Say what's on the screen** — describe slides and anything shown that matters.
+- **Posting the recording?** It becomes prerecorded video: it needs accurate captions, so correct the automatic ones before it goes up.
+
 ### What about cognitive accessibility and plain language?
 
 {updated:2026-12-05}
@@ -2864,6 +2966,33 @@ Mobile apps that state and local governments provide or make available must meet
 **See also:** [How do I test my website for accessibility?](#website-accessibility-how-do-i-test-my-website-for-accessibility) | [What does the April 2027 deadline cover?](#compliance-requirements-iitaa-and-ada-title-ii-what-does-the-april-2027-deadline-cover)
 
 **Key takeaway:** Test the workflows people actually use. If the app can't be made accessible right away, you still need to provide an **accessible alternative** for the service.
+
+### Should our website have an accessibility statement and a way to report a problem?
+
+{new:2026-12-05}
+
+**Quick answer:** A way to report a barrier: yes, and several ADA Title II duties point to it. A page called an "accessibility statement": the federal web rule and WCAG 2.1 don't require one by that name, but it is a simple way to meet duties the agency already has.
+
+**What Title II already requires:**
+
+- **Notice.** An agency has to make information about the ADA's protections available to the people it serves (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-A/section-35.106" target="_blank" rel="noopener noreferrer">28 CFR § 35.106</a>).
+- **A named contact.** An agency with 50 or more employees has to designate at least one employee to coordinate ADA compliance and "make available to all interested individuals the name, office address, and telephone number" of that person (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-A/section-35.107" target="_blank" rel="noopener noreferrer">28 CFR § 35.107(a)</a>).
+- **A published grievance procedure.** The same agencies have to "adopt and publish grievance procedures providing for prompt and equitable resolution of complaints" (§ 35.107(b)).
+- **Effective communication.** When someone can't use a page or a file, the agency has to get them the information another way. That only works if they can tell someone. See [Someone asked for a document in an accessible format. What do we do?](#compliance-requirements-iitaa-and-ada-title-ii-someone-asked-for-a-document-in-an-accessible-format-what-do-we-do)
+
+**What a useful page says (practical advice, not a rule):**
+
+- The standard the site aims for (WCAG 2.1 Level AA), without claiming more than has been tested
+- Known problems, and when they are expected to be fixed
+- How to report a barrier or ask for something in another format: an email address and a phone number, not only a web form
+- How to file a formal complaint
+- The date the page was last updated
+
+**What it should not say:** "This site is fully compliant," unless that has been verified. An overstated claim is worse than none. See [Who signs off that we're compliant? Can we "certify" WCAG 2.1 Level AA compliance?](#getting-started-who-signs-off-that-we-re-compliant-can-we-certify-wcag-2-1-level-aa-compliance)
+
+**A statement fixes nothing.** It tells people where to turn; it does not make an inaccessible page accessible, and it is not a defense.
+
+**See also:** [Do we need an agency accessibility coordinator?](#state-agency-applicability-do-we-need-an-agency-accessibility-coordinator) | [How do we handle accessibility complaints?](#icjia-specific-information-how-do-we-handle-accessibility-complaints)
 
 ### Does our agency's password-protected intranet need to be accessible?
 
@@ -3501,6 +3630,79 @@ Whatever the Title II web rule's reach inside an agency, Illinois state agencies
 
 **Key principle:** The requirement is to ensure people with disabilities can access the information they need. If a document meets every part of the archived-content exception, it doesn't have to be remediated in advance — but if someone needs it, be ready to provide an accessible version.
 
+### What do I do with an old PDF: fix it, remove it, archive it, or leave it?
+
+{new:2026-12-05}
+
+**Quick answer:** Ask four questions in order. Is it still needed? Do people use it to get a service? Was it posted before April 26, 2027 and left unchanged? Does anyone actually need it? The answers sort every old file into one of four piles: remove, fix, leave, or archive. Whichever pile it lands in, there is work to do on the website too.
+
+**1. Is the file still needed?**
+
+If nobody needs it, **remove it**. An old file that is gone can't be a barrier. Removing it means deleting it from the site and fixing every page that links to it.
+
+**2. Do people use it to apply for, get access to, or take part in a service?**
+
+Application forms, instructions, eligibility rules, and notices people must act on are in this group. These have **no exception**, however old they are: the federal rule's exception for older documents does not cover files "currently used to apply for, gain access to, or participate in the public entity's services, programs, or activities" (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.201" target="_blank" rel="noopener noreferrer">28 CFR § 35.201(b)</a>). **Fix it**, or replace it with an accessible web page.
+
+**3. Was it posted before April 26, 2027, and has it stayed unchanged?**
+
+If it is a PDF, Word, PowerPoint, or Excel file, was on the site before that date, and is not used the way question 2 describes, the document exception in § 35.201(b) likely covers it. You can **leave it** as it is. Two cautions:
+
+- If you revise the file on or after April 26, 2027, it is no longer a pre-existing document.
+- The exception is to the WCAG standard only. If a person with a disability asks for the file in a form they can use, the agency still has to provide it. See [Someone asked for a document in an accessible format. What do we do?](#compliance-requirements-iitaa-and-ada-title-ii-someone-asked-for-a-document-in-an-accessible-format-what-do-we-do)
+
+**4. Is it kept only for reference?**
+
+Old **web pages**, and files that don't fit question 3, can qualify as archived web content if they meet all four tests in 28 CFR § 35.104. **Archiving** is real work on the website, not a label in a list. See [What does archiving a file actually involve on the website?](#content-accessibility-documents-pdfs-presentations-what-does-archiving-a-file-actually-involve-on-the-website)
+
+**Anything posted on or after April 26, 2027** has to meet WCAG 2.1 Level AA from the day it goes up.
+
+**Then ask who has to do the work.** Each pile costs someone's time, and the time is not equally available (practical advice, not a rule):
+
+| Decision | Who does the work | How much |
+| --- | --- | --- |
+| Leave it (exception applies) | Whoever records the reason | Minutes |
+| Remove it | Web staff: delete the file, fix the links | Small, but it is web staff time |
+| Fix it | The author or the unit's document staff, then web staff to replace the file | Depends on the file |
+| Archive it | Web staff: build the archive area, move the file, fix the links | The most, and all of it is web staff time |
+
+Web staff time is usually the scarcest, because the same people are making the websites themselves accessible. A plan that sends hundreds of files to "archive" or "remove" is a plan for their time. Sort the list with them, not for them.
+
+**Practical tips (advice, not a rule):**
+
+- Run the file through <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a> first. A file that is nearly clean may be quicker to fix than to argue about.
+- Write down which pile each file went into, and why. For the full rules and DOJ's own examples, see [Are there exceptions to the April 2027 deadline? What qualifies?](#state-agency-applicability-are-there-exceptions-to-the-april-2027-deadline-what-qualifies)
+- Whether a particular file qualifies for an exception is a legal question. When the stakes are high, ask legal counsel.
+
+### What does archiving a file actually involve on the website?
+
+{new:2026-12-05}
+
+**Quick answer:** Marking a file "archive" in a spreadsheet does not archive it. To count as archived under the federal rule, the file has to be moved into a part of the website that is clearly labeled as an archive, and then left alone. That is website work, and it often takes longer than fixing the file would.
+
+**What the rule requires.** "Archived web content" has to meet four tests (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-A/section-35.104" target="_blank" rel="noopener noreferrer">28 CFR § 35.104</a>):
+
+1. It was created before April 26, 2027 (or reproduces paper or other physical media from before then).
+2. It is "retained exclusively for reference, research, or recordkeeping."
+3. It is "not altered or updated after the date of archiving."
+4. It is "organized and stored in a dedicated area or areas clearly identified as being archived."
+
+Tests 1 and 2 are decisions about the file. Tests 3 and 4 are work on the website.
+
+**What the website work looks like (practical advice, not a rule):**
+
+- **Build the archive area** — a section of the site with its own address and a visible label on every page and listing, such as "Archived: kept for reference and no longer updated." A folder named "archive" that visitors never see labeled is probably not enough.
+- **Move each file into it** — and take it out of the working parts of the site. A file that is still linked from a current program page as if it were current is hard to describe as kept only for reference.
+- **Fix the links** — every page that pointed to the old address needs to be updated or redirected.
+- **Lock the file** — once archived, it can't be edited. Even a small correction ends its archived status.
+- **Say how to ask for help** — give a contact on the archive page for anyone who needs an archived file in a form they can use. That duty does not go away. See [Someone asked for a document in an accessible format. What do we do?](#compliance-requirements-iitaa-and-ada-title-ii-someone-asked-for-a-document-in-an-accessible-format-what-do-we-do)
+
+**Who needs to be involved:** the people who maintain the website, from the start. A list of files marked "archive" is a request for this work, not the work itself. Agree on how the archive area will be built before promising that anything has been archived.
+
+**It has to fit in someone's schedule.** Building an archive area is possible. The question is who has the time. The people who would build it are usually the same people making the websites themselves accessible, so archive work competes with that. Ask how many files they can realistically take, and by when, before the list is final.
+
+**Often you don't need an archive at all.** A PDF, Word, PowerPoint, or Excel file that was on the site before April 26, 2027, and is not used to apply for or take part in a service, is likely covered by the separate document exception without being moved anywhere. See [What do I do with an old PDF: fix it, remove it, archive it, or leave it?](#content-accessibility-documents-pdfs-presentations-what-do-i-do-with-an-old-pdf-fix-it-remove-it-archive-it-or-leave-it)
+
 ### How do I make a Word document accessible?
 
 {updated:2026-12-05}
@@ -3647,6 +3849,30 @@ The best approach depends on the source:
 - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#non-text-content" target="_blank" rel="noopener noreferrer">Success Criterion 1.1.1 Non-text Content - Level A</a> (alt text)
 - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#language-of-page" target="_blank" rel="noopener noreferrer">Success Criterion 3.1.1 Language of Page - Level A</a> (document language)
 
+### Do fillable forms and grant applications need to be accessible?
+
+{new:2026-12-05}
+
+**Quick answer:** Yes, and no exception covers them. A form someone fills in to apply for a grant, request a service, or register for something is "currently used to apply for, gain access to, or participate in" the agency's services, so the exception for older documents does not apply, however long ago the form was posted (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.201" target="_blank" rel="noopener noreferrer">28 CFR § 35.201(b)</a>).
+
+**This includes:**
+
+- Application forms, in any format (PDF, Word, Excel, or a web form)
+- The instructions and notices that go with them, such as funding announcements, eligibility rules, and deadlines
+- Budget templates and other attachments an applicant has to complete
+- Forms run by a vendor's system on the agency's behalf
+
+**Two ways to get there:**
+
+- **A web form** is usually the easier route. See [How do I make forms accessible?](#website-accessibility-how-do-i-make-forms-accessible)
+- **A fillable PDF** can be made accessible, but it takes care: every field needs a name a screen reader can read (the field's tooltip in Acrobat), the tab order has to follow the visual order, required fields and errors have to be identified in text, and the file itself has to be tagged. See [How do I make a PDF accessible?](#content-accessibility-documents-pdfs-presentations-how-do-i-make-a-pdf-accessible)
+
+**A scanned form is not accessible.** A scan is a picture of a form: a screen reader finds nothing to read and nothing to fill in.
+
+**Test it the way an applicant would (practical advice):** put the mouse aside and fill in the whole form with the keyboard. If you can't reach a field, can't tell what a field is for, or can't submit, neither can someone who relies on a keyboard or a screen reader.
+
+**If a form can't be fixed in time,** the duty to communicate effectively still applies: give people another way to apply, and say so on the page. See [Someone asked for a document in an accessible format. What do we do?](#compliance-requirements-iitaa-and-ada-title-ii-someone-asked-for-a-document-in-an-accessible-format-what-do-we-do)
+
 ### Why fix the source document (Word) instead of fixing the PDF after it's published?
 
 {updated:2026-12-05}
@@ -3732,6 +3958,53 @@ A remediation vendor is the right answer for documents you can't fix at the sour
 - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#info-and-relationships" target="_blank" rel="noopener noreferrer">WCAG 2.1 SC 1.3.1 Info and Relationships</a> — the criterion that "Save As PDF" without proper Word styles fails
 - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#non-text-content" target="_blank" rel="noopener noreferrer">WCAG 2.1 SC 1.1.1 Non-text Content</a> — alt text for images
 - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#language-of-page" target="_blank" rel="noopener noreferrer">WCAG 2.1 SC 3.1.1 Language of Page</a> — document language
+
+### Can we post an accessible web page instead of fixing the PDF?
+
+{new:2026-12-05}
+
+**Quick answer:** Yes, if the web page **replaces** the PDF. Not if the inaccessible PDF stays up beside it. But "possible" is not the same as "someone has time to do it": turning documents into web pages is work for the people who maintain the website, and their time is limited. Ask before you plan on it.
+
+**Replacing the PDF is allowed.** Nothing in the rule says information has to be published as a PDF. You will hear the advice "don't create a PDF, post a web page," and as a matter of accessibility it is sound: a web page is easier to make accessible, easier to keep current, and works better on a phone.
+
+**Who is going to do it?** This is the question the advice leaves out.
+
+- **A web page carries the content, not the layout.** The text, headings, lists, tables, and images of a document can go on a web page. Its design can't: columns, pull quotes, cover art, and page-by-page layout do not carry over, and web staff cannot rebuild each document as a designed page. If the designed layout matters, the document stays a PDF, and the PDF has to be accessible.
+- **Web staff time is the scarcest resource.** The same few people are making the websites themselves accessible. Every document converted to a web page is time taken from that work.
+- **Fixing the document is often the faster route.** An author can make the Word or InDesign source accessible and export an accessible PDF without waiting on anyone else. See [Why fix the source document (Word) instead of fixing the PDF after it's published?](#content-accessibility-documents-pdfs-presentations-why-fix-the-source-document-word-instead-of-fixing-the-pdf-after-it-s-published)
+- **Save web pages for where they pay off** — short, plain content that changes often, such as notices, announcements, and instructions. Long designed reports are usually better as accessible PDFs.
+
+So before promising that something will "just go up as a web page," ask the people who would have to build it.
+
+**Keeping both is the problem.** If the inaccessible PDF stays on the site, it is still web content the agency provides, and it still has to meet WCAG 2.1 Level AA unless an exception covers it. The rule says an agency may use a conforming alternate version "only where it is not possible to make web content directly accessible due to technical or legal limitations" (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.202" target="_blank" rel="noopener noreferrer">28 CFR § 35.202(a)</a>). <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-updates/conforming-alternate-versions.html" target="_blank" rel="noopener noreferrer">Illinois DoIT's page on conforming alternate versions</a> explains how narrow that is: a technical limitation applies only when "a technology is not capable of being made accessible," and lack of knowledge or training does not count. Too little time or too few staff is not a technical limitation either. When the limit is resources, the rule that applies is the undue-burden rule, and that is a decision for the agency head, not for a unit. See [Can we claim "undue burden" if fixing something is too hard or too expensive?](#state-agency-applicability-can-we-claim-undue-burden-if-fixing-something-is-too-hard-or-too-expensive)
+
+**If you do keep two versions,** WCAG's definition of a <a href="https://www.w3.org/TR/WCAG21/#dfn-conforming-alternate-version" target="_blank" rel="noopener noreferrer">conforming alternate version</a> sets the bar: the accessible version has to give all of the same information and functionality, be as up to date as the other one, and be reachable from it.
+
+**The common cases:**
+
+| Situation | What works |
+| --- | --- |
+| New report, published after April 26, 2027 | Publish an accessible web page, an accessible PDF, or both. An inaccessible PDF next to an accessible page does not meet the rule. |
+| Old PDF, posted before April 26, 2027, not used to get a service | Likely covered by the document exception as it is. Adding a web version is a bonus. |
+| A form people use to apply | Has to be accessible. An accessible web form can replace a PDF form. |
+
+**See also:** [What do I do with an old PDF: fix it, remove it, archive it, or leave it?](#content-accessibility-documents-pdfs-presentations-what-do-i-do-with-an-old-pdf-fix-it-remove-it-archive-it-or-leave-it)
+
+### Is there a tool that can check my files for accessibility problems?
+
+{new:2026-12-05}
+
+**Quick answer:** Yes: <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a>. It is ICJIA's free file checker. Drag in a PDF, Word (.docx), PowerPoint (.pptx), or Excel (.xlsx) file and it gives you a letter grade and a list of what to fix, ranked by severity. There is nothing to install and no account.
+
+**When to use it:**
+
+- **Before you publish** a new document, to catch problems while they are cheap to fix.
+- **To sort old files**: check a batch (up to 25 at a time) to see which ones are close and which need real work.
+- **After a fix**, to confirm the problem is gone.
+
+**What it can't tell you:** whether alt text describes the image well, or whether the reading order makes sense. A person has to check those. A good grade means the checks a tool can run came back clean, not that the file is compliant.
+
+For what the tool measures, what happens to an uploaded file, and its limits, see [Is there a quick way to test PDF files for accessibility?](#content-accessibility-documents-pdfs-presentations-is-there-a-quick-way-to-test-pdf-files-for-accessibility) For web pages rather than files, see [How do I test my website for accessibility?](#website-accessibility-how-do-i-test-my-website-for-accessibility)
 
 ### Is there a quick way to test PDF files for accessibility?
 
@@ -5037,6 +5310,9 @@ Here are plain-language definitions of common accessibility terms used throughou
 - [Who's going to notice if we're not compliant by April 26, 2027?](#common-concerns-who-s-going-to-notice-if-we-re-not-compliant-by-april-26-2027)
 - [Given the uncertainty around enforcement, can we tell staff to continue with their current workflows for now?](#common-concerns-given-the-uncertainty-around-enforcement-can-we-tell-staff-to-continue-with-their-current-workflows-for-now)
 - [After April 26, 2027, how do we maintain compliance (so we don't fall out of compliance again)?](#state-agency-applicability-after-april-26-2027-how-do-we-maintain-compliance-so-we-don-t-fall-out-of-compliance-again)
+- [Someone asked for a document in an accessible format. What do we do?](#compliance-requirements-iitaa-and-ada-title-ii-someone-asked-for-a-document-in-an-accessible-format-what-do-we-do)
+- [Do our grantees and subrecipients have to make their content accessible?](#compliance-requirements-iitaa-and-ada-title-ii-do-our-grantees-and-subrecipients-have-to-make-their-content-accessible)
+- [Can we claim "undue burden" if fixing something is too hard or too expensive?](#state-agency-applicability-can-we-claim-undue-burden-if-fixing-something-is-too-hard-or-too-expensive)
 
 ### Testing & Auditing
 
@@ -5079,10 +5355,16 @@ Here are plain-language definitions of common accessibility terms used throughou
 - [Is Canva accessible?](#content-accessibility-documents-pdfs-presentations-is-canva-accessible)
 - [Why fix the source document (Word) instead of fixing the PDF after it's published?](#content-accessibility-documents-pdfs-presentations-why-fix-the-source-document-word-instead-of-fixing-the-pdf-after-it-s-published)
 - [I work with complex data tables. Why does our website use Markdown, and how do I make my tables accessible?](#content-accessibility-documents-pdfs-presentations-i-work-with-complex-data-tables-why-does-our-website-use-markdown-and-how-do-i-make-my-tables-acces)
+- [Is there a tool that can check my files for accessibility problems?](#content-accessibility-documents-pdfs-presentations-is-there-a-tool-that-can-check-my-files-for-accessibility-problems)
+- [What do I do with an old PDF: fix it, remove it, archive it, or leave it?](#content-accessibility-documents-pdfs-presentations-what-do-i-do-with-an-old-pdf-fix-it-remove-it-archive-it-or-leave-it)
+- [What does archiving a file actually involve on the website?](#content-accessibility-documents-pdfs-presentations-what-does-archiving-a-file-actually-involve-on-the-website)
+- [Can we post an accessible web page instead of fixing the PDF?](#content-accessibility-documents-pdfs-presentations-can-we-post-an-accessible-web-page-instead-of-fixing-the-pdf)
+- [Do fillable forms and grant applications need to be accessible?](#content-accessibility-documents-pdfs-presentations-do-fillable-forms-and-grant-applications-need-to-be-accessible)
 
 ### Videos & Media
 
 - [Do I need to caption all videos?](#website-accessibility-do-i-need-to-caption-all-videos)
+- [Do live meetings and webinars need captions?](#website-accessibility-do-live-meetings-and-webinars-need-captions)
 
 ### Website Development
 
@@ -5092,6 +5374,7 @@ Here are plain-language definitions of common accessibility terms used throughou
 - [How do I make mobile apps accessible?](#website-accessibility-how-do-i-make-mobile-apps-accessible)
 - [Does our agency's password-protected intranet need to be accessible?](#website-accessibility-does-our-agency-s-password-protected-intranet-need-to-be-accessible)
 - [What about archived documents on the intranet?](#website-accessibility-what-about-archived-documents-on-the-intranet)
+- [Should our website have an accessibility statement and a way to report a problem?](#website-accessibility-should-our-website-have-an-accessibility-statement-and-a-way-to-report-a-problem)
 
 ### Social Media & Email
 
