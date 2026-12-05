@@ -65,10 +65,6 @@
                 <v-icon size="14" color="success" aria-hidden="true" :icon="mdiCheckCircle" />
                 Accessible: Universal format, works everywhere
               </span>
-              <span class="download-option-llm">
-                <v-icon size="14" color="info" aria-hidden="true" :icon="mdiRobot" />
-                Great for AI: works well pasted into ChatGPT, Claude, or other AI tools
-              </span>
             </div>
             <v-icon class="download-option-arrow" aria-hidden="true" :icon="mdiChevronRight" />
           </a></li>
@@ -92,10 +88,6 @@
               <span class="download-option-accessibility">
                 <v-icon size="14" color="success" aria-hidden="true" :icon="mdiCheckCircle" />
                 Accessible: Readable as plain text, renders with formatting
-              </span>
-              <span class="download-option-llm">
-                <v-icon size="14" color="info" aria-hidden="true" :icon="mdiRobot" />
-                Great for AI: works well pasted into ChatGPT, Claude, or other AI tools
               </span>
             </div>
             <v-icon class="download-option-arrow" aria-hidden="true" :icon="mdiChevronRight" />
@@ -160,27 +152,6 @@
               <li><strong><a href="https://typora.io" target="_blank" rel="noopener noreferrer">Typora</a></strong> — Clean live-preview editor</li>
               <li><strong><a href="https://marktext.app" target="_blank" rel="noopener noreferrer">Mark Text</a></strong> — Simple, open-source editor</li>
             </ul>
-            
-            <h3 class="section-heading">Using with AI/LLMs</h3>
-            <p>
-              Markdown and plain text files are <strong>ideal formats for AI assistants</strong> like ChatGPT, 
-              Claude, Gemini, or Copilot. Simply:
-            </p>
-            <ul>
-              <li>Open the downloaded file in any text editor</li>
-              <li>Select all and copy (Ctrl+A, Ctrl+C or Cmd+A, Cmd+C)</li>
-              <li>Paste into your AI chat to ask questions, get summaries, or request explanations</li>
-            </ul>
-            <p style="font-size: 0.8em; color: rgb(var(--v-theme-on-surface));">
-              AI assistants can help you understand complex accessibility requirements, create action plans, 
-              or answer specific questions about the content.
-            </p>
-            
-            <p class="tip-text">
-              <v-icon size="14" class="mr-1" aria-hidden="true" :icon="mdiLightbulbOutline" />
-              <strong>Tip:</strong> Markdown and plain text are the most reliable formats for AI tools — 
-              they preserve all content without formatting issues that Word documents can have.
-            </p>
           </div>
         </details>
 
@@ -222,7 +193,7 @@
 
 import { computed, nextTick, ref, watch } from "vue";
 import { useDisplay } from "vuetify";
-import { mdiDownload, mdiFileWord, mdiCheckCircle, mdiChevronRight, mdiFileDocumentOutline, mdiRobot, mdiLanguageMarkdown, mdiHelpCircleOutline, mdiLightbulbOutline, mdiInformation } from '~/utils/icons';
+import { mdiDownload, mdiFileWord, mdiCheckCircle, mdiChevronRight, mdiFileDocumentOutline, mdiLanguageMarkdown, mdiHelpCircleOutline, mdiInformation } from '~/utils/icons';
 
 interface Props {
   modelValue: boolean;
@@ -414,21 +385,7 @@ function close() {
 }
 
 .download-option-accessibility,
-.download-option-llm {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.375rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--pk-text-2);
-}
-
 .download-option-accessibility .v-icon,
-.download-option-llm .v-icon {
-  flex-shrink: 0;
-  margin-top: 4px;
-}
-
 .download-option-arrow {
   flex-shrink: 0;
   align-self: center;

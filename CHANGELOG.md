@@ -37,7 +37,7 @@ Two rounds, with the goal of finding fault, not confirming. First, ten review pa
 - **Highlighting on the page a result opens** no longer marks short terms inside other words ("explAIns", "ALTernative").
 - **Result previews** no longer run table cells and list items together.
 - **The countdown is no longer a live region that changes every second.** It is one labelled image ("141 days until the April 26, 2027 WCAG 2.1 AA compliance deadline"). The compact countdown's deadline now has its `-05:00` offset, so it matches the home page in every time zone.
-- **Download dialog.** The three downloads had `role="listitem"` on the links, which replaced their link role; they are now links inside a real list. Bold lines in the Markdown help are headings. Focus returns to the control that opened the dialog (on a phone, to the menu button). The dialog title is a heading. The text no longer calls every format "accessible" twice or recommends WordPad.
+- **Download dialog.** The three downloads had `role="listitem"` on the links, which replaced their link role; they are now links inside a real list. Bold lines in the Markdown help are headings. Focus returns to the control that opened the dialog (on a phone, to the menu button). The dialog title is a heading. The text no longer calls every format "accessible" twice or recommends WordPad. The tips about pasting the files into chat tools are removed.
 - **Links between questions keep keyboard focus** on the question they open, respect reduced motion, and a link to a section heading no longer falls back to the home page.
 - **Navigation is in `<nav>` landmarks** at every width; "Print" says it opens a new tab; the phone menu's Download item is a button, not a bare list item.
 - **Links that open a new tab say so** to screen readers: the links inside answers, the links page, and the countdown's deadline link.
@@ -77,7 +77,7 @@ Two rounds, with the goal of finding fault, not confirming. First, ten review pa
 
 ### Verified
 
-- 259/259 unit and component tests. axe-core (AA, best-practice and experimental rules) on all 7 pages at desktop and mobile widths: 0 violations. Search, highlighting, countdown, dialog focus (desktop and phone), new-tab notes, and in-page links checked in a headless browser on the built site.
+- 256/256 unit and component tests. axe-core (AA, best-practice and experimental rules) on all 7 pages at desktop and mobile widths: 0 violations. Search, highlighting, countdown, dialog focus (desktop and phone), new-tab notes, and in-page links checked in a headless browser on the built site.
 
 ## [1.6.6] - 2026-11-26
 

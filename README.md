@@ -182,7 +182,7 @@ yarn generate:serve
   - **Markdown (.md)** - Headings with no skipped levels, tables with header separators, no bare URLs
   - **Plain Text (.txt)** - Universal format readable by any device or assistive technology, clear section separators
   - Download dialog has `role="dialog"`, `aria-modal`, and descriptive button labels
-  - Download dialog explains each format and includes AI/LLM usage tips
+  - Download dialog explains each format
   - Formats are generated at build time for static hosting, or on-demand during development
 - **Markdown-based Content** - Easy content management via Nuxt Content
 - **Deadline text that stays current** - Fixed deadline phrases in the FAQ are rewritten with the live day count (see [Content Management](#deadline-text-that-stays-current))
@@ -554,7 +554,7 @@ Instead of inaccessible PDFs (Playwright/Puppeteer print-to-PDF lacks PDF/UA tag
 | Format                | Accessibility                                | Best For                 |
 | --------------------- | -------------------------------------------- | ------------------------ |
 | **Word (.docx)**      | Heading hierarchy, hyperlinks, tables        | Screen reader users      |
-| **Markdown (.md)**    | Plain text readable, renders with formatting | Developers, AI/LLM input |
+| **Markdown (.md)**    | Plain text readable, renders with formatting | Developers, any text editor |
 | **Plain Text (.txt)** | Universal, works on any device               | Maximum compatibility    |
 
 **Implementation:**
@@ -1138,7 +1138,6 @@ See [CHANGELOG.md](CHANGELOG.md) for a complete history of all releases, milesto
 - **NEW**: Accessible FAQ Downloads (replacing inaccessible PDF)
   - Word (.docx), Markdown (.md), and Plain Text (.txt) formats
   - Responsive download dialog with fullscreen mobile mode
-  - LLM/AI usage tips for Markdown and Plain Text
 - **NEW**: Chicago Timezone Handling
   - All date calculations use explicit Chicago timezone offsets
   - Ensures consistent display for Illinois state agencies

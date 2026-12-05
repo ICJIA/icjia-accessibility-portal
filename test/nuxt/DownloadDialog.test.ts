@@ -241,30 +241,10 @@ describe('DownloadDialog', () => {
     })
   })
 
-  describe('LLM/AI Usage Information', () => {
-    it('should indicate Markdown is good for LLM input', () => {
+  describe('No AI tips', () => {
+    it('should not carry advice about AI tools', () => {
       const wrapper = mountComponent()
-      expect(wrapper.text()).toContain('Great for AI')
-      expect(wrapper.text()).toContain('ChatGPT')
-      expect(wrapper.text()).toContain('Claude')
-    })
-
-    it('should indicate Plain Text is good for LLM input', () => {
-      const wrapper = mountComponent()
-      expect(wrapper.text()).toContain('works well pasted')
-      expect(wrapper.text()).toContain('AI')
-    })
-
-    it('should explain how to use with AI assistants', () => {
-      const wrapper = mountComponent()
-      expect(wrapper.text()).toContain('Using with AI')
-      expect(wrapper.text()).toContain('AI assistants')
-    })
-
-    it('should mention specific AI tools', () => {
-      const wrapper = mountComponent()
-      expect(wrapper.text()).toContain('Gemini')
-      expect(wrapper.text()).toContain('Copilot')
+      expect(wrapper.text()).not.toMatch(/\bAI\b|ChatGPT|LLM/)
     })
   })
 })
