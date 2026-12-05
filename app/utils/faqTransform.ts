@@ -146,7 +146,7 @@ function extractNodeText(node: MarkdownNode): string {
  * Checks if a date string is within the "new" window.
  *
  * A question is considered "new" if its date is within NEW_QUESTION_DAYS
- * (default: 10 days) of the current date.
+ * (default: 21 days) of the current date.
  *
  * @param {string} dateStr - Date string in YYYY-MM-DD format
  * @returns {boolean} True if the date is within the new window, false otherwise
@@ -290,7 +290,7 @@ export function extractTaggedDate(answerNodes: MarkdownNode[]): string | null {
  * @example
  * ```ts
  * const nodes = [['p', {}, '{new:2026-01-01}'], ['p', {}, 'Answer text']]
- * extractNewDate(nodes) // Returns: "2026-01-01" if within 10 days
+ * extractNewDate(nodes) // Returns: "2026-01-01" if within 21 days
  * ```
  */
 export function extractNewDate(answerNodes: MarkdownNode[]): string | null {

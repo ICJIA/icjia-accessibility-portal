@@ -32,7 +32,7 @@
       <v-spacer />
 
       <!-- Navigation Links - CSS-based visibility (avoids hydration mismatch from useDisplay) -->
-      <div class="desktop-nav">
+      <nav class="desktop-nav" aria-label="Main">
         <v-btn
           v-for="item in navItems"
           :key="item.to"
@@ -49,10 +49,10 @@
         >
           {{ item.title }}
         </v-btn>
-      </div>
+      </nav>
 
       <!-- Mobile Navigation Menu -->
-      <div class="mobile-nav">
+      <nav class="mobile-nav" aria-label="Main menu">
         <v-menu location="bottom" v-model="menuOpen">
           <template #activator="{ props: menuProps }">
             <v-btn
@@ -75,12 +75,14 @@
               :target="item.target || undefined"
               :rel="item.rel || undefined"
               :prepend-icon="item.icon"
+              :role="item.isDownload ? 'button' : undefined"
+              :aria-haspopup="item.isDownload ? 'dialog' : undefined"
               :aria-current="
                 !item.isDownload && route.path === item.to ? 'page' : undefined
               "
               @click="item.isDownload ? openDownloadDialog($event) : undefined"
             >
-              <v-list-item-title>{{ item.title }}</v-list-item-title>
+              <v-list-item-title>{{ item.title }}<span v-if="item.target === '_blank'" class="sr-only"> (opens in a new tab)</span></v-list-item-title>
             </v-list-item>
             <v-list-item
               href="/search"
@@ -105,10 +107,10 @@
             </v-list-item>
           </v-list>
         </v-menu>
-      </div>
+      </nav>
 
       <!-- Search Button with Label - Desktop only -->
-      <div class="desktop-nav">
+      <nav class="desktop-nav" aria-label="Search and tools">
         <v-btn
           href="/search"
           variant="text"
@@ -132,7 +134,7 @@
           </svg>
           <span class="sr-only">(opens audit.icjia.app in a new tab)</span>
         </v-btn>
-      </div>
+      </nav>
     </v-container>
   </v-app-bar>
 
@@ -183,6 +185,7 @@ const navItems: NavItem[] = [
     title: "Print",
     to: "/faqs-print",
     icon: mdiPrinter,
+    ariaLabel: "Print (opens in a new tab)",
     target: "_blank",
     rel: "noopener noreferrer",
   },
@@ -213,7 +216,7 @@ function handleLogoClick(event: MouseEvent) {
 
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   }
 }

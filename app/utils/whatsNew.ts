@@ -44,6 +44,35 @@ export interface WhatsNewEntry {
  */
 export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
   {
+    id: "2026-12-05-hostile-review",
+    date: "2026-12-05",
+    badge: "Reviewed",
+    title: "A hostile review in two rounds: 78 answers tightened, and this site's own claims corrected",
+    summary:
+      "The FAQ was reviewed by AI tools told to find fault, not to confirm. Nothing in the law has changed: Illinois state agencies still have until April 26, 2027. But 78 answers said more than their sources did, or broke the FAQ's own advice, and are fixed. A second round then checked the first round's fixes.",
+    details: [
+      "Overstatements cut back to what the rules say: Title II's general duties apply today, not only from April 2027; automated tools can find violations but cannot confirm compliance; the examples of excepted documents now read \"likely\", not \"yes\".",
+      "Two quotes that stopped short of their source are now complete: DOJ's sentence about a future rulemaking, and W3C's on \"partial conformance\" for third-party content.",
+      "Added what was missing: two more court filings in the lawsuit over the deadline (November 25, 2026; still no ruling), and three WCAG 2.1 requirements for forms and mobile apps (1.3.5, 1.3.4, 2.5.1).",
+      "New advice on old files: deciding to fix, remove, or archive a document is half the job. The other half is the work on the website, and marking a file \"archive\" in a spreadsheet does not archive it.",
+      "The FAQ now follows its own advice: links are named, not shown as web addresses; stacked emoji and text diagrams are gone; and passages that argued with managers are plain statements of the rule.",
+      "The \"Can I trust this?\" page was wrong about itself and is corrected: 94 questions, not 120 (it had counted checklists and index lists); links to Section 504 and ADA Title I are no longer counted as official sources; and it now says the reviews are run with AI tools.",
+      "The second round caught mistakes in the first round's own fixes: a new sentence about archiving that named two of the rule's four tests, limits in the federal rule stated too loosely, and three Section 504 links still counted as official on the trust page.",
+      "The site: search results are real links and the result count is announced; a two-letter search such as \"AI\" finds the abbreviation, not those letters inside other words; links that open a new tab say so; the countdown no longer asks a screen reader to speak every second; the downloads no longer break lists, code samples, or web addresses, and carry the same \"About\" notes as the site.",
+    ],
+    links: [
+      { text: "Why trust these FAQs?", href: "/trust" },
+      {
+        text: "How can I track and demonstrate good-faith progress?",
+        href: "/faqs#getting-started-how-can-i-track-and-demonstrate-good-faith-progress-toward-compliance",
+      },
+      {
+        text: "Is the April 26, 2027 deadline final, or could a court move it back?",
+        href: "/faqs#compliance-requirements-iitaa-and-ada-title-ii-is-the-april-26-2027-deadline-final-or-could-a-court-move-it-back",
+      },
+    ],
+  },
+  {
     id: "2026-11-25-why-trust-these-faqs",
     date: "2026-11-25",
     badge: "New",
@@ -51,7 +80,7 @@ export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
     summary:
       "A new page shows what every answer rests on (ADA Title II, the Illinois IITAA, and WCAG 2.1), how many links go straight to them, and every full review of the FAQ, dated. It's linked from the top of every page.",
     details: [
-      "The numbers on the page are counted from the FAQ itself each time the site is built: 120 questions, and more than 400 links straight to the federal regulation, the Federal Register, ADA.gov, Illinois DoIT, the IITAA statute, and W3C.",
+      "The numbers on the page are counted from the FAQ itself each time the site is built: 94 questions (the page first said 120, which counted checklists and index lists too), and more than 400 links to the federal regulation, the Federal Register, ADA.gov, Illinois DoIT, the IITAA statute, and W3C.",
       "Every full review since May 2026 is listed with its date and what it found.",
       "It answers the question head on: one person compiles this FAQ, and its weight comes from what it cites, not anyone's title.",
       "Also new: the top bar matches ICJIA's document checker, and \"Audit PDF\" now sits at the end of it, marked as a link to that other site.",
@@ -121,7 +150,7 @@ export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
     details: [
       "Status updates on the NFB v. DOJ lawsuit, DOJ's interim rule, HHS's Section 504 rule, and the IITAA's 2026 review.",
       "Every citation link was tested. Links to pages that had moved were repaired, and WCAG quick-reference links now use W3C's current addresses.",
-      "The question about per-site audit reports was withdrawn on September 3 while the reports move to new locations.",
+      "The question about per-site audit reports was withdrawn.",
     ],
   },
   {
@@ -187,8 +216,8 @@ export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
     ],
   },
   {
-    id: "2026-03-26-pdf-checker",
-    date: "2026-03-26",
+    id: "2026-03-10-pdf-checker",
+    date: "2026-03-10",
     badge: "New",
     title: "New question about ICJIA's free file checker",
     summary:

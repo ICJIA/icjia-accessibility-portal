@@ -294,8 +294,11 @@ describe('FAQ Download Generators', () => {
       expect(content).not.toContain('{updated:2026-01-01}')
       expect(content).not.toContain('{new:2026-02-01}')
       // Should contain converted badges
-      expect(content).toContain('🔄')
-      expect(content).toContain('🆕')
+      expect(content).toContain('*Updated*')
+      expect(content).toContain('*New*')
+      // No emoji badges: the FAQ advises against emoji used as labels
+      expect(content).not.toContain('🔄')
+      expect(content).not.toContain('🆕')
     })
 
     it('should include footer with document info', async () => {

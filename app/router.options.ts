@@ -53,7 +53,7 @@ export default <RouterConfig>{
             
             window.scrollTo({
               top: Math.max(0, offsetPosition),
-              behavior: 'smooth',
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
             });
             resolve(undefined); // Return undefined to prevent Vue Router from trying to scroll again
           } else {
@@ -68,7 +68,7 @@ export default <RouterConfig>{
     }
 
     // No hash, scroll to top
-    return { top: 0, behavior: 'smooth' }
+    return { top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }
   }
 }
 

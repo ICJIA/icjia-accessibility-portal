@@ -6,6 +6,79 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.7.0] - 2026-12-05
+
+### Reviewed — a hostile review of the FAQ, the trust page, and the code
+
+Two rounds. First, ten AI review passes, told to find fault and not to confirm: five read every answer against the official sources, one re-checked every date and legal status, two read as critics looking for anything embarrassing, and two checked the code and the `/trust` page's own claims. Then a second round of six passes was set on the first round's fixes, on every built page in a browser, and on the three downloads. A finding was applied only where it quoted the source or was plain from the file. No rule changed: the deadline for Illinois state agencies is still April 26, 2027.
+
+### Changed — FAQ content (78 answers, each marked "Updated on 12/05/2026")
+
+- **Overstatements cut back to what the rules say.** Title II's general duties apply today, not only "from the deadline"; the IITAA is described as law with standards, not as its own enforcement mechanism; automated tools find violations but cannot confirm compliance; the exceptions table says "Likely" or "Depends", not "Yes"; legal counsel advises, and does not make "the final determination"; the limits in § 35.200(b), § 35.204 and § 35.205 are stated in the good-faith answer.
+- **Quotes completed or marked.** DOJ's sentence about a future rulemaking now includes "and any changes proposed by the Department"; W3C's "partial conformance" passage is quoted; "(emphasis added)" where bold was added to a WCAG quote.
+- **Status as of December 5, 2026.** *NFB v. DOJ*: two more docket entries on November 25, 2026, still no ruling. The IITAA review text no longer depends on the year. A note that DOJ's Unified Agenda timetable is a target, not a commitment.
+- **Added.** SC 1.3.5 (`autocomplete`) for forms; SC 1.3.4 and 2.5.1 for mobile apps; the full scope of SC 3.3.4; the IITAA legacy provision (E202.2); 30 ILCS 587/5(b) for DoIT's role; and practical advice that a decision about a file is two jobs, the file and the website (marking a file "archive" in a spreadsheet does not archive it).
+- **Removed.** Unsourced consequence claims, an invented statistic used as an example, lines that blamed managers or argued with them, and the first-person "work in progress" note (now "Corrections welcome").
+- **The FAQ follows its own advice.** 33 links shown as bare web addresses now have names; stacked emoji, check-mark lists, and text-drawn diagrams are replaced by plain lists; "Top 10 most common" is "Ten common".
+- **Tools.** The voicecap section says who wrote it and that Illinois DoIT has not reviewed it; the audit.icjia.app data paragraph matches that site's data policy and links to it; SiteImprove advice links to DoIT's filter guidance; the WebAIM survey is dated.
+- **Links.** ITI's VPAT page (7 places), the WCAG quick reference filtered to the level named, WCAG-EM labelled a WCAG 2.0-era Group Note, the IITAA 2.1 standards, Vispero's Colour Contrast Analyser, W3C's cognitive accessibility guidance. On `/links`: one stale third-party page removed, one marked as written before the deadline extension.
+
+### Fixed — the `/trust` page's own claims
+
+- **94 questions, not 120.** The count included 26 checklists, glossary groups, and index lists. Only headings that end in "?" are counted now; the other 26 are named in a note.
+- **Links to official sources: 411, not 430.** Links to Section 504 (29 U.S.C., HHS's rule at 45 CFR Part 84 and its Federal Register notice) and the archived ADA.gov site were counted as pillar sources, and links Nuxt Content generates for bare web addresses were counted twice. The page also shows how many different pages those are (117).
+- **Says who does the reviewing.** The reviews are run with AI tools, checked against quoted sources, and read by the maintainer before publishing. The page and the review history said "reviewers" without saying so.
+- Narrower wording throughout: "every legal claim", "most answers link straight to the source", practical advice is the author's own; the IITAA dates; corrections link to this changelog.
+
+### Fixed — accessibility and behaviour
+
+- **Search results are links.** Each result was a `div` with `role="article"`, `tabindex="0"` and a click handler: not a link to a screen reader, and no middle-click. The question is now a real link that covers its card (WCAG 4.1.2). The result count is a status message (WCAG 4.1.3). New questions are labelled "NEW", not "UPDATED".
+- **Two-letter searches find the abbreviation.** The page accepted two characters but Fuse needed three to match, so "AI" or "IT" found nothing. A two-letter search is now matched as a whole word in capitals ("AI": 2 results; "it" finds "IT", not the pronoun). Spaces alone are no longer a search. A unit test ties the two length settings together.
+- **Highlighting on the page a result opens** no longer marks short terms inside other words ("explAIns", "ALTernative").
+- **Result previews** no longer run table cells and list items together.
+- **The countdown is no longer a live region that changes every second.** It is one labelled image ("141 days until the April 26, 2027 WCAG 2.1 AA compliance deadline"). The compact countdown's deadline now has its `-05:00` offset, so it matches the home page in every time zone.
+- **Download dialog.** The three downloads had `role="listitem"` on the links, which replaced their link role; they are now links inside a real list. Bold lines in the Markdown help are headings. Focus returns to the control that opened the dialog (on a phone, to the menu button). The dialog title is a heading. The text no longer calls every format "accessible" twice or recommends WordPad.
+- **Links between questions keep keyboard focus** on the question they open, respect reduced motion, and a link to a section heading no longer falls back to the home page.
+- **Navigation is in `<nav>` landmarks** at every width; "Print" says it opens a new tab; the phone menu's Download item is a button, not a bare list item.
+- **Links that open a new tab say so** to screen readers: the links inside answers, the links page, and the countdown's deadline link.
+- **Reduced motion is respected** by every scripted scroll, not only by CSS.
+- **Print page:** section counts say "entries", only real questions are numbered "Q", and a long web address no longer forces sideways scrolling at 320px. The FAQ's structured data lists the 94 questions, not all 120 entries.
+- **Error page** no longer says "We couldn't find that page" for errors that are not a 404.
+
+### Fixed — downloads
+
+- **Plain text:** web addresses and code words with underscores are no longer damaged, inline code keeps its angle brackets, table separator rows are removed, empty blockquote lines no longer print ">", and links to other questions no longer print a bare "#anchor".
+- **Word:** each numbered list restarts at 1 (they all shared one list), nested lists stay nested, code samples keep their lines and their HTML, `_italic_` is italic, links to other questions are plain text, not dead hyperlinks, `<br>` no longer prints in table cells, and the "Page X of Y" footer is gone (it was the file's only Word field code).
+- **Markdown:** links to other questions point at the site instead of at anchors no Markdown viewer creates; the emoji badges are plain "*New*" / "*Updated*"; one top-level title, not two.
+- **All three:** a site-relative link such as `/trust` is written as a full address; an escaped asterisk prints as an asterisk.
+- **Word and Markdown:** the "About These FAQs" text is now the same three notes the site shows (Created by, Corrections, Not legal advice). It had been an older, longer text that spoke for the agency.
+
+### Fixed — configuration and records
+
+- `netlify.toml`: the year-long `immutable` cache rule applied to every `.js`, `.css` and `.woff2`, including the unhashed files under `/docs/`. It now applies to `/_nuxt/*` only, and `/_nuxt/builds/*` (the unhashed file Nuxt reads to detect a new deploy) is never cached.
+- What's New: the file-checker entry is dated 2026-03-10 (it said 03-26), and the November 25 entry's question count is corrected.
+- Review history: "AI review passes" where it said "reviewers".
+
+### Second round — mistakes found in the first round's fixes
+
+- The new archiving advice named two of § 35.104's four tests as what it takes "to count"; it now gives all four. The § 35.201(b) bullet now states the exception's preconditions and quotes "currently used to".
+- § 35.204 and § 35.205 were summarised too loosely ("need not", "is deemed compliant"); the answer now gives the burden of proof, the written decision, and "in the limited circumstance".
+- Three links to HHS's Section 504 rule were still counted as official sources on `/trust`.
+- "Becomes enforceable" survived in three places, "revised after" in one, and IITAA 2.0's reach was overstated ("older content was already held to WCAG 2.0"); E202.2 is now cited where it applies.
+- The audit.icjia.app data paragraph said "nothing is kept"; it now gives the two exceptions in that site's data policy.
+- SC 2.5.1 was described as requiring a "single tap"; it requires a single pointer without a path-based gesture.
+- Smaller: the complaints answer no longer sends DOJ complaints to the EEO Officer; WCAG 2.2 "includes every 2.1 criterion" now names the one removed; W3C and WebAIM are marked as not federal; the glossary's IITAA entry matches DoIT's wording; contrast advice for graphics on `/links`.
+
+### Not changed (reported, left for the owner)
+
+- FAQ questions are buttons, not headings, in the accordion (the print page has them as headings).
+- Seven wide code samples scroll sideways at 320px without being keyboard-focusable in Safari.
+- Search is still loose for long natural-language questions.
+
+### Verified
+
+- 259/259 unit and component tests. axe-core (AA, best-practice and experimental rules) on all 7 pages at desktop and mobile widths: 0 violations. Search, highlighting, countdown, dialog focus (desktop and phone), new-tab notes, and in-page links checked in a headless browser on the built site.
+
 ## [1.6.6] - 2026-11-26
 
 ### Fixed — the scroll box around each table on `/faqs-print` (46 axe DevTools findings)

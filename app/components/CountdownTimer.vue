@@ -16,17 +16,18 @@
             rel="noopener noreferrer"
             class="compliance-link"
           >
-            ADA Title II Compliance Deadline: April 26, 2027
+            ADA Title II Compliance Deadline: April 26, 2027<span class="sr-only"> (opens in a new tab)</span>
           </a>
         </p>
       </div>
+      <!-- One labelled image for assistive technology: the label names the
+           days left and changes once a day. It is not a live region, so a
+           screen reader is not asked to speak a new sentence every second. -->
       <div
         class="countdown-display"
-        role="status"
-        aria-live="polite"
-        aria-atomic="false"
+        role="img"
+        :aria-label="countdownAriaLabel"
       >
-        <span class="sr-only">{{ countdownAriaLabel }}</span>
         <div v-if="!countdownInitialized" class="countdown-loader">
           <v-progress-circular
             indeterminate
@@ -64,7 +65,7 @@
 /**
  * @fileoverview Countdown timer component for WCAG 2.1 AA compliance deadline
  * @description Displays a countdown timer to the ADA Title II compliance deadline
- * with ARIA live region support for screen readers
+ * exposed to screen readers as one labelled image (`role="img"`), not a live region
  */
 
 import { ref, computed, onMounted, onUnmounted } from "vue";
@@ -79,7 +80,8 @@ defineProps<{
 }>();
 
 /** @type {number} Target date timestamp for WCAG 2.1 AA compliance deadline (April 26, 2027) */
-const targetDate = new Date("2027-04-26T00:00:00").getTime();
+// Midnight in Chicago (CDT, UTC-5), the same instant on every page and in every time zone.
+const targetDate = new Date("2027-04-26T00:00:00-05:00").getTime();
 
 /**
  * @type {import('vue').Ref<{days: number, hours: number, minutes: number, seconds: number}>}
@@ -103,7 +105,15 @@ const countdownAriaLabel = computed(() => {
   if (!countdownInitialized.value) {
     return "Countdown timer loading";
   }
-  return `Countdown: ${countdown.value.days} days, ${countdown.value.hours} hours, ${countdown.value.minutes} minutes, ${countdown.value.seconds} seconds remaining until WCAG 2.1 AA compliance deadline`;
+  const days = countdown.value.days;
+  if (days <= 0 && countdown.value.hours <= 0 && countdown.value.minutes <= 0 && countdown.value.seconds <= 0) {
+    return "The April 26, 2027 compliance deadline has passed";
+  }
+  if (days === 0) {
+    // The label replaces the numbers for a screen reader, so on the last day it has to carry the hours too.
+    return `Less than one day (${countdown.value.hours} hours, ${countdown.value.minutes} minutes) until the April 26, 2027 WCAG 2.1 AA compliance deadline`;
+  }
+  return `${days} ${days === 1 ? "day" : "days"} until the April 26, 2027 WCAG 2.1 AA compliance deadline`;
 });
 
 /**

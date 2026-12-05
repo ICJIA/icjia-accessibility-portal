@@ -28,24 +28,31 @@
               aria-label="Search FAQs"
               @keydown.enter="handleEnterKey"
             />
-            <p v-if="searchQuery" class="text-caption text-medium-emphasis mt-2">
-              {{ searchResults.length }} result{{ searchResults.length !== 1 ? 's' : '' }} found
-              <span v-if="searchQuery.length < minSearchLength" class="ml-2">(type at least {{ minSearchLength }} characters)</span>
+            <!-- Always in the page, so a screen reader hears the count change
+                 as the reader types (WCAG 4.1.3 Status Messages). -->
+            <p
+              class="text-caption text-medium-emphasis mt-2 search-status"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <template v-if="trimmedQuery.length >= minSearchLength">
+                {{ searchResults.length }} result{{ searchResults.length !== 1 ? 's' : '' }} found
+              </template>
+              <template v-else-if="trimmedQuery">
+                Type at least {{ minSearchLength }} characters
+              </template>
             </p>
           </div>
 
           <!-- Results -->
-          <div v-if="searchQuery && searchQuery.length >= minSearchLength" class="search-results">
+          <div v-if="trimmedQuery.length >= minSearchLength" class="search-results">
             <TransitionGroup name="fade" tag="div" class="results-list">
               <div
                 v-for="(result, index) in searchResults"
                 :key="result.item.question"
                 class="result-card"
                 :class="{ 'result-new': result.item.isNew }"
-                role="article"
-                tabindex="0"
-                @click="openFaqInNewWindow(result)"
-                @keydown.enter="openFaqInNewWindow(result)"
               >
                 <!-- Relevance indicator -->
                 <div class="relevance-indicator">
@@ -68,9 +75,19 @@
                     v-if="result.item.isNew"
                     class="new-badge mr-2"
                   >
-                    UPDATED
+                    {{ result.item.badgeKind === "new" ? "NEW" : "UPDATED" }}
                   </span>
-                  <span v-html="highlightMatches(result.item.question, result)"></span>
+                  <!-- The question is the link. Its ::after covers the whole
+                       card, so the card is clickable without being a fake
+                       button (WCAG 4.1.2). -->
+                  <a
+                    :href="resultUrl(result)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="result-link"
+                    ><span v-html="highlightMatches(result.item.question, result)"></span
+                    ><span class="sr-only"> (opens in a new tab)</span></a
+                  >
                 </h2>
 
                 <!-- Section badge -->
@@ -84,7 +101,7 @@
                 <p class="result-preview" v-html="getAnswerPreview(result)"></p>
 
                 <!-- Open indicator -->
-                <div class="open-indicator">
+                <div class="open-indicator" aria-hidden="true">
                   <v-icon size="small" color="primary" :icon="mdiOpenInNew" />
                   <span class="text-caption text-primary">Opens in new tab</span>
                 </div>
@@ -136,6 +153,7 @@ import { mdiMagnify, mdiOpenInNew, mdiFileSearchOutline, mdiTextSearch } from '~
 import Fuse from "fuse.js";
 import {
   extractTaggedDate,
+  extractTaggedInfo,
   isWithinNewWindow,
   filterNewComments,
   type MarkdownNode,
@@ -159,6 +177,8 @@ interface FaqItem {
   section: string | null;
   sectionSlug: string | null;
   isNew: boolean;
+  /** Which chip the question carries: a brand-new question or a revised one. */
+  badgeKind?: "new" | "updated";
   newDate?: string;
 }
 
@@ -206,7 +226,11 @@ function tagName(node: [string, Record<string, unknown>, ...MarkdownNode[]]): st
 function extractText(node: MarkdownNode): string {
   if (typeof node === "string") return node;
   if (Array.isArray(node) && node.length > 2) {
-    return node.slice(2).map(extractText).join("");
+    // A space between blocks (list items, table cells, paragraphs), so their
+    // words are not glued together in the preview
+    const blocks = ["p", "li", "td", "th", "h4", "h5", "tr", "blockquote", "pre"];
+    const text = node.slice(2).map(extractText).join("");
+    return blocks.includes(String(node[0])) ? `${text} ` : text;
   }
   return "";
 }
@@ -266,6 +290,7 @@ function parseFaqData() {
             sectionSlug: currentSection ? slugify(currentSection) : null,
             isNew: taggedDate ? isWithinNewWindow(taggedDate) : false,
             newDate: taggedDate || undefined,
+            badgeKind: extractTaggedInfo(answerNodes)?.kind,
           });
         }
         continue;
@@ -301,15 +326,62 @@ watch(page, () => {
   parseFaqData();
 }, { immediate: true });
 
+/** The search text without leading or trailing spaces (spaces alone are not a search). */
+const trimmedQuery = computed(() => (searchQuery.value || "").trim());
+
 /**
  * Search results computed from Fuse.js
  */
 const searchResults = computed<FuseResult[]>(() => {
-  if (!fuse.value || !searchQuery.value || searchQuery.value.length < minSearchLength) {
+  const query = trimmedQuery.value;
+  if (!fuse.value || query.length < minSearchLength) {
     return [];
   }
-  return fuse.value.search(searchQuery.value);
+  // A two-letter query ("AI", "IT") is almost always an abbreviation. Fuzzy
+  // matching finds those two letters inside nearly every answer, so match
+  // them as a whole word instead (an optional plural "s" is allowed).
+  if (query.length <= SHORT_QUERY_LENGTH) return wholeWordResults(query);
+  return fuse.value.search(query);
 });
+
+/** Queries this short are matched as whole words, not fuzzily. */
+const SHORT_QUERY_LENGTH = 2;
+
+/**
+ * Whole-word search for very short queries, shaped like Fuse results so the
+ * same highlighting and previews work. Questions that contain the word come
+ * first, then answers by how often they use it.
+ * @param {string} query - The trimmed search text
+ * @returns {FuseResult[]} Matching questions, best first
+ */
+function wholeWordResults(query: string): FuseResult[] {
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Matched in capitals only: "it" finds the abbreviation "IT", not the pronoun.
+  const find = (value: string): Array<[number, number]> => {
+    const word = new RegExp(`(?<![A-Za-z0-9])${escaped.toUpperCase()}s?(?![A-Za-z0-9])`, "g");
+    const indices: Array<[number, number]> = [];
+    for (const m of value.matchAll(word)) {
+      indices.push([m.index ?? 0, (m.index ?? 0) + m[0].length - 1]);
+    }
+    return indices;
+  };
+  const found: Array<FuseResult & { hits: number }> = [];
+  for (const item of faqItems.value) {
+    const inQuestion = find(item.question);
+    const inAnswer = find(item.answer);
+    if (inQuestion.length === 0 && inAnswer.length === 0) continue;
+    const matches: NonNullable<FuseResult["matches"]> = [];
+    if (inQuestion.length) matches.push({ indices: inQuestion, key: "question", value: item.question });
+    if (inAnswer.length) matches.push({ indices: inAnswer, key: "answer", value: item.answer });
+    found.push({
+      item,
+      score: inQuestion.length ? 0.05 : 0.3,
+      matches,
+      hits: inQuestion.length * 10 + inAnswer.length,
+    });
+  }
+  return found.sort((a, b) => b.hits - a.hits);
+}
 
 /**
  * Get relevance color based on score (uses search.config.json)
@@ -441,13 +513,18 @@ function getFaqId(item: FaqItem): string {
  * Open FAQ in new window with search term highlighted
  */
 function openFaqInNewWindow(result: FuseResult) {
-  const item = result.item;
-  const id = getFaqId(item);
-  const query = encodeURIComponent(searchQuery.value);
-  
-  // Open in new tab with highlight query parameter (query before hash)
-  const url = `/?highlight=${query}#${id}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+  window.open(resultUrl(result), "_blank", "noopener,noreferrer");
+}
+
+/**
+ * The address of a result: the home page, with the search term to highlight
+ * and the question's anchor (the query string comes before the hash).
+ * @param {FuseResult} result - A search result
+ * @returns {string} The URL the result's link points to
+ */
+function resultUrl(result: FuseResult): string {
+  const query = encodeURIComponent(trimmedQuery.value);
+  return `/?highlight=${query}#${getFaqId(result.item)}`;
 }
 
 /**
@@ -512,7 +589,54 @@ function handleEnterKey() {
   background: var(--pk-card);
   border: 1px solid var(--pk-border-alt);
   padding: 1.25rem 1.375rem;
-  cursor: pointer;
+  position: relative;
+}
+
+/* The question link covers the whole card. */
+.result-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.result-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Above the link's overlay, so the preview text can be selected and copied. */
+.result-preview {
+  position: relative;
+  z-index: 1;
+}
+
+.result-link:hover {
+  text-decoration: underline;
+}
+
+.result-link:focus-visible {
+  outline: none;
+}
+
+.result-card:focus-within {
+  outline: 3px solid var(--pk-link);
+  outline-offset: 2px;
+}
+
+.search-status {
+  min-height: 1.25rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .result-card:hover {

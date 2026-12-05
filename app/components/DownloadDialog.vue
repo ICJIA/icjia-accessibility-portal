@@ -9,24 +9,23 @@
     class="download-dialog-wrapper"
   >
     <v-card class="download-dialog">
-      <v-card-title :id="dialogTitleId" class="download-dialog-title">
+      <v-card-title tag="h2" :id="dialogTitleId" class="download-dialog-title">
         <v-icon class="mr-2" aria-hidden="true" :icon="mdiDownload" />
         Download FAQs
       </v-card-title>
 
       <v-card-text class="download-dialog-content">
         <p class="download-dialog-description">
-          Choose your preferred accessible format. Each format is accessible
-          and keeps the document's structure intact.
+          Choose a format. The Word version keeps headings, tables, and
+          links; Markdown and plain text work in any text editor.
         </p>
 
-        <div class="download-options" role="list">
+        <ul class="download-options">
           <!-- Word Document Option -->
-          <a
+          <li><a
             :href="docxUrl"
             :download="docxFilename"
             class="download-option"
-            role="listitem"
             @click="handleDownload('docx')"
           >
             <div class="download-option-icon docx-icon">
@@ -44,14 +43,13 @@
               </span>
             </div>
             <v-icon class="download-option-arrow" aria-hidden="true" :icon="mdiChevronRight" />
-          </a>
+          </a></li>
 
           <!-- Plain Text Option -->
-          <a
+          <li><a
             :href="txtUrl"
             :download="txtFilename"
             class="download-option"
-            role="listitem"
             @click="handleDownload('txt')"
           >
             <div class="download-option-icon txt-icon">
@@ -73,14 +71,13 @@
               </span>
             </div>
             <v-icon class="download-option-arrow" aria-hidden="true" :icon="mdiChevronRight" />
-          </a>
+          </a></li>
 
           <!-- Markdown Option -->
-          <a
+          <li><a
             :href="mdUrl"
             :download="mdFilename"
             class="download-option"
-            role="listitem"
             @click="handleDownload('md')"
           >
             <div class="download-option-icon md-icon">
@@ -102,8 +99,8 @@
               </span>
             </div>
             <v-icon class="download-option-arrow" aria-hidden="true" :icon="mdiChevronRight" />
-          </a>
-        </div>
+          </a></li>
+        </ul>
 
         <!-- Markdown Explanation -->
         <details class="markdown-explainer">
@@ -119,7 +116,7 @@
             </p>
             
             <div class="icjia-viewer-highlight">
-              <p class="section-heading"><strong>⭐ ICJIA Markdown Viewer (Recommended):</strong></p>
+              <h3 class="section-heading">ICJIA Markdown Viewer (Recommended)</h3>
               <p>
                 ICJIA's online Markdown viewer and editor makes viewing 
                 <code>.md</code> files easy — no software installation required:
@@ -127,37 +124,36 @@
               <ul>
                 <li>
                   <strong><a href="https://markdown.icjia.cloud" target="_blank" rel="noopener noreferrer">markdown.icjia.cloud</a></strong> 
-                  — Simply drag & drop your downloaded <code>.md</code> file, or paste the content directly. 
+                  — Simply drag and drop your downloaded <code>.md</code> file, or paste the content directly. 
                   Features live preview, export options, and a clean interface.
                 </li>
               </ul>
             </div>
             
-            <p class="section-heading"><strong>🌐 Other Online Viewers (No Install):</strong></p>
+            <h3 class="section-heading">Other Online Viewers (No Install)</h3>
             <ul>
-              <li><strong><a href="https://dillinger.io" target="_blank" rel="noopener noreferrer">Dillinger.io</a></strong> — Drag & drop to view instantly</li>
+              <li><strong><a href="https://dillinger.io" target="_blank" rel="noopener noreferrer">Dillinger.io</a></strong> — Drag and drop to view instantly</li>
               <li><strong><a href="https://stackedit.io" target="_blank" rel="noopener noreferrer">StackEdit.io</a></strong> — Full-featured online editor</li>
               <li><strong><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></strong> — Paste content into a Gist or README</li>
             </ul>
             
-            <p class="section-heading"><strong>🪟 Windows — Native Options:</strong></p>
+            <h3 class="section-heading">Windows — Native Options</h3>
             <ul>
               <li><strong>Notepad</strong> — Opens as plain text (built-in)</li>
-              <li><strong>WordPad</strong> — Opens as plain text (built-in)</li>
-              <li><strong>Microsoft Edge</strong> — Drag & drop the file to view with basic rendering</li>
-              <li><strong>Visual Studio Code</strong> — Free, right-click file → "Open Preview" for formatted view</li>
+              <li><strong>Microsoft Edge</strong> — Drag and drop the file to view with basic rendering</li>
+              <li><strong>Visual Studio Code</strong> — Free, right-click the file, then choose "Open Preview" for a formatted view</li>
             </ul>
             
-            <p class="section-heading"><strong>🍎 macOS — Native Options:</strong></p>
+            <h3 class="section-heading">macOS — Native Options</h3>
             <ul>
               <li><strong>TextEdit</strong> — Opens as plain text (built-in)</li>
               <li><strong>Quick Look</strong> — Press <kbd>Space</kbd> on selected file in Finder (with plugins)</li>
-              <li><strong>Safari</strong> — Drag & drop to view as plain text</li>
+              <li><strong>Safari</strong> — Drag and drop to view as plain text</li>
               <li><strong>Xcode</strong> — Built-in Markdown preview (if installed)</li>
               <li><strong>Visual Studio Code</strong> — Free, Cmd+Shift+V for formatted preview</li>
             </ul>
             
-            <p class="section-heading"><strong>📱 Cross-Platform Apps (Free):</strong></p>
+            <h3 class="section-heading">Cross-Platform Apps (Free)</h3>
             <ul>
               <li><strong><a href="https://code.visualstudio.com" target="_blank" rel="noopener noreferrer">VS Code</a></strong> — Best free option with live preview</li>
               <li><strong><a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">Obsidian</a></strong> — Beautiful note-taking app with Markdown</li>
@@ -165,7 +161,7 @@
               <li><strong><a href="https://marktext.app" target="_blank" rel="noopener noreferrer">Mark Text</a></strong> — Simple, open-source editor</li>
             </ul>
             
-            <p class="section-heading"><strong>🤖 Using with AI/LLMs:</strong></p>
+            <h3 class="section-heading">Using with AI/LLMs</h3>
             <p>
               Markdown and plain text files are <strong>ideal formats for AI assistants</strong> like ChatGPT, 
               Claude, Gemini, or Copilot. Simply:
@@ -224,7 +220,7 @@
  * - Scrollable content for small viewports
  */
 
-import { computed, ref } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import { useDisplay } from "vuetify";
 import { mdiDownload, mdiFileWord, mdiCheckCircle, mdiChevronRight, mdiFileDocumentOutline, mdiRobot, mdiLanguageMarkdown, mdiHelpCircleOutline, mdiLightbulbOutline, mdiInformation } from '~/utils/icons';
 
@@ -255,6 +251,33 @@ try {
  * Falls back to false (non-fullscreen) if Vuetify context is unavailable.
  */
 const isMobile = computed(() => smAndDown.value);
+
+/**
+ * Vuetify returns focus only to an activator, and this dialog has none (it is
+ * opened by v-model from the top bar and the footer). Remember what had focus
+ * when it opened and put focus back there when it closes, so a keyboard user
+ * is not dropped at the top of the page (WCAG 2.4.3 Focus Order).
+ */
+let opener: HTMLElement | null = null;
+watch(
+  () => props.modelValue,
+  async (open) => {
+    if (typeof document === "undefined") return;
+    if (open) {
+      opener = document.activeElement as HTMLElement | null;
+      return;
+    }
+    await nextTick();
+    // On a phone the opener is a menu item that no longer exists once the
+    // menu has closed; fall back to the menu button.
+    const target =
+      opener && document.contains(opener) && opener.offsetParent !== null
+        ? opener
+        : document.querySelector<HTMLElement>('[aria-label="Open navigation menu"]');
+    target?.focus();
+    opener = null;
+  }
+);
 
 // Generate unique ID for accessibility
 const dialogTitleId = `download-dialog-title-${Math.random().toString(36).slice(2, 9)}`;
@@ -328,6 +351,8 @@ function close() {
 }
 
 .download-options {
+  list-style: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
   margin-bottom: 1.25rem;
@@ -483,6 +508,10 @@ function close() {
 
 .markdown-explainer-content .section-heading {
   margin: 1.25rem 0 0.375rem;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 .icjia-viewer-highlight {

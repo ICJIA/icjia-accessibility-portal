@@ -9,11 +9,13 @@
           <span class="trust-accent">Check the sources.</span>
         </h1>
         <p class="pk-page-intro">
-          Every answer in this FAQ is checked, line by line, against the
-          official sources it links to: the federal ADA rule, Illinois's IITAA,
-          and the WCAG standard. Those checks happen again and again, not once.
-          You can follow any answer to its source in a couple of clicks,
-          without taking anyone's word for it, including the author's.
+          Every legal claim in this FAQ is checked against the official source
+          it cites: the federal ADA rule, Illinois's IITAA, or the WCAG
+          standard. Those checks happen again and again, not once. Most answers
+          link straight to that source, so you can check a claim yourself
+          without taking anyone's word for it, including the author's. Practical
+          advice that no rule covers is the author's own, and is not presented
+          as law.
         </p>
       </div>
 
@@ -27,16 +29,18 @@
           </div>
           <div class="trust-stat">
             <dt class="trust-stat-label">
-              links straight to the official sources (the federal
-              regulation, the Federal Register, ADA.gov, Illinois DoIT, the
-              IITAA statute, and W3C)
+              links to official sources, counting each time one is cited:
+              {{ stats.primaryDistinct }} different pages and sections of the
+              federal regulation, the Federal Register, the ADA statute,
+              ADA.gov, Illinois DoIT, Illinois law, and W3C
             </dt>
             <dd class="trust-stat-value">{{ stats.primaryLinks }}</dd>
           </div>
           <div class="trust-stat">
             <dt class="trust-stat-label">
-              full reviews against those sources since May 2026,
-              {{ recentReviewCount }} of them in the last three months
+              full reviews against those sources since
+              {{ firstReviewLabel }}, {{ recentReviewCount }} of them in the
+              three months up to the latest one
             </dt>
             <dd class="trust-stat-value">{{ reviews.length }}</dd>
           </div>
@@ -48,14 +52,17 @@
           </div>
         </dl>
         <p class="trust-note">
-          These numbers are counted from the FAQ itself each time the site is
-          built, so they are never typed in by hand.
+          The question and link counts are worked out from the FAQ itself each
+          time the site is built. The review list is kept by hand, one dated
+          entry per review, and is shown in full on this page. The FAQ also has
+          {{ stats.otherEntries }} checklists, glossary groups, and index
+          lists that are not counted as questions.
         </p>
       </section>
 
       <!-- The three authorities -->
       <section aria-labelledby="trust-law" class="trust-section">
-        <p class="pk-label">The rules · three sources, nothing else</p>
+        <p class="pk-label">The rules · three authorities</p>
         <h2 id="trust-law" class="trust-h2">Title II. IITAA. WCAG.</h2>
         <p class="trust-lead">
           Every sourced answer rests on one of the three authorities that
@@ -95,9 +102,10 @@
               >
             </h3>
             <p>
-              The Illinois Information Technology Accessibility Act, in force
-              since 2008 and older than the federal rule. Its current
-              standards, IITAA 2.1, also require WCAG 2.1 Level AA.
+              The Illinois Information Technology Accessibility Act, law
+              since 2007 with standards in effect since 2008, and older than
+              the federal web rule. Its current standards, IITAA 2.1, also
+              require WCAG 2.1 Level AA.
             </p>
           </div>
           <div class="trust-card">
@@ -130,7 +138,9 @@
         <p class="trust-note">
           Plus {{ stats.otherGovLinks }} links to other government sources
           (Section508.gov, CDC, and others) and {{ stats.otherLinks }} to tools,
-          vendors' own documentation, and research.
+          vendors' own documentation, and research. Those are background and
+          how-to help: statistics, tool instructions, and context. They are
+          never the basis for what the law requires.
         </p>
       </section>
 
@@ -140,24 +150,29 @@
         <h2 id="trust-checked" class="trust-h2">Reviewed again and again, not written once.</h2>
         <ol class="trust-steps">
           <li>
-            <strong>Every answer is read against its source.</strong> The
-            regulation, the statute, or the standard itself, in its current
-            official version.
+            <strong>Every legal claim is read against its source.</strong>
+            The regulation, the statute, or the standard itself, in its
+            current official version. Quotes are compared word for word.
           </li>
           <li>
-            <strong>Then reviewers try to prove it wrong.</strong> Each review
-            splits the FAQ into parts and looks for errors, outdated status,
-            and claims that go further than the source does.
+            <strong>Then AI review tools try to prove it wrong.</strong> The
+            reviews are run with AI tools, not a panel of people. Recent
+            reviews split the FAQ into parts and give each part to a separate
+            AI pass that is told to find fault: errors, outdated status, and
+            claims that go further than the source does.
           </li>
           <li>
-            <strong>Nothing changes on a hunch.</strong> A finding is applied
-            only after it is confirmed in the official source. Suggestions that
-            don't hold up are dropped.
+            <strong>Nothing changes on a hunch.</strong> A finding has to
+            quote the official source before it is applied, and the
+            maintainer, a person, reads the changes before they are
+            published. Suggestions that don't hold up are dropped.
           </li>
           <li>
-            <strong>Every change is dated and public.</strong> Each page shows
-            when the FAQ was last reviewed and updated; changed answers carry
-            an "Updated" label for three weeks; and every update is listed on
+            <strong>Every change is dated and public.</strong> The home
+            page, the FAQ, and its print version show when the FAQ was last
+            reviewed and updated; answers with a change of substance carry an
+            "Updated" label for three weeks (a repaired link address may
+            not); and each release that changes the FAQ is summarised on
             <NuxtLink to="/whats-new">What's New</NuxtLink>.
           </li>
         </ol>
@@ -172,9 +187,9 @@
           </li>
         </ol>
         <p class="trust-note">
-          Between full reviews, answers are corrected as soon as a problem is
-          found or the law changes. Every edit to every answer is on the public
-          record:
+          Between full reviews, answers are corrected when a problem is
+          confirmed or the law changes. Every edit to every answer is on the
+          public record:
           <a
             href="https://github.com/ICJIA/icjia-accessibility-portal/commits/main/content/faqs.md"
             target="_blank"
@@ -196,8 +211,9 @@
         <p class="trust-lead">
           <strong>True, and it doesn't need to be.</strong> This FAQ is
           compiled and maintained by Christopher Schweda in ICJIA's IDS Unit.
-          No answer asks you to take his word, or a company's. Every answer
-          rests on public standards and rules, and links to them.
+          The legal claims don't ask you to take his word, or a company's:
+          they rest on public standards and rules, and cite them. The
+          explanations and examples are his reading, and the FAQ says so.
         </p>
         <div class="trust-cards">
           <div class="trust-card">
@@ -228,16 +244,25 @@
           <div class="trust-card">
             <h3 class="trust-h3">It comes from the work</h3>
             <p>
-              ICJIA's web team has built accessibility into its sites for
-              years. The people who make pages work with screen readers and
-              keyboards are the ones writing this down.
+              The maintainer builds ICJIA's websites and has made them work
+              with screen readers and keyboards for years. The FAQ is written
+              by someone who does the work it describes.
             </p>
           </div>
           <div class="trust-card">
             <h3 class="trust-h3">Mistakes are fixed in public</h3>
             <p>
-              Corrections are dated, listed, and kept. A FAQ that shows you
-              where it was wrong is easier to trust than one that never says.
+              Corrections are dated and kept: each release's corrections are
+              itemised in the public
+              <a
+                href="https://github.com/ICJIA/icjia-accessibility-portal/blob/main/CHANGELOG.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >change log<span class="sr-only">
+                  (GitHub, opens in a new tab)</span
+                ></a
+              >. A FAQ that shows you where it was wrong is easier to trust
+              than one that never says.
             </p>
           </div>
         </div>
@@ -255,7 +280,7 @@
         <p class="pk-label">Check it yourself</p>
         <h2 id="trust-check" class="trust-h2">Two clicks to the source.</h2>
         <ol class="trust-steps">
-          <li>Open any answer.</li>
+          <li>Open any answer that states a rule.</li>
           <li>Follow its link to the regulation, the statute, or WCAG.</li>
           <li>
             Compare. <strong>If they disagree, the source wins</strong>, and
@@ -288,7 +313,10 @@
  * authorities (ADA Title II, the IITAA, WCAG 2.1), links to them, and is
  * reviewed again and again against them. The numbers on the page (questions,
  * links by source) are counted from `content/faqs.md` when the site is built;
- * the review list comes from `app/utils/reviewHistory.ts`.
+ * the review list comes from `app/utils/reviewHistory.ts` and is kept by hand.
+ * The page must not claim more than that: it says the reviews are run with AI
+ * tools, counts only headings that ask a question, and counts a link as
+ * "official" only if it goes to one of the three authorities.
  */
 
 import { computed } from "vue";
@@ -303,13 +331,29 @@ const reviews = REVIEW_HISTORY;
 
 /** Hosts grouped into the official sources the FAQ rests on. */
 const PRIMARY_GROUPS: Array<{ label: string; hosts: string[] }> = [
-  { label: "W3C — WCAG and its official explanations", hosts: ["w3.org"] },
+  { label: "W3C — WCAG, its official explanations, and W3C's how-to guidance", hosts: ["w3.org"] },
   { label: "Illinois DoIT — IITAA standards and guidance", hosts: ["doit.illinois.gov"] },
   { label: "eCFR — the federal regulation, 28 CFR Part 35", hosts: ["ecfr.gov"] },
-  { label: "ADA.gov — U.S. Department of Justice", hosts: ["ada.gov", "archive.ada.gov"] },
-  { label: "Federal Register — the rule as published", hosts: ["federalregister.gov", "govinfo.gov"] },
-  { label: "Illinois General Assembly — the IITAA statute", hosts: ["ilga.gov"] },
+  { label: "ADA.gov — U.S. Department of Justice", hosts: ["ada.gov"] },
+  { label: "Federal Register — the rule as published", hosts: ["federalregister.gov"] },
+  { label: "U.S. Code — the ADA statute", hosts: ["govinfo.gov"] },
+  { label: "Illinois General Assembly — the IITAA statute and ICJIA's own rule", hosts: ["ilga.gov"] },
 ];
+
+/**
+ * Links on an official host that are not one of the three authorities, so
+ * they are counted with "other government sources": Section 504 of the
+ * Rehabilitation Act (29 U.S.C. § 794) and ADA Title I (employment).
+ */
+const NOT_A_PILLAR =
+  /govinfo\.gov\/link\/uscode\/29\/|archive\.ada\.gov|ecfr\.gov\/current\/title-(?!28\/chapter-I\/part-35)|federalregister\.gov\/documents\/2026\/05\/11\/2026-09266/i;
+
+/** All the text inside a minimark node. */
+function textOf(node: MiniNode): string {
+  if (!Array.isArray(node)) return typeof node === "string" ? node : "";
+  const [, , ...children] = node;
+  return children.map(textOf).join("");
+}
 
 /** Other government hosts: official, but not one of the three authorities. */
 const OTHER_GOV = /(\.gov|\.gov\.uk)$/;
@@ -326,15 +370,30 @@ function countFaq(faq: any) {
   const nodes: MiniNode[] =
     faq?.body && Array.isArray(faq.body.value) ? faq.body.value : [];
   let questions = 0;
+  let otherEntries = 0;
   const hosts: string[] = [];
+  const hrefs: string[] = [];
 
   const walk = (node: MiniNode) => {
     if (!Array.isArray(node)) return;
     const [tag, attrs, ...children] = node;
-    if (tag === "h3") questions++;
+    // Only headings that ask something are questions. The rest are
+    // checklists, glossary groups, and index lists.
+    if (tag === "h3") {
+      if (textOf(node).trim().endsWith("?")) questions++;
+      else otherEntries++;
+    }
     if (tag === "a" && attrs && typeof attrs.href === "string") {
+      // Nuxt Content adds a second, rel="nofollow" link when a link's text is
+      // itself a URL. That is one link, not two.
+      const rel = Array.isArray(attrs.rel) ? attrs.rel.join(" ") : String(attrs.rel ?? "");
       const match = /^https?:\/\/([^/?#]+)/i.exec(attrs.href);
-      if (match) hosts.push(match[1]!.toLowerCase().replace(/^www\./, ""));
+      if (match && !/\bnofollow\b/.test(rel)) {
+        const host = match[1]!.toLowerCase().replace(/^www\./, "");
+        // Not one of the three authorities: count it as another .gov source.
+        hosts.push(NOT_A_PILLAR.test(attrs.href) ? `other.${host}` : host);
+        hrefs.push(attrs.href);
+      }
     }
     children.forEach(walk);
   };
@@ -351,6 +410,7 @@ function countFaq(faq: any) {
     });
     return { label: group.label, count };
   }).sort((a, b) => b.count - a.count);
+  const primaryDistinct = new Set(hrefs.filter((_, i) => used.has(i))).size;
 
   const primaryLinks = sourceGroups.reduce((sum, g) => sum + g.count, 0);
   let otherGovLinks = 0;
@@ -360,7 +420,9 @@ function countFaq(faq: any) {
 
   return {
     questions,
+    otherEntries,
     primaryLinks,
+    primaryDistinct,
     sourceGroups,
     otherGovLinks,
     otherLinks: hosts.length - primaryLinks - otherGovLinks,
@@ -380,7 +442,9 @@ const stats = computed(
   () =>
     faqStats.value ?? {
       questions: 0,
+      otherEntries: 0,
       primaryLinks: 0,
+      primaryDistinct: 0,
       sourceGroups: [],
       otherGovLinks: 0,
       otherLinks: 0,
@@ -388,13 +452,16 @@ const stats = computed(
     }
 );
 
-/** "November 25, 2026", from the FAQ's own `lastReviewed` front matter. */
+/** The FAQ's own `lastReviewed` front matter, as "December 5, 2026". */
 const lastReviewedLabel = computed(() => {
   const raw = stats.value.lastReviewed;
   return raw ? formatWhatsNewDate(raw) : formatWhatsNewDate(reviews[0]!.date);
 });
 
-/** Reviews in the three months before the newest one. */
+/** "May 14, 2026": the date of the first review on the list. */
+const firstReviewLabel = formatWhatsNewDate(reviews[reviews.length - 1]!.date);
+
+/** Reviews in the three months up to and including the newest one. */
 const recentReviewCount = computed(() => {
   const newest = Date.parse(reviews[0]!.date);
   const window = 92 * 24 * 60 * 60 * 1000;
@@ -410,7 +477,7 @@ const trustQuestionLink = `/faqs#${getQuestionId(
 useSeo({
   title: "Why trust these FAQs?",
   description:
-    "Why the ICJIA accessibility FAQ can be trusted: every answer rests on ADA Title II, the Illinois IITAA, and WCAG 2.1, links to them, and is reviewed against them again and again.",
+    "Why the ICJIA accessibility FAQ can be trusted: its legal claims rest on ADA Title II, the Illinois IITAA, and WCAG 2.1, cite them, and are reviewed against them again and again.",
   url: "/trust",
   keywords: [
     "trust",

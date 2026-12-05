@@ -59,6 +59,26 @@ function markdownToPlainText(markdown) {
     }
   );
 
+  // Set URLs and inline code aside too, so the emphasis rules below cannot eat
+  // the underscores in a web address (ada_title_I.htm) or the angle brackets
+  // in a code word (`<label>`). Links become "text (URL)"; a link to another
+  // question in this FAQ ("#...") keeps its text only, because the anchor
+  // means nothing in a text file.
+  const held = [];
+  const hold = (value) => `\u0001${held.push(value) - 1}\u0001`;
+  text = text.replace(/<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, url, label) =>
+    url.startsWith("#") || url === label ? (url.startsWith("#") ? label : hold(url)) : `${label} (${hold(url)})`
+  );
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) =>
+    url.startsWith("#")
+      ? label
+      : `${label} (${hold(url.startsWith("/") ? `https://accessibility.icjia.app${url}` : url)})`
+  );
+  text = text.replace(/`([^`\n]+)`/g, (_, code) => hold(`"${code}"`));
+  // "\*" is a literal asterisk, not emphasis
+  text = text.replace(/\\\*/g, () => hold("*"));
+  text = text.replace(/https?:\/\/[^\s)<"]+/g, (url) => hold(url));
+
   // Convert headers to uppercase with underlines
   text = text.replace(/^# (.+)$/gm, (_, title) => {
     const clean = stripHtml(title);
@@ -84,33 +104,25 @@ function markdownToPlainText(markdown) {
   text = text.replace(/\*\*\*(.+?)\*\*\*/g, "$1");
   text = text.replace(/\*\*(.+?)\*\*/g, "$1");
   text = text.replace(/\*(.+?)\*/g, "$1");
-  text = text.replace(/___(.+?)___/g, "$1");
-  text = text.replace(/__(.+?)__/g, "$1");
-  text = text.replace(/_(.+?)_/g, "$1");
-
-  // Convert inline code
-  text = text.replace(/`([^`]+)`/g, '"$1"');
-
-  // Convert links: [text](url) → text (url)
-  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)");
+  // Underscore emphasis only where the underscores sit at word edges, so
+  // snake_case words are left alone.
+  text = text.replace(/(^|[^\w])_{1,3}([^_\n]+?)_{1,3}(?!\w)/gm, "$1$2");
 
   // Strip any remaining HTML
   text = stripHtml(text);
 
-  // Convert blockquotes
-  text = text.replace(/^> (.+)$/gm, "    $1");
+  // Convert blockquotes (a bare ">" line is an empty line inside a quote)
+  text = text.replace(/^> ?(.*)$/gm, (_, line) => (line ? `    ${line}` : ""));
 
   // Convert horizontal rules
   text = text.replace(/^---+$/gm, "\n" + "-".repeat(50) + "\n");
 
-  // Convert tables to simple format
+  // Remove table separator rows first, then convert the rows that are left
+  text = text.replace(/^\|[-:\s|]+\|$/gm, "");
   text = text.replace(/^\|(.+)\|$/gm, (match, content) => {
     const cells = content.split("|").map((c) => c.trim());
     return cells.join("  |  ");
   });
-
-  // Remove table separator rows
-  text = text.replace(/^\|[-:\s|]+\|$/gm, "");
 
   // Clean up {new:YYYY-MM-DD} and {updated:YYYY-MM-DD} tags
   text = text.replace(/\{new:\s*\d{4}-\d{2}-\d{2}\}/g, "[NEW]");
@@ -118,6 +130,9 @@ function markdownToPlainText(markdown) {
 
   // Clean up multiple newlines
   text = text.replace(/\n{4,}/g, "\n\n\n");
+
+  // Put the URLs and inline code back, untouched
+  text = text.replace(/\u0001(\d+)\u0001/g, (_, i) => held[Number(i)]);
 
   // Restore fenced code blocks, indented four spaces, without their fences
   text = text.replace(/\u0000CODE(\d+)\u0000/g, (_, i) =>

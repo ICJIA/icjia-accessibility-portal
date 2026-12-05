@@ -248,7 +248,7 @@ function applyHighlighting(panelIndex: number) {
       const firstHighlight = answerEl.querySelector(".search-term-highlight");
       if (firstHighlight && !scrolled) {
         scrolled = true;
-        firstHighlight.scrollIntoView({ behavior: "smooth", block: "center" });
+        firstHighlight.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
       }
     }
 
@@ -298,15 +298,38 @@ function highlightTextInElement(element: HTMLElement, searchTerm: string) {
     // Find all matches (both full phrase and individual words)
     const matches: Array<[number, number]> = [];
     
+    // Terms of three characters or fewer ("AI", "PDF", "alt") are matched as
+    // whole words; as plain substrings they light up the insides of unrelated
+    // words ("explAIns", "ALTernative"). A two-letter term is an abbreviation
+    // and is matched in capitals only.
+    const wholeWord = (term: string) => {
+      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re =
+        term.length <= 2
+          ? new RegExp(`(?<![A-Za-z0-9])${escaped.toUpperCase()}s?(?![A-Za-z0-9])`, "g")
+          : new RegExp(`(?<![A-Za-z0-9])${escaped}s?(?![A-Za-z0-9])`, "gi");
+      for (const m of text.matchAll(re)) {
+        matches.push([m.index ?? 0, (m.index ?? 0) + m[0].length]);
+      }
+    };
+
     // Check for full phrase match
-    let index = textLower.indexOf(searchLower);
-    while (index !== -1) {
-      matches.push([index, index + searchTerm.length]);
-      index = textLower.indexOf(searchLower, index + 1);
+    if (searchTerm.length <= 3) {
+      wholeWord(searchTerm);
+    } else {
+      let index = textLower.indexOf(searchLower);
+      while (index !== -1) {
+        matches.push([index, index + searchTerm.length]);
+        index = textLower.indexOf(searchLower, index + 1);
+      }
     }
-    
+
     // Also check individual words
     for (const word of words) {
+      if (word.length <= 3) {
+        wholeWord(word);
+        continue;
+      }
       const wordLower = word.toLowerCase();
       let wordIndex = textLower.indexOf(wordLower);
       while (wordIndex !== -1) {
@@ -446,7 +469,7 @@ async function openPanelFromHash(hash: string) {
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       });
 
       // Update hash to the actual ID (with section prefix) if different
@@ -480,7 +503,7 @@ function scrollToElement(elementId: string) {
 
     window.scrollTo({
       top: Math.max(0, offsetPosition),
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   }
 }

@@ -2,7 +2,7 @@
 
 # ICJIA Accessibility Portal
 
-[![Version 1.6.6](https://img.shields.io/badge/Version-1.6.6-blue)](CHANGELOG.md)
+[![Version 1.7.0](https://img.shields.io/badge/Version-1.7.0-blue)](CHANGELOG.md)
 [![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA-green)](https://www.w3.org/WAI/WCAG21/quickref/)
 [![Nuxt 4](https://img.shields.io/badge/Nuxt-4.6.4+-00DC82)](https://nuxt.com)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5.45+-42b883)](https://vuejs.org)
@@ -33,7 +33,7 @@ All accessibility information is organized in one place to facilitate easy acces
 
 ## Screenshots
 
-The site uses the same "Plakat" look as ICJIA's document checker at [audit.icjia.app](https://audit.icjia.app). Screenshots are from v1.6.3 (November 25, 2026); the files are in `markdown-documentation/screenshots/`.
+The site uses the same "Plakat" look as ICJIA's document checker at [audit.icjia.app](https://audit.icjia.app). Screenshots are from v1.7.0 (December 5, 2026), except the open answer (v1.6.3); the files are in `markdown-documentation/screenshots/`.
 
 **Home page** — the globe wordmark and top bar, the title block beside the countdown, the What's New strip, and the "About These FAQs" notes:
 
@@ -41,7 +41,7 @@ The site uses the same "Plakat" look as ICJIA's document checker at [audit.icjia
 
 **Why trust these FAQs?** — the three authorities every answer rests on, how many links go straight to them, and every full review, dated:
 
-![Why trust these FAQs page: the headline "Don't trust the author. Check the sources." above four figures: 120 questions answered, 430 links straight to the official sources, 6 full reviews, and the last review date, November 25, 2026](markdown-documentation/screenshots/trust.png)
+![Why trust these FAQs page: the headline "Don't trust the author. Check the sources." above four figures: 94 questions answered, 411 links to official sources, 7 full reviews, and the last review date, December 5, 2026](markdown-documentation/screenshots/trust.png)
 
 **An open answer** — questions are ruled rows with an "Open +" / "Close –" cue:
 
@@ -53,7 +53,7 @@ The site uses the same "Plakat" look as ICJIA's document checker at [audit.icjia
 
 **What's New** — every update, newest first:
 
-![What's New page: the title and the newest entry, labelled "Redesigned", dated November 25, 2026](markdown-documentation/screenshots/whats-new.png)
+![What's New page: the title and the newest entry, labelled "Reviewed", dated December 5, 2026](markdown-documentation/screenshots/whats-new.png)
 
 **On a phone** — the title block and countdown stack, and the links move into a menu:
 
@@ -142,7 +142,7 @@ yarn generate:serve
   - Includes smooth scroll and respects reduced motion preferences
   - Checked on every page and viewport by the audit script
 - **ARIA Support**:
-  - Live regions for dynamic content (countdown timer with `aria-live="polite"`)
+  - The countdown is one labelled image (`role="img"`), not a live region; the search result count is a status message (`role="status"`)
   - FAQ accordion uses Vuetify's `aria-expanded` disclosure pattern; trigger accessible name is the question text
   - `aria-current="page"` on active navigation items
   - Proper ARIA labels on all interactive elements
@@ -361,7 +361,7 @@ The automated build process:
 │   │   ├── SkipLink.vue        # Skip to main content link
 │   │   ├── AppNavbar.vue       # Navigation bar; globe wordmark; responsive (menu button <1024px, full nav ≥1024px); aria-current support
 │   │   ├── AppFooter.vue       # Footer with copyright, links, and navigation
-│   │   ├── CountdownTimer.vue  # Countdown timer with aria-live
+│   │   ├── CountdownTimer.vue  # Countdown timer (one labelled image, not a live region)
 │   │   ├── DownloadDialog.vue  # Accessible download format selection
 │   │   ├── FaqBrowser.vue      # Shared FAQ view (homepage and /faqs)
 │   │   ├── WhatsNewBanner.vue  # Newest What's New entry, shown under the countdown
@@ -440,7 +440,7 @@ This site is designed and tested to meet **WCAG 2.1 AA standards**. All pages ha
 - **Color Contrast**: Minimum 4.5:1 contrast ratio for normal text, 3:1 for large text
 - **Keyboard Navigation**: Fully keyboard navigable interface with visible focus indicators
 - **Screen Reader Support**:
-  - ARIA live regions for dynamic content (countdown timer)
+  - A status message for the search result count; the countdown is one labelled image
   - FAQ accordion uses Vuetify's `aria-expanded` disclosure pattern (question text is the button's accessible name)
   - Proper ARIA labels on all interactive elements
   - Decorative icons marked with aria-hidden
@@ -1052,7 +1052,7 @@ See [CHANGELOG.md](CHANGELOG.md) for a complete history of all releases, milesto
 - ✅ Static site generation optimized for Netlify
 - ✅ Comprehensive accessibility features:
   - Skip navigation link
-  - ARIA live regions for dynamic content
+  - Status messages for dynamic content (search result count)
   - Proper focus management
   - Keyboard navigation support
   - Screen reader optimized
@@ -1064,8 +1064,9 @@ See [CHANGELOG.md](CHANGELOG.md) for a complete history of all releases, milesto
 - ✅ Documentation portal with audit reports
 - ✅ Comprehensive JSDoc documentation throughout all JavaScript/TypeScript files
 
-### Recent Updates (November 2026)
+### Recent Updates (November–December 2026)
 
+- **v1.7.0 — a hostile review, in two rounds, of the FAQ, the trust page, and the code** (2026-12-05): ten AI review passes told to find fault, then six more set on the first round's fixes, every built page, and the downloads. 78 answers changed (overstatements cut back to what the rules say, two partial quotes completed, new court filings and three missing WCAG criteria added, links named instead of shown as web addresses, and advice that a decision about a file is two jobs: the file and the website). The `/trust` page was wrong about itself and is corrected: 94 questions, not 120; 411 links to official sources, not 430 (Section 504 links are no longer counted); and it now says the reviews are run with AI tools. Code: search results are real links with an announced count, a two-letter search finds the abbreviation and not those letters inside other words, links that open a new tab say so, the countdown is no longer a per-second live region, the download dialog is a real list that returns focus, navigation sits in landmarks at every width, and the three downloads no longer break lists, code samples, or web addresses and contain no Word field codes
 - **v1.6.6 — table scroll boxes** (2026-11-26): each table on `/faqs-print` and `/faqs` sits in a keyboard-scrollable region named after its question, which clears 46 axe DevTools findings on the print page
 - **v1.6.5 — real headings** (2026-11-26): the labels in About These FAQs and five bold lead-ins on `/links` are now heading elements, after an axe DevTools Pro scan
 - **v1.6.4 — "Can I trust this?"** (2026-11-26): the nav and footer link to `/trust` is renamed to match audit.icjia.app, and the objection on `/trust` now answers "it's not Google or Microsoft or Adobe"
@@ -1176,8 +1177,8 @@ See [CHANGELOG.md](CHANGELOG.md) for a complete history of all releases, milesto
 
 ### Version Information
 
-**Version**: 1.6.6
-**Last Updated**: November 26, 2026
+**Version**: 1.7.0
+**Last Updated**: December 5, 2026
 
 **Core Dependencies**:
 
