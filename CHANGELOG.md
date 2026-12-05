@@ -6,6 +6,31 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.8.0] - 2026-12-05
+
+### Added — ten new questions (104 questions in all)
+
+Each is marked "New" and has a Keyword Index entry. Quotes were checked against the eCFR text of 28 CFR Part 35 (2026-12-01 version), WCAG 2.1, and Illinois DoIT's pages.
+
+- **Is there a tool that can check my files for accessibility problems?** A short answer pointing to audit.icjia.app, ahead of the longer answer about what the tool measures.
+- **What do I do with an old PDF: fix it, remove it, archive it, or leave it?** Four questions in order, the rule behind each (§ 35.201(b), § 35.104), and a table of who has to do the work for each choice.
+- **What does archiving a file actually involve on the website?** The four § 35.104 tests, and the site work behind tests 3 and 4. A spreadsheet label does not archive a file.
+- **Can we post an accessible web page instead of fixing the PDF?** Allowed when the page replaces the PDF; § 35.202(a) and DoIT's page on conforming alternate versions for why keeping both rarely works. A web page carries the content, not the layout, and web staff time is limited.
+- **Do fillable forms and grant applications need to be accessible?** Yes: the document exception never covers a form in current use.
+- **Someone asked for a document in an accessible format. What do we do?** § 35.160 applies today and is not subject to the § 35.201 exceptions; steps for handling a request.
+- **Can we claim "undue burden" if fixing something is too hard or too expensive?** § 35.204: burden of proof, agency head's written decision, and the duty that remains.
+- **Do our grantees and subrecipients have to make their content accessible?** Government grantees are covered in their own right; content a grantee produces that the agency publishes is the agency's.
+- **Do live meetings and webinars need captions?** SC 1.2.4 for live streams; § 35.160 and the auxiliary-aids definition for meetings.
+- **Should our website have an accessibility statement and a way to report a problem?** What § 35.106 and § 35.107 already require, and what a useful page says.
+
+### Removed
+
+- The download dialog's tips about pasting the files into chat tools.
+
+### Changed
+
+- How reviews are described on `/trust`, in the review history, and in What's New: the goal (to find fault, not to confirm) and what each review did.
+
 ## [1.7.0] - 2026-12-05
 
 ### Reviewed — a hostile review of the FAQ, the trust page, and the code
