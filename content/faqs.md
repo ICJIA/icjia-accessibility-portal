@@ -1890,7 +1890,7 @@ For questions or comments about information technology accessibility or the IITA
 
 The ADA has multiple titles addressing different contexts:
 
-|                      | **Title I** (Employment)                     | **Title II** (Public Services)                 |
+| Topic                | **Title I** (Employment)                     | **Title II** (Public Services)                 |
 | -------------------- | -------------------------------------------- | ---------------------------------------------- |
 | **Scope**            | Employers with 15+ employees                 | State and local governments                    |
 | **Focus**            | Workplace accommodations                     | Public programs, services, activities          |
@@ -3089,7 +3089,7 @@ The IITAA's "information systems and information technologies" language is **bro
 
 **Quick answer:** They answer different questions, and a site needs both kinds of check. Automated checkers read a page's **code** and test it against rules: _Is there alt text? Does this field have a label? Is the contrast high enough?_ voicecap has NVDA read the page **aloud** and records what it says: _What does a screen reader user actually hear — and does it make sense?_ A page can pass every automated rule and still sound confusing, and a page can sound fine and still fail a contrast rule that nobody can hear.
 
-| | Automated checkers (axe, Pa11y, Lighthouse, SiteImprove, WAVE) | voicecap (with NVDA) |
+| Comparison | Automated checkers (axe, Pa11y, Lighthouse, SiteImprove, WAVE) | voicecap (with NVDA) |
 | --- | --- | --- |
 | **What they examine** | The page's code: HTML, ARIA, and styles | What NVDA says as it reads the page |
 | **The question they answer** | Does the code follow the rules? | What does a screen reader user hear? |
@@ -3559,7 +3559,7 @@ If you're sharing a complex image on social media or email, ask yourself: "If so
 
 **No — captions and alt text serve different purposes and both may be needed.**
 
-|                 | Caption                                              | Alt Text                                                            |
+| Feature         | Caption                                              | Alt Text                                                            |
 | --------------- | ---------------------------------------------------- | ------------------------------------------------------------------- |
 | **Visibility**  | Visible to everyone on the page                      | Hidden; only read by screen readers or shown if image fails to load |
 | **Purpose**     | Provides context, credits, or additional information | Describes the image for people who can't see it                     |
@@ -5031,7 +5031,7 @@ If a member of the public runs into a barrier and complains to DOJ or sues, the 
 
 **3. A contract shifts cost — not liability. Know the difference.**
 
-|  | What it does | What it does **not** do |
+| Contract term | What it does | What it does **not** do |
 | --- | --- | --- |
 | **Indemnification clause** | May let the agency recover _money_ from the vendor if a vendor failure causes a loss — assuming the clause is well-drafted, the failure is within scope, and the vendor is solvent | Does **not** change who answers to DOJ, a court, or a complainant. The agency is still the responsible party. |
 | **"WCAG 2.1 AA" acceptance criteria** | Gives the agency leverage to make the vendor fix substandard work, plus a paper trail | Does **not** make the vendor the legally responsible party for the public-facing result |

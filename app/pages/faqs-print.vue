@@ -1,6 +1,7 @@
 <template>
-  <ClientOnly>
   <div class="print-container">
+    <!-- Rendered on the server: the whole FAQ is in the page before any script
+         runs, so it can be read, printed, and audited without JavaScript. -->
     <!-- Header Section -->
     <div class="print-header">
       <div class="print-logo-section">
@@ -155,14 +156,6 @@
       </div>
     </div>
   </div>
-  <template #fallback>
-    <div class="print-container">
-      <div class="print-loading" style="min-height: 50vh; display: flex; align-items: center; justify-content: center;">
-        <p>Loading print-friendly version...</p>
-      </div>
-    </div>
-  </template>
-  </ClientOnly>
 </template>
 
 <script setup lang="ts">
@@ -188,11 +181,12 @@ import {
 import type { FaqBadgeKind } from "../utils/faqTransform";
 
 /** @type {import('nuxt/app').AsyncData<import('@nuxt/content').ParsedContent>} FAQ page content */
+// The data fetched on the server is reused in the browser (the default). An
+// earlier `getCachedData: () => undefined` threw it away, so the browser
+// started with no data and could not match the server's HTML; that mismatch
+// is why this page used to be wrapped in <ClientOnly>.
 const { data: page } = await useAsyncData("faqs-print", () => {
   return queryCollection("faqs").first();
-}, {
-  // Disable caching to always fetch fresh content
-  getCachedData: () => undefined,
 });
 
 /** @typedef {any} MiniMarkNode */

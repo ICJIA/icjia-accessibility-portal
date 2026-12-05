@@ -6,6 +6,17 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.8.1] - 2026-12-05
+
+### Fixed
+
+- **The print page (`/faqs-print`) is now rendered on the server.** It used to be drawn only after its script ran, so the page was empty if scripts failed or were blocked, and an audit that looked too early reported "no level-one heading". The whole FAQ is now in the page's HTML. The cause of the old workaround is fixed too: the page discarded the data fetched on the server (`getCachedData: () => undefined`), so the browser could not match the server's HTML.
+- **Four comparison tables had a blank top-left header cell** (Title I and Title II; automated checkers and voicecap; caption and alt text; contract terms). On the print page a script used to fill these in with "Column 1". Each now has a real label in the content ("Topic", "Comparison", "Feature", "Contract term"), which also fixes the same tables on `/faqs` and in the downloads.
+
+### Verified
+
+- 256/256 tests. axe (AA, best-practice and experimental rules): 0 violations on all seven pages; the print page checked three times each on desktop and mobile, and with scripts turned off (1 h1, 130 headings, 48 tables). No hydration warnings. Contrast: 6,285 of 6,285 elements pass.
+
 ## [1.8.0] - 2026-12-05
 
 ### Added — ten new questions (104 questions in all)
