@@ -196,6 +196,15 @@ Detailed explanation...
 - `{updated:YYYY-MM-DD}` = "Updated on mm/dd/yyyy" chip for revised questions (auto-expires after 21 days)
 - `{days_until_deadline}` = Dynamic placeholder replaced with actual days
 
+### Screenshots in FAQ Answers
+
+Keep these few. Each one goes stale when the tool it shows changes.
+
+- Files live in `public/images/faq/`. Write a screenshot on its own line: `![full description](/images/faq/name.png)`. No attributes, no caption line.
+- The alt text must carry the same information as the picture, and the answer must read complete without it. The Word and text downloads print "Screenshot: <alt text>" in place of the image, so avoid `*`, `_`, `[`, and `]` in alt text.
+- The four file-checker screenshots come from public pages, captured at a 1100px-wide viewport: `audit-drop-zone.png` is `section.grid` on `https://audit.icjia.app`; the other three are from `https://audit.icjia.app/sample-report` (`[data-testid="sample-report"] > div:first-child` for the grade, the top 850px of `#action-plan` for the fix list, the top 592px of `[data-testid="automation-limit"]` for the "check by hand" panel). To replace one, capture it again, save it under the same name, and update the alt text if what it shows changed.
+- Never screenshot a real uploaded file or the password-protected fleet audit.
+
 ### Internal Links in FAQs
 
 Use the `useSlugify` composable pattern for internal FAQ links:
@@ -330,7 +339,7 @@ Every red/blue team security audit is listed in the README's **Security Audits**
 ## Quick Reference: Project Status
 
 - **WCAG Compliance**: 100% (0 violations)
-- **Test Coverage**: 256/256 tests passing across 15 files (unit + Nuxt)
+- **Test Coverage**: 257/257 tests passing across 15 files (unit + Nuxt)
 - **Node Version**: 22.23.4
-- **Last Major Update**: December 2026 (v1.10.0, two questions on "we've never had a complaint"; v1.9.0, four questions about ICJIA's tools; v1.8.0, ten new questions; v1.7.0, hostile review of the FAQ, the trust page's claims, and the site's code)
+- **Last Major Update**: December 2026 (v1.11.0, screenshots of the file checker in two answers; v1.10.0, two questions on "we've never had a complaint"; v1.9.0, four questions about ICJIA's tools; v1.8.0, ten new questions; v1.7.0, hostile review of the FAQ, the trust page's claims, and the site's code)
 - **Deadline**: April 26, 2027

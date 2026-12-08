@@ -1,7 +1,7 @@
 ---
 title: Frequently Asked Questions
 description: Common questions about accessibility
-lastUpdated: 2026-12-07
+lastUpdated: 2026-12-08
 lastReviewed: 2026-12-05
 disclaimer:
   - label: "Created by"
@@ -40,7 +40,7 @@ A practical guide to common accessibility questions for staff at Illinois state 
 
 **Feeling overwhelmed? Start here.** You don't need to understand everything to begin making progress.
 
-_Last updated: December 7, 2026 · Last reviewed: December 5, 2026_
+_Last updated: December 8, 2026 · Last reviewed: December 5, 2026_
 
 > **Deadline extended (April 20, 2026):** The U.S. Department of Justice has published an <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">Interim Final Rule</a> extending the ADA Title II web accessibility compliance date by one year — from **April 24, 2026** to **April 26, 2027** (for public entities with a total population of 50,000 or more, which includes every Illinois state agency). Smaller jurisdictions (under 50,000) and special district governments have until **April 26, 2028**. The technical standard (WCAG 2.1 Level AA) is unchanged; only the compliance date has moved. **The extra year is for implementation, not delay** — agencies that are already planning or remediating should continue. **Status (December 5, 2026):** the extension is being challenged in federal court (_National Federation of the Blind v. DOJ_, filed May 2026, asking the court to restore the original deadlines; the NFB asked the court for summary judgment on September 28, 2026), and DOJ has neither finalized nor revised its interim rule. No ruling has been issued and the extended dates remain in effect while the case proceeds — but plan as if the clock could tighten.
 
@@ -141,6 +141,14 @@ ICJIA now has tools that do check: the [file checker](#content-accessibility-doc
 **Quick answer:** Yes, if the file is posted on a website or sent to people the agency serves, and most of all if people need it to apply for or take part in something. A failing report is not a judgment of you or your work. It is a list of specific things in the file that will stop some people from using it, and most of them can be fixed in the program the file was made in.
 
 **It can feel like someone else's concern landing on your desk.** That is understandable. Most files were made the way files have always been made here, and no one was taught to do it differently. The report is not about blame. It is about the next person who opens the file.
+
+**What a report looks like.** This is the top of the <a href="https://audit.icjia.app/sample-report" target="_blank" rel="noopener noreferrer">sample report</a> on audit.icjia.app, for a 51-page PDF. It gives a grade, a plain verdict, and a count of problems by how serious they are:
+
+![Top of the sample report for a 51-page PDF named sample-evaluation-report.pdf. Grade D, 69 out of 100. The verdict reads: Not ready to publish. 4 fixes needed to meet WCAG 2.1 A/AA. Counts: 1 critical, 2 moderate, and 1 minor problem.](/images/faq/audit-sample-grade.png)
+
+Below the grade is the list of what to fix, the most serious first. Each item says what the problem is, where it is in the file, and how to fix it:
+
+![The sample report's list headed: What to fix, in order. Fix 1, critical, about 4 minutes: Describe images with alt text, with the two pages where the images are. Fix 2, moderate, about 2 minutes: Give the document a title. Fix 3, moderate: Use real heading styles so readers can navigate. Each fix has a Show how button.](/images/faq/audit-sample-fix-list.png)
 
 **What the report is telling you.** Take a budget spreadsheet that grant applicants have to fill in. It looks fine on screen. A file checker gives it a failing grade. The usual reasons:
 
@@ -4129,9 +4137,13 @@ So before promising that something will "just go up as a web page," ask the peop
 
 ### Is there a tool that can check my files for accessibility problems?
 
-{new:2026-12-05}
+{updated:2026-12-08}
 
 **Quick answer:** Yes: <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a>. It is ICJIA's free file checker. Drag in a PDF, Word (.docx), PowerPoint (.pptx), or Excel (.xlsx) file and it gives you a letter grade and a list of what to fix, ranked by severity. There is nothing to install and no account.
+
+**What it looks like:** the home page has one box to drop files into.
+
+![The audit.icjia.app home page. On the left, the heading: Check your PDF, Word, PowerPoint, and Excel files for accessibility. On the right, a dashed box that says: Drop PDF, Word, PowerPoint, or Excel files here, or click to browse, up to 25 files, max 25 MB each.](/images/faq/audit-drop-zone.png)
 
 **When to use it:**
 
@@ -4139,7 +4151,11 @@ So before promising that something will "just go up as a web page," ask the peop
 - **To sort old files**: check a batch (up to 25 at a time) to see which ones are close and which need real work.
 - **After a fix**, to confirm the problem is gone.
 
-**What it can't tell you:** whether alt text describes the image well, or whether the reading order makes sense. A person has to check those. A good grade means the checks a tool can run came back clean, not that the file is compliant.
+**What it can't tell you:** whether alt text describes the image well, or whether the reading order makes sense. A person has to check those. A good grade means the checks a tool can run came back clean, not that the file is compliant. Every report says so itself:
+
+![A panel from the sample report headed: This tool checks a subset, a human has to check the rest. It says software can test roughly 30 to 40 percent of accessibility issues, such as whether tags, alt text, a title, and a language exist. The rest needs a person: whether the alt text describes the image, whether the reading order makes sense, and whether the writing is clear.](/images/faq/audit-sample-by-hand.png)
+
+To see a whole report without uploading anything, open the <a href="https://audit.icjia.app/sample-report" target="_blank" rel="noopener noreferrer">sample report</a>.
 
 For what the tool measures, what happens to an uploaded file, and its limits, see [Is there a quick way to test PDF files for accessibility?](#content-accessibility-documents-pdfs-presentations-is-there-a-quick-way-to-test-pdf-files-for-accessibility) For web pages rather than files, see [How do I test my website for accessibility?](#website-accessibility-how-do-i-test-my-website-for-accessibility)
 
@@ -5627,4 +5643,4 @@ Here are plain-language definitions of common accessibility terms used throughou
 
 ---
 
-_Last updated: December 7, 2026 · Last reviewed: December 5, 2026_
+_Last updated: December 8, 2026 · Last reviewed: December 5, 2026_

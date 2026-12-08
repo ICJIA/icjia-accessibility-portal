@@ -287,6 +287,9 @@ function parseTable(lines) {
  */
 function markdownToDocxParagraphs(markdown) {
   const paragraphs = [];
+  // A screenshot becomes its description. The Word file carries no images, so
+  // it stays small and needs no alt text of its own.
+  markdown = markdown.replace(/^!\[([^\]]*)\]\([^)]+\)\s*$/gm, (_, alt) => `Screenshot: ${alt}`);
   const lines = markdown.split("\n");
 
   let i = 0;

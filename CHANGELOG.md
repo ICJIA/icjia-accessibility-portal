@@ -6,6 +6,26 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.11.0] - 2026-12-08
+
+### Added — screenshots of the file checker in two answers
+
+The FAQ's first images: four screenshots of audit.icjia.app, in `public/images/faq/`.
+
+- **Someone told me my file failed an accessibility check.** A new "What a report looks like" part shows the top of the checker's public sample report (grade, verdict, and counts) and the start of its "What to fix, in order" list.
+- **Is there a tool that can check my files for accessibility problems?** Shows the home page's drop box, and the report's own panel saying a tool checks only part of accessibility. Links to the sample report. Marked "Updated".
+
+Each image has alt text that carries the same information, and the answers read complete without them. The Word and text downloads print "Screenshot:" and the description in place of the picture (no images, no field codes); the Markdown download links to the image on the site.
+
+### Fixed
+
+- **A paragraph that holds only an image is no longer dropped from an answer.** `filterNewComments` treated it as empty because it has no text. Unit test added.
+
+### Changed
+
+- Answer and print styles for images (never wider than the column; smaller on paper). `CLAUDE.md` says where the screenshots live and how to replace one.
+- "Last updated" is December 8, 2026; "Last reviewed" stays December 5, 2026.
+
 ## [1.10.0] - 2026-12-07
 
 ### Added — two questions on "we've never had a complaint" (110 questions in all)

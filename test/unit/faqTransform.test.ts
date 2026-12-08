@@ -193,6 +193,17 @@ describe('faqTransform', () => {
   })
 
   describe('filterNewComments', () => {
+    it('should keep a paragraph that holds only a screenshot', () => {
+      const nodes = [
+        ['p', {}, ['img', { src: '/images/faq/audit-sample-grade.png', alt: 'Grade D' }]],
+        ['p', {}, 'Answer text']
+      ]
+
+      const result = filterNewComments(nodes)
+      expect(result).toHaveLength(2)
+      expect(result[0]).toEqual(nodes[0])
+    })
+
     it('should remove new tag from nodes', () => {
       const nodes = [
         ['p', {}, '{updated:2026-01-01}'],

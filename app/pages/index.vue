@@ -104,7 +104,7 @@ const targetDate = new Date("2027-04-26T00:00:00-05:00").getTime();
 const siteCreated = "December 15, 2025";
 
 /** @type {string} Last update date - update when content is added or edited */
-const lastUpdated = "December 7, 2026";
+const lastUpdated = "December 8, 2026";
 
 /** @type {string} Last full review date - update when the FAQ is re-verified against official sources */
 const lastReviewed = "December 5, 2026";

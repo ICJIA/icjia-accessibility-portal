@@ -741,6 +741,19 @@ function createAnswerContent(answerNodes: MiniMarkNode[]) {
   line-height: inherit;
 }
 
+/* Screenshots in answers: never wider than the column, with a thin rule so a
+   dark screenshot has an edge on the dark page */
+.faq-answer-content :deep(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  background: var(--pk-body);
+  border: 1px solid var(--pk-border-input);
+}
+
 /* Content styling within answers */
 .faq-answer-content :deep(p) {
   margin: 0 0 1rem 0;

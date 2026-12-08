@@ -44,6 +44,32 @@ export interface WhatsNewEntry {
  */
 export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
   {
+    id: "2026-12-08-file-checker-screenshots",
+    date: "2026-12-08",
+    badge: "Updated",
+    title: "Screenshots of the file checker in two answers",
+    summary:
+      "Two answers now show what ICJIA's file checker looks like: where you drop a file, and a sample report with its grade and its list of what to fix.",
+    details: [
+      "Each screenshot has a full text description, and the Word and text downloads carry that description in place of the picture.",
+      "The screenshots come from the checker's own public sample report, which you can open without uploading anything.",
+    ],
+    links: [
+      {
+        text: "Someone told me my file failed an accessibility check. Do I have to do anything about it?",
+        href: "/faqs#quick-start-read-this-first-someone-told-me-my-file-failed-an-accessibility-check-do-i-have-to-do-anything-about-it",
+      },
+      {
+        text: "Is there a tool that can check my files for accessibility problems?",
+        href: "/faqs#content-accessibility-documents-pdfs-presentations-is-there-a-tool-that-can-check-my-files-for-accessibility-problems",
+      },
+      {
+        text: "The file checker's sample report",
+        href: "https://audit.icjia.app/sample-report",
+      },
+    ],
+  },
+  {
     id: "2026-12-07-no-complaints",
     date: "2026-12-07",
     badge: "New",

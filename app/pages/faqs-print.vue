@@ -909,6 +909,16 @@ useSeo({
   margin: 0.75rem 0;
 }
 
+/* Screenshots: kept small on paper, and never split across pages */
+.print-answer :deep(img) {
+  display: block;
+  max-width: 70%;
+  height: auto;
+  margin: 0.5rem 0;
+  border: 1px solid #000;
+  break-inside: avoid;
+}
+
 .print-answer :deep(blockquote) {
   /* WCAG 1.4.8 Visual Presentation (Enhanced) - AAA: Minimum 1.5 line-height */
   line-height: 1.5 !important;

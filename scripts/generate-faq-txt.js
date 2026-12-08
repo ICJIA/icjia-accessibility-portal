@@ -66,6 +66,8 @@ function markdownToPlainText(markdown) {
   // means nothing in a text file.
   const held = [];
   const hold = (value) => `\u0001${held.push(value) - 1}\u0001`;
+  // A screenshot becomes its description: a text file cannot show the image.
+  text = text.replace(/^!\[([^\]]*)\]\([^)]+\)\s*$/gm, (_, alt) => `[Screenshot: ${alt}]`);
   text = text.replace(/<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, url, label) =>
     url.startsWith("#") || url === label ? (url.startsWith("#") ? label : hold(url)) : `${label} (${hold(url)})`
   );

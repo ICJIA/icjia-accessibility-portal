@@ -340,6 +340,8 @@ export function filterNewComments(answerNodes: MarkdownNode[]): MarkdownNode[] {
           // If the paragraph only contains the new tag, filter it out by returning null
           const cleaned = text.replace(newTagFullPattern, "").trim();
           if (cleaned === "") {
+            // A paragraph that holds only a screenshot has no text but is not empty
+            if (containsImage(processedNode)) return processedNode;
             return null; // Will be filtered below
           }
           // Convert heading-like bold labels (e.g. **References:**, **Full explanation:**)
@@ -369,6 +371,24 @@ export function filterNewComments(answerNodes: MarkdownNode[]): MarkdownNode[] {
     console.error("Error filtering new comments from FAQ nodes:", error);
     return answerNodes; // Return original nodes if error occurs
   }
+}
+
+/**
+ * Says whether a node is, or contains, an image.
+ *
+ * Used so a paragraph that holds only a screenshot is not mistaken for an
+ * empty one and dropped.
+ *
+ * @param node - The node to check
+ * @returns True if the node or any descendant is an `img` element
+ * @private
+ */
+function containsImage(node: MarkdownNode): boolean {
+  if (!isElementNode(node)) return false;
+  if (tagName(node) === "img") return true;
+  return (node as MarkdownElementNode)
+    .slice(2)
+    .some((child) => containsImage(child as MarkdownNode));
 }
 
 /**

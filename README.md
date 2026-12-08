@@ -2,7 +2,7 @@
 
 # ICJIA Accessibility Portal
 
-[![Version 1.10.0](https://img.shields.io/badge/Version-1.10.0-blue)](CHANGELOG.md)
+[![Version 1.11.0](https://img.shields.io/badge/Version-1.11.0-blue)](CHANGELOG.md)
 [![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA-green)](https://www.w3.org/WAI/WCAG21/quickref/)
 [![Nuxt 4](https://img.shields.io/badge/Nuxt-4.6.4+-00DC82)](https://nuxt.com)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5.45+-42b883)](https://vuejs.org)
@@ -1066,6 +1066,7 @@ See [CHANGELOG.md](CHANGELOG.md) for a complete history of all releases, milesto
 
 ### Recent Updates (November–December 2026)
 
+- **v1.11.0 — screenshots of the file checker** (2026-12-08): the FAQ's first images. Two answers show audit.icjia.app's drop box and its public sample report (grade, list of fixes, and the note that a tool checks only part of accessibility). Each has full alt text; the Word and text downloads carry the description in place of the picture
 - **v1.10.0 — two questions on "we've never had a complaint"** (2026-12-07): near the top, why no complaints and no audit findings doesn't mean a file works, and what to do when someone tells you your file failed an accessibility check (with a grant budget spreadsheet as the example). 110 questions in all
 - **v1.9.0 — four questions about ICJIA's tools** (2026-12-05): one near the top listing the tools ICJIA built for staff (file checker, fleet audit, voicecap, these FAQs, and, since v1.9.1, the developer tools axecap, lightcap, contrastcap, and viewcap); fleet.icjia.app, ICJIA's list of every file on its websites; how a unit reviews its own site's file list (archive, remediate, or as-is); and how the fleet audit, the file checker, and SiteImprove differ. 108 questions in all
 - **v1.8.1 — the print page works without scripts** (2026-12-05): `/faqs-print` is rendered on the server, so the whole FAQ is in the page before any script runs; four comparison tables get a label in their blank top-left header cell
@@ -1180,8 +1181,8 @@ See [CHANGELOG.md](CHANGELOG.md) for a complete history of all releases, milesto
 
 ### Version Information
 
-**Version**: 1.10.0
-**Last Updated**: December 7, 2026
+**Version**: 1.11.0
+**Last Updated**: December 8, 2026
 
 **Core Dependencies**:
 
