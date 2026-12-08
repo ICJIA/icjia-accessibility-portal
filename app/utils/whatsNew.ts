@@ -44,6 +44,28 @@ export interface WhatsNewEntry {
  */
 export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
   {
+    id: "2026-12-07-no-complaints",
+    date: "2026-12-07",
+    badge: "New",
+    title: "\"We've never had a complaint. Why spend time on this now?\"",
+    summary:
+      "Two new questions near the top answer what staff ask most often right now: why no complaints doesn't mean no problems, and what to do when someone tells you your file failed an accessibility check.",
+    details: [
+      "No complaints: the people a file shuts out are the least likely to say so, the rules don't wait for a complaint, and \"no audit finding\" only tells you something if someone checked.",
+      "A failing report: what it is telling you, using a grant budget spreadsheet as the example, why a spreadsheet counts, and five steps to fix it.",
+    ],
+    links: [
+      {
+        text: "We've never had a complaint or an audit finding about accessibility. Why spend time on it now?",
+        href: "/faqs#quick-start-read-this-first-we-ve-never-had-a-complaint-or-an-audit-finding-about-accessibility-why-spend-time-on-it-now",
+      },
+      {
+        text: "Someone told me my file failed an accessibility check. Do I have to do anything about it?",
+        href: "/faqs#quick-start-read-this-first-someone-told-me-my-file-failed-an-accessibility-check-do-i-have-to-do-anything-about-it",
+      },
+    ],
+  },
+  {
     id: "2026-12-05-new-questions",
     date: "2026-12-05",
     badge: "New",

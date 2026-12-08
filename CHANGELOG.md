@@ -6,6 +6,17 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.10.0] - 2026-12-07
+
+### Added — two questions on "we've never had a complaint" (110 questions in all)
+
+Both are in "Quick Start (Read this first)", straight after the executive summary, and marked "New". The first is also the first link in the quick path at the top of the FAQ.
+
+- **We've never had a complaint or an audit finding about accessibility. Why spend time on it now?** No complaints doesn't mean no problems: the people a file shuts out are the least likely to say so; the duties in 28 CFR §§ 35.130, 35.160, and 35.200 and in the IITAA don't depend on a complaint; "no audit finding" only tells you something if someone checked; and after a complaint is the worst time to fix a file.
+- **Someone told me my file failed an accessibility check. Do I have to do anything about it?** What a failing report is telling you, with a grant budget spreadsheet as the example; why a spreadsheet counts (28 CFR §§ 35.104 and 35.201(b)); why the fix comes to the author; five steps; and what the grade does and doesn't mean.
+
+Keyword Index entries added, and the "Can we face complaints or lawsuits before April 2027?" answer links to the first question. "Last updated" is December 7, 2026; "Last reviewed" stays December 5, 2026 (no full review was done). New What's New entry.
+
 ## [1.9.2] - 2026-12-05
 
 ### Changed

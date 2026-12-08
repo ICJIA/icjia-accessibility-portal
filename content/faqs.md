@@ -1,7 +1,7 @@
 ---
 title: Frequently Asked Questions
 description: Common questions about accessibility
-lastUpdated: 2026-12-05
+lastUpdated: 2026-12-07
 lastReviewed: 2026-12-05
 disclaimer:
   - label: "Created by"
@@ -18,6 +18,7 @@ A practical guide to common accessibility questions for staff at Illinois state 
 
 > **Quick path (for busy readers):**
 >
+> - **Asked most often right now:** [We've never had a complaint or an audit finding about accessibility. Why spend time on it now?](#quick-start-read-this-first-we-ve-never-had-a-complaint-or-an-audit-finding-about-accessibility-why-spend-time-on-it-now)
 > - **Skeptical about this FAQ?** [Why should I trust this if it wasn't created by leadership?](#understanding-accessibility-why-should-i-trust-this-faq-if-it-wasn-t-created-by-agency-leadership-or-official-accessibility-experts)
 > - **Wondering why this matters?** [Why should accessibility be a priority when I have other responsibilities?](#understanding-accessibility-i-m-already-busy-why-should-accessibility-be-a-priority-when-i-have-other-responsibilities)
 > - **Start here (role-based checklist):** [Quick Reference: Critical Actions By Role](#quick-reference-critical-actions-by-role)
@@ -39,7 +40,7 @@ A practical guide to common accessibility questions for staff at Illinois state 
 
 **Feeling overwhelmed? Start here.** You don't need to understand everything to begin making progress.
 
-_Last updated: December 5, 2026 · Last reviewed: December 5, 2026_
+_Last updated: December 7, 2026 · Last reviewed: December 5, 2026_
 
 > **Deadline extended (April 20, 2026):** The U.S. Department of Justice has published an <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener noreferrer">Interim Final Rule</a> extending the ADA Title II web accessibility compliance date by one year — from **April 24, 2026** to **April 26, 2027** (for public entities with a total population of 50,000 or more, which includes every Illinois state agency). Smaller jurisdictions (under 50,000) and special district governments have until **April 26, 2028**. The technical standard (WCAG 2.1 Level AA) is unchanged; only the compliance date has moved. **The extra year is for implementation, not delay** — agencies that are already planning or remediating should continue. **Status (December 5, 2026):** the extension is being challenged in federal court (_National Federation of the Blind v. DOJ_, filed May 2026, asking the court to restore the original deadlines; the NFB asked the court for summary judgment on September 28, 2026), and DOJ has neither finalized nor revised its interim rule. No ruling has been issued and the extended dates remain in effect while the case proceeds — but plan as if the clock could tighten.
 
@@ -80,6 +81,97 @@ _Last updated: December 5, 2026 · Last reviewed: December 5, 2026_
 - <a href="https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1" target="_blank" rel="noopener noreferrer">WCAG 2.1 Quick Reference</a> — Filterable checklist of accessibility requirements
 - <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer">WCAG 2.1 Full Specification</a> — Complete technical standard
 - <a href="https://doit.illinois.gov/initiatives/accessibility/guides.html" target="_blank" rel="noopener noreferrer">Illinois DoIT Accessibility Guides</a> — Free state-provided guides; State staff can sign up for live training through DoIT's <a href="https://ilgov.sharepoint.com/sites/DoIT-Accessibility/SitePages/Training-Sign-Up.aspx" target="_blank" rel="noopener noreferrer">Accessibility Training Sign-up</a> (Illinois staff only)
+
+### We've never had a complaint or an audit finding about accessibility. Why spend time on it now?
+
+{new:2026-12-07}
+
+**Quick answer:** Because no complaints doesn't mean no problems. It means no one has told you. The duty to make content usable doesn't start when someone complains: it applies today, whether or not anyone has objected. And for most files, "no audit finding" means no one had checked.
+
+**Full explanation:**
+
+This is the question staff ask most often right now, and it is a fair one. When something has gone years without a complaint, it is natural to assume it works. Here is why that doesn't hold for accessibility.
+
+**1. The people who are shut out are the least likely to tell you.**
+
+This first point is reasoning, not a rule. Think of a building with stairs and no ramp. It can go years without a complaint from a wheelchair user. That isn't because the stairs work for them. It's because they never got in.
+
+Files work the same way. A person who can't use a file often can't tell what is wrong with it, only that it doesn't work. To report it, they have to find the right contact, explain a problem they can't see, and wait. Many people ask a coworker to read it to them, call the office for the numbers, or give up. None of that reaches you as a complaint.
+
+Some of it does reach you, in another form. "Can you just email me that information?" is often a person working around a file they couldn't use.
+
+**2. The rules don't depend on a complaint.**
+
+- **ADA Title II, in force since 1992:** "No qualified individual with a disability shall, on the basis of disability, be excluded from participation in or be denied the benefits of the services, programs, or activities of a public entity, or be subjected to discrimination by any public entity" (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-B/section-35.130" target="_blank" rel="noopener noreferrer">28 CFR § 35.130(a)</a>).
+- **Effective communication:** an agency "shall take appropriate steps to ensure that communications with applicants, participants, members of the public, and companions with disabilities are as effective as communications with others" (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-E/section-35.160" target="_blank" rel="noopener noreferrer">28 CFR § 35.160(a)(1)</a>).
+- **The web rule:** from April 26, 2027, an Illinois state agency's web content, including the documents posted on it, has to meet WCAG 2.1 Level AA (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200" target="_blank" rel="noopener noreferrer">28 CFR § 35.200</a>).
+- **Illinois law:** the IITAA has applied to state agencies since 2008, and DoIT's standards say compliance "is mandatory for State agencies subject to the Information Technology Accessibility Act (30 ILCS 587)" (<a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-2-1-standards.html" target="_blank" rel="noopener noreferrer">IITAA 2.1 Standards, E101.1</a>).
+
+None of these says "once someone complains." A complaint is one way a problem comes to light. It is not what creates the duty.
+
+**3. "No audit finding" only tells you something if someone audited.**
+
+An audit finds what it tests. If no audit has tested your files against WCAG 2.1 Level AA, the lack of a finding says nothing about them. The IITAA has no complaint process or penalty of its own, so years of quiet under it are what you would expect (see [How is the IITAA enforced?](#compliance-requirements-iitaa-and-ada-title-ii-how-is-the-iitaa-enforced)).
+
+ICJIA now has tools that do check: the [file checker](#content-accessibility-documents-pdfs-presentations-is-there-a-tool-that-can-check-my-files-for-accessibility-problems) for one file at a time, and the [fleet audit](#icjia-specific-information-is-there-a-list-of-every-file-on-icjia-s-websites) for every file on ICJIA's websites. When one of them reports that a file has problems, that is often the first time anyone has looked. It is a tool's reading, not a formal audit finding. But anyone outside the agency can run the same kind of check on a public file and see the same result.
+
+**4. After a complaint is the worst time to fix it.**
+
+- **Someone has already been shut out.** A complaint means a person needed something from the agency and couldn't get it.
+- **The clock is short.** What the agency provides has to come "in a timely manner" (28 CFR § 35.160(b)(2)). Under ICJIA's own grievance procedure, findings on a formal complaint are due within 10 working days (see [How do we handle accessibility complaints?](#icjia-specific-information-how-do-we-handle-accessibility-complaints)).
+- **More people are involved.** A formal complaint goes to executive staff and legal counsel. A fix made beforehand is the author and the file.
+- **"No one told us" stops being true.** Once a report has shown you a problem, you know about it.
+
+**5. This is not a new requirement.** Illinois has required accessible content from its agencies since 2008, and Title II's general duties are older than that. What changes on April 26, 2027 is that a specific, testable standard applies under federal law, and a file either meets it or doesn't. See [Can we face complaints or lawsuits before April 2027?](#compliance-requirements-iitaa-and-ada-title-ii-can-we-face-complaints-or-lawsuits-before-april-2027)
+
+**What to do instead of waiting (practical advice):**
+
+1. **Check what you are about to publish.** Drop the file into <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a> before it goes out. It is cheapest to fix then.
+2. **Start with the files people have to use:** applications, budget templates, instructions, and notices with a deadline.
+3. **Work through the rest in order.** See [How do we prioritize accessibility work with limited resources and a ticking clock?](#state-agency-applicability-how-do-we-prioritize-accessibility-work-with-limited-resources-and-a-ticking-clock)
+
+**Bottom line:** Silence is not a test result. The only way to know whether a file works for people with disabilities is to check it, and when it has been checked and it fails, the lack of complaints doesn't change that.
+
+**See also:** [Someone told me my file failed an accessibility check. Do I have to do anything about it?](#quick-start-read-this-first-someone-told-me-my-file-failed-an-accessibility-check-do-i-have-to-do-anything-about-it) | [Who's going to notice if we're not compliant by April 26, 2027?](#common-concerns-who-s-going-to-notice-if-we-re-not-compliant-by-april-26-2027)
+
+### Someone told me my file failed an accessibility check. Do I have to do anything about it?
+
+{new:2026-12-07}
+
+**Quick answer:** Yes, if the file is posted on a website or sent to people the agency serves, and most of all if people need it to apply for or take part in something. A failing report is not a judgment of you or your work. It is a list of specific things in the file that will stop some people from using it, and most of them can be fixed in the program the file was made in.
+
+**It can feel like someone else's concern landing on your desk.** That is understandable. Most files were made the way files have always been made here, and no one was taught to do it differently. The report is not about blame. It is about the next person who opens the file.
+
+**What the report is telling you.** Take a budget spreadsheet that grant applicants have to fill in. It looks fine on screen. A file checker gives it a failing grade. The usual reasons:
+
+| What the report says | What it means for a person using a screen reader |
+| --- | --- |
+| No header row is defined | They hear "45,000" with nothing to say which line or which year it belongs to |
+| Cells are merged | The screen reader loses track of which row and column it is in |
+| Sheets are named "Sheet1", "Sheet2" | They can't tell which tab holds the budget and which holds the instructions |
+| Color alone marks the required cells | They can't tell which cells they have to fill in |
+
+To that applicant the file is a grid of numbers with no labels. They can't complete a budget they can't read, so they can't apply without someone's help. That is the problem the grade is pointing at.
+
+**Why a spreadsheet counts.** The federal web rule names "spreadsheet file formats" among the documents it covers (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-A/section-35.104" target="_blank" rel="noopener noreferrer">28 CFR § 35.104</a>, "conventional electronic documents"). Its exception for older documents does not cover files "currently used to apply for, gain access to, or participate in the public entity's services, programs, or activities" (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.201" target="_blank" rel="noopener noreferrer">28 CFR § 35.201(b)</a>). A budget template that an applicant has to complete is one of those files. See [Do fillable forms and grant applications need to be accessible?](#content-accessibility-documents-pdfs-presentations-do-fillable-forms-and-grant-applications-need-to-be-accessible)
+
+If the file is emailed and not posted, the effective-communication duty still applies to it (<a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-E/section-35.160" target="_blank" rel="noopener noreferrer">28 CFR § 35.160</a>). If it is used only inside the agency, see [Does ADA Title II apply to internal documents?](#compliance-requirements-iitaa-and-ada-title-ii-does-ada-title-ii-apply-to-internal-documents)
+
+**Why it comes to you.** The person who made the file is the one who can fix it properly. The structure lives in the original, and only the author knows what each column and row means. IT can check a file and show you how to fix it. IT can't decide what your headers should say. See [Why does accessibility compliance require everyone's participation?](#common-concerns-why-does-accessibility-compliance-require-everyone-s-participation)
+
+**What to do (practical advice):**
+
+1. **Read the report.** It lists the problems, the most serious first.
+2. **Fix them in the original file.** For a spreadsheet, see [How do I make Excel spreadsheets accessible?](#content-accessibility-documents-pdfs-presentations-how-do-i-make-excel-spreadsheets-accessible)
+3. **Check it again** at <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">audit.icjia.app</a> to confirm the problems are gone.
+4. **Replace the published copy,** so the fixed file is the one people get.
+5. **Ask for help if you are stuck.** At ICJIA, contact the IT department.
+
+If no one needs the file any more, taking it down may be the better answer. See [What do I do with an old PDF: fix it, remove it, archive it, or leave it?](#content-accessibility-documents-pdfs-presentations-what-do-i-do-with-an-old-pdf-fix-it-remove-it-archive-it-or-leave-it) The same choices apply to any file.
+
+**What the grade does and doesn't mean.** It is a tool's reading of the file. A clean result doesn't prove a file is compliant, because a person still has to judge things like whether the alt text makes sense. A failing item is more concrete: it names something you can open the file and see for yourself. If you think an item is wrong, say so. Tools make mistakes, and ICJIA's IDS Unit wants to hear about them.
+
+**If you do nothing,** the file stays as it is, and the next person who can't use it either goes without or asks the agency to provide it another way, which the agency then has to do promptly (see [Someone asked for a document in an accessible format. What do we do?](#compliance-requirements-iitaa-and-ada-title-ii-someone-asked-for-a-document-in-an-accessible-format-what-do-we-do)). No complaint so far does not mean the file works: see [We've never had a complaint or an audit finding about accessibility. Why spend time on it now?](#quick-start-read-this-first-we-ve-never-had-a-complaint-or-an-audit-finding-about-accessibility-why-spend-time-on-it-now)
 
 ---
 
@@ -2098,7 +2190,7 @@ If a person with a disability cannot use your PDF, form, or page today, § 35.16
 
 **And separately: the IITAA applies now.** The state-law requirement has applied for years — WCAG 2.1 Level AA under IITAA 2.1 since June 24, 2024 for anything built, bought, or substantially changed, and WCAG 2.0 Level AA under IITAA 2.0 from January 18, 2018 — see [How is the IITAA enforced?](#compliance-requirements-iitaa-and-ada-title-ii-how-is-the-iitaa-enforced)
 
-**See also:** [Who's going to notice if we're not compliant by April 26, 2027?](#common-concerns-who-s-going-to-notice-if-we-re-not-compliant-by-april-26-2027) | [When must we comply with the ADA Title II rule?](#compliance-requirements-iitaa-and-ada-title-ii-when-must-we-comply-with-the-ada-title-ii-rule)
+**See also:** [We've never had a complaint or an audit finding about accessibility. Why spend time on it now?](#quick-start-read-this-first-we-ve-never-had-a-complaint-or-an-audit-finding-about-accessibility-why-spend-time-on-it-now) | [Who's going to notice if we're not compliant by April 26, 2027?](#common-concerns-who-s-going-to-notice-if-we-re-not-compliant-by-april-26-2027) | [When must we comply with the ADA Title II rule?](#compliance-requirements-iitaa-and-ada-title-ii-when-must-we-comply-with-the-ada-title-ii-rule)
 
 **References:**
 
@@ -5383,6 +5475,7 @@ Here are plain-language definitions of common accessibility terms used throughou
 - [What are the most common accessibility mistakes and issues to avoid?](#common-concerns-what-are-the-most-common-accessibility-mistakes-and-issues-to-avoid)
 - [What WCAG requirements are commonly overlooked?](#website-accessibility-what-wcag-requirements-are-commonly-overlooked)
 - [Why should I trust this FAQ if it wasn't created by agency leadership or official accessibility experts?](#understanding-accessibility-why-should-i-trust-this-faq-if-it-wasn-t-created-by-agency-leadership-or-official-accessibility-experts)
+- [We've never had a complaint or an audit finding about accessibility. Why spend time on it now?](#quick-start-read-this-first-we-ve-never-had-a-complaint-or-an-audit-finding-about-accessibility-why-spend-time-on-it-now)
 - [I'm already busy. Why should accessibility be a priority when I have other responsibilities?](#understanding-accessibility-i-m-already-busy-why-should-accessibility-be-a-priority-when-i-have-other-responsibilities)
 - [How does digital accessibility and compliance fit into an agency's DEIA mission?](#understanding-accessibility-how-does-digital-accessibility-and-compliance-fit-into-an-agency-s-deia-mission)
 - [Why does accessibility compliance require everyone's participation?](#common-concerns-why-does-accessibility-compliance-require-everyone-s-participation)
@@ -5460,6 +5553,7 @@ Here are plain-language definitions of common accessibility terms used throughou
 
 ### Documents (Word, PDF, Excel, PowerPoint)
 
+- [Someone told me my file failed an accessibility check. Do I have to do anything about it?](#quick-start-read-this-first-someone-told-me-my-file-failed-an-accessibility-check-do-i-have-to-do-anything-about-it)
 - [Do all documents need to be accessible?](#content-accessibility-documents-pdfs-presentations-do-all-documents-need-to-be-accessible)
 - [My documents look fine — why do they need to be "accessible"?](#content-accessibility-documents-pdfs-presentations-my-documents-look-fine-why-do-they-need-to-be-accessible)
 - [How do I make a Word document accessible?](#content-accessibility-documents-pdfs-presentations-how-do-i-make-a-word-document-accessible)
@@ -5533,4 +5627,4 @@ Here are plain-language definitions of common accessibility terms used throughou
 
 ---
 
-_Last updated: December 5, 2026 · Last reviewed: December 5, 2026_
+_Last updated: December 7, 2026 · Last reviewed: December 5, 2026_
