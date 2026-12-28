@@ -6,6 +6,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.11.1] - 2026-12-28
+
+### Fixed
+
+- **The search box shows when it has the keyboard focus.** The site's focus ring is now drawn around the box. Before, only the blinking cursor changed.
+
+---
+
 ## [1.11.0] - 2026-12-08
 
 ### Added — screenshots of the file checker in two answers
