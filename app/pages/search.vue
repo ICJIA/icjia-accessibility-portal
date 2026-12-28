@@ -568,6 +568,12 @@ function handleEnterKey() {
   color: var(--pk-heading);
 }
 
+/* The site's focus ring, drawn around the whole box: Vuetify removes it from the input itself. */
+.search-input :deep(.v-field:focus-within) {
+  outline: 3px solid var(--pk-link);
+  outline-offset: 2px;
+}
+
 .search-input :deep(.v-field-label) {
   color: var(--pk-text-2);
   opacity: 1;
