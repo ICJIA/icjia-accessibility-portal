@@ -28,33 +28,22 @@
         role="img"
         :aria-label="countdownAriaLabel"
       >
-        <div v-if="!countdownInitialized" class="countdown-loader">
-          <v-progress-circular
-            indeterminate
-            color="white"
-            :size="compact ? 32 : 48"
-            :width="compact ? 3 : 4"
-            aria-label="Loading countdown timer"
-          />
+        <div class="countdown-item">
+          <div class="countdown-value">{{ shown(countdown.days, 3) }}</div>
+          <div class="countdown-label">Days</div>
         </div>
-        <template v-else>
-          <div class="countdown-item">
-            <div class="countdown-value">{{ countdown.days }}</div>
-            <div class="countdown-label">Days</div>
-          </div>
-          <div class="countdown-item">
-            <div class="countdown-value">{{ countdown.hours }}</div>
-            <div class="countdown-label">Hours</div>
-          </div>
-          <div class="countdown-item">
-            <div class="countdown-value">{{ countdown.minutes }}</div>
-            <div class="countdown-label">Minutes</div>
-          </div>
-          <div class="countdown-item">
-            <div class="countdown-value">{{ countdown.seconds }}</div>
-            <div class="countdown-label">Seconds</div>
-          </div>
-        </template>
+        <div class="countdown-item">
+          <div class="countdown-value">{{ shown(countdown.hours, 2) }}</div>
+          <div class="countdown-label">Hours</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value">{{ shown(countdown.minutes, 2) }}</div>
+          <div class="countdown-label">Minutes</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value">{{ shown(countdown.seconds, 2) }}</div>
+          <div class="countdown-label">Seconds</div>
+        </div>
       </div>
     </div>
     <WhatsNewBanner :compact="compact" />
@@ -96,6 +85,17 @@ const countdown = ref({
 
 /** @type {import('vue').Ref<boolean>} Whether countdown has been initialized */
 const countdownInitialized = ref(false);
+
+/**
+ * A number, or blanks as wide as its digits until the browser has worked it
+ * out. The prerendered page then has the same height as the finished one, so
+ * nothing below the band moves (it used to drop 306px on a phone).
+ * @param {number} value - The number to show
+ * @param {number} digits - How many digits to leave room for
+ * @returns {string} The number, or that many figure spaces
+ */
+const shown = (value: number, digits: number): string =>
+  countdownInitialized.value ? String(value) : "\u2007".repeat(digits);
 
 /**
  * Computed aria-label for screen readers
@@ -215,13 +215,6 @@ onUnmounted(() => {
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 8px 24px;
-  min-height: 72px;
-}
-
-.countdown-loader {
-  display: flex;
-  align-items: center;
-  min-width: 200px;
   min-height: 72px;
 }
 

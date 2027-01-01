@@ -288,10 +288,7 @@
         </ol>
         <p class="trust-lead">
           Found a mistake, or think an answer goes further than its source?
-          Email
-          <a href="mailto:christopher.schweda@illinois.gov"
-            >christopher.schweda@illinois.gov</a
-          >. For an official interpretation, ask Illinois DoIT at
+          ICJIA staff can file a Freshservice ticket. For an official interpretation, ask Illinois DoIT at
           <a href="mailto:DoIT.Accessibility@Illinois.gov"
             >DoIT.Accessibility@Illinois.gov</a
           >.

@@ -6,6 +6,48 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.12.0] - 2027-01-01
+
+A full review of the questions and answers, the interface, and security, and a new search.
+
+### Changed — search takes ordinary questions
+
+- **"How do I fix my pdf" and "what happens if we miss the deadline" now find answers.** The old search (Fuse.js) compared the whole query with the text as one phrase; of 16 test queries, 6 ordinary ones found nothing. The new one (MiniSearch, MIT, no dependencies, 6 KB compressed instead of 10) matches the words: small words are ignored, word endings and common other spellings match, and typos are tried only when nothing closer is found. It still runs entirely in the browser.
+- The logic is in `app/utils/faqSearch.ts`; `search.config.json` now holds only what the page shows. `test/unit/faqSearch.test.ts` runs real questions against the real FAQ (it replaces `test/nuxt/search.test.ts`, which tested the library).
+
+### Changed — 59 answers corrected or made clearer
+
+Every question and the links page were read against the official sources, and every quotation from the rules was compared with the published text. "Last reviewed" and "Last updated" are January 1, 2027. The main corrections:
+
+- **The exceptions for older documents and archived pages are in the federal rule only.** The IITAA 2.1 Standards have no matching exception; the answers that said "leave it" now say so.
+- **"It can't be altered" is not an exception by itself.** A signed order needs one of the five in 28 CFR § 35.201.
+- **The "minimal impact" provision (§ 35.205)** is narrower than described: the experience has to be substantially equivalent, and the agency has to prove it for each failure.
+- **Undue burden:** the IITAA has its own provision (E202.6), now described beside the federal one.
+- **Grantees:** § 35.130(b)(1)(v) on "significant assistance" added.
+- **The file checker (audit.icjia.app) no longer repairs PDFs** and takes up to 25 files; the tool answers and its privacy text are corrected. Three of the four screenshots are recaptured.
+- **"Could the IITAA standards change in 2026?" is now "Could the IITAA standards change?"** The review year has ended with no change announced. Old links to the question still open it (`app/utils/renamedQuestions.ts`).
+- **VPATs:** the 508 edition covers only WCAG 2.0; ask for the WCAG or INT edition.
+- Legal dates and the status of *NFB v. DOJ* checked again as of January 1, 2027. The federal dates have not changed.
+- **Contact details:** ICJIA staff are told to file a Freshservice ticket for everything about accessibility, questions included; ICJIA email addresses are removed from the pages, the downloads, and `security.txt` (which now points to the repository's issues); and the complaint answer says to ask ICJIA's legal office which form to use.
+- **Links page:** new "Illinois Requirements (IITAA)" section, the rule as it reads today (eCFR), and the ICJIA file checker.
+
+### Fixed
+
+- **Pages built in one year and read in the next** logged a hydration error on every page, because the footer's year and the "New"/"Updated" chips were worked out from two different clocks. Both now start from the build's time and move to the reader's once the page is ready (`useRenderClock`).
+- **Pages no longer jump as they load.** Layout shift on `/faqs` at phone width went from 0.43 to 0, and `/links` is fixed the same way: the space under the top bar is reserved in the prerendered page, the countdown band is prerendered at full height, and the font is preloaded.
+- **Code samples in four answers can be scrolled with the keyboard.** Each is a named region, as tables already were.
+- **The "Good" label on search results** had white text on light blue (2.5:1); it is now dark text.
+- **The "(opens in a new tab)" note** is now added only once the page is ready. Adding it earlier could cause a hydration error of its own.
+- **Phone menu:** the list of pages is a named navigation landmark with valid structure.
+- **Current page marking** works on addresses that end in a slash.
+- **Documentation pages** (`/docs/`): labels match the visible text, contrast fixed in the accessibility and test reports, nothing wider than a phone's screen except tables, which scroll in their own box, and the test report no longer prints local folder names.
+
+### Security
+
+- Security review recorded in the README. Dependency advisories by path: critical 4 → 0, high 161 → 1, moderate 88 → 10, low 34 → 2. The rest are in build and test tools with no fix short of a major version in the parent package.
+- Removed two unused developer packages that brought in most of them: `netlify-cli` and `@axe-core/cli`. To deploy by hand, use `npx netlify-cli deploy`.
+- Updated `puppeteer` to 26; pinned `tar`, `ws`, and `vite` to patched versions; added `jszip`, which a test used without declaring.
+
 ## [1.11.1] - 2026-12-28
 
 ### Fixed

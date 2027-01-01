@@ -227,6 +227,11 @@
       font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
       font-size: 0.9em;
       color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
     }
 
     pre {
@@ -513,6 +518,7 @@
 </ul>
 <h3 id="tech-stack-rationale">Tech Stack Rationale</h3>
 
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table 1">
 <table>
 <thead><tr>
 <th>Technology</th>
@@ -553,6 +559,7 @@
 </tr>
 </tbody>
 </table>
+</div>
 <hr>
 
 <h2 id="architecture-decisions">Architecture Decisions</h2>
@@ -678,7 +685,7 @@ nitro: {
 │   │   ├── faqs.vue            # Dedicated FAQs page
 │   │   ├── faqs-print.vue      # Printer-friendly FAQs
 │   │   ├── links.vue           # Resources page
-│   │   ├── search.vue          # Fuzzy search page (Fuse.js)
+│   │   ├── search.vue          # Search page (MiniSearch)
 │   │   └── whats-new.vue       # What&#039;s New archive (every entry, newest first)
 │   ├── plugins/                # Nuxt plugins
 │   │   ├── content-links.client.ts
@@ -750,7 +757,7 @@ nitro: {
 ├── regenerate-faq-links.mjs     # Regenerate internal FAQ links with 150-char slugs
 ├── nuxt.config.ts              # Nuxt configuration
 ├── content.config.ts           # Nuxt Content configuration
-├── search.config.json          # Fuse.js search configuration
+├── search.config.json          # Search page display settings
 ├── typedoc.json                # TypeDoc/JSDoc configuration
 ├── tsconfig.typedoc.json       # TypeScript config for TypeDoc (separate from Nuxt)
 ├── vitest.config.ts            # Vitest test configuration
@@ -1112,7 +1119,7 @@ node regenerate-faq-links.mjs</code></pre>
 
 <p><strong>File</strong>: <a href="https://github.com/ICJIA/icjia-accessibility-portal/blob/main/app/components/CountdownTimer.vue" target="_blank" rel="noopener noreferrer"><code>app/components/CountdownTimer.vue</code></a></p>
 
-<pre tabindex="0"><code class="language-vue">&lt;div role=&quot;status&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;false&quot;&gt;
+<pre tabindex="0"><code class="language-vue">&lt;div role=&quot;img&quot; aria-label=&quot;141 days until the April 26, 2027 WCAG 2.1 AA compliance deadline&quot;&gt;
   &lt;span class=&quot;sr-only&quot;&gt;{{ countdownAriaLabel }}&lt;/span&gt;
 &lt;/div&gt;</code></pre>
 
@@ -1357,21 +1364,6 @@ writeFileSync(&quot;public/sitemap.xml&quot;, xml);</code></pre>
 [[headers]]
   for = &quot;/_nuxt/*&quot;
   [headers.values]
-    Cache-Control = &quot;public, max-age=31536000, immutable&quot;
-
-[[headers]]
-  for = &quot;/*.js&quot;
-  [headers.values]
-    Cache-Control = &quot;public, max-age=31536000, immutable&quot;
-
-[[headers]]
-  for = &quot;/*.css&quot;
-  [headers.values]
-    Cache-Control = &quot;public, max-age=31536000, immutable&quot;
-
-[[headers]]
-  for = &quot;/*.woff2&quot;
-  [headers.values]
     Cache-Control = &quot;public, max-age=31536000, immutable&quot;</code></pre>
 
 <h4 id="node-version-management">Node Version Management</h4>
@@ -1534,7 +1526,7 @@ writeFileSync(&quot;public/sitemap.xml&quot;, xml);</code></pre>
 <p><strong>Strategy</strong>: Aggressive caching for static assets, no cache for HTML</p>
 
 <ul>
-<li><strong>Static assets</strong> (<code>/_nuxt/<em></code>, <code></em>.js</code>, <code><em>.css</code>, <code></em>.woff2</code>): Cache for 1 year (immutable)</li>
+<li><strong>Static assets</strong> (<code>/_nuxt/*</code> only): Cache for 1 year (immutable)</li>
 <li><strong>HTML files</strong>: No cache headers (default), so updates are immediate</li>
 <li><strong>Images</strong>: Consider adding cache headers if you have many images</li>
 </ul>
@@ -2372,6 +2364,7 @@ nitro: import.meta.dev
 
 <p><strong>Formats Provided</strong>:</p>
 
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table 2">
 <table>
 <thead><tr>
 <th>Format</th>
@@ -2400,6 +2393,7 @@ nitro: import.meta.dev
 </tr>
 </tbody>
 </table>
+</div>
 <p><strong>Implementation</strong>:</p>
 
 <ul>
@@ -2465,6 +2459,7 @@ const isMobile = computed(() =&gt; smAndDown.value);</code></pre>
 
 <p><strong>Responsive Breakpoints</strong>:</p>
 
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table 3">
 <table>
 <thead><tr>
 <th>Breakpoint</th>
@@ -2497,6 +2492,7 @@ const isMobile = computed(() =&gt; smAndDown.value);</code></pre>
 </tr>
 </tbody>
 </table>
+</div>
 <p><strong>Accessibility Considerations</strong>:</p>
 
 <ul>
@@ -3043,151 +3039,69 @@ const TEST_DESCRIPTIONS = {
 
 <h3 id="overview">Overview</h3>
 
-<p>The portal includes a powerful fuzzy search feature powered by <strong>Fuse.js</strong> that allows users to instantly search across all FAQs with relevance-based ranking.</p>
+<p>People search the FAQ the way they would ask a person: "how do I fix my pdf", "what happens if we miss the deadline". The search runs in the browser with <strong>MiniSearch</strong> (MIT, no dependencies, about 6 KB compressed), so nothing anyone types leaves the page.</p>
+
+<p>Until v1.11.1 the search used Fuse.js, which compares the whole query with the text as one fuzzy phrase. Real questions often found nothing. MiniSearch indexes the words, so the order and the small words don't matter.</p>
 
 <p><strong>Route</strong>: <code>/search</code> - <a href="https://github.com/ICJIA/icjia-accessibility-portal/blob/main/app/pages/search.vue" target="_blank" rel="noopener noreferrer"><code>app/pages/search.vue</code></a></p>
 
-<h3 id="search-configuration">Search Configuration</h3>
+<p><strong>Search logic</strong>: <a href="https://github.com/ICJIA/icjia-accessibility-portal/blob/main/app/utils/faqSearch.ts" target="_blank" rel="noopener noreferrer"><code>app/utils/faqSearch.ts</code></a></p>
 
-<p>All search parameters are externalized to a JSON configuration file for easy tuning without code changes.</p>
+<h3 id="how-a-query-is-matched">How a Query Is Matched</h3>
 
-<p><strong>File</strong>: <a href="https://github.com/ICJIA/icjia-accessibility-portal/blob/main/search.config.json" target="_blank" rel="noopener noreferrer"><code>search.config.json</code></a></p>
+<p><code>createFaqSearch(items)</code> builds the index once and returns a function: query in, ranked <code>{ item, relevance }[]</code> out.</p>
 
-<pre tabindex="0"><code class="language-json">{
-  &quot;keys&quot;: [
-    { &quot;name&quot;: &quot;question&quot;, &quot;weight&quot;: 0.7 },
-    { &quot;name&quot;: &quot;answer&quot;, &quot;weight&quot;: 0.3 }
-  ],
-  &quot;includeScore&quot;: true,
-  &quot;includeMatches&quot;: true,
-  &quot;threshold&quot;: 0.25,
-  &quot;distance&quot;: 100,
-  &quot;minMatchCharLength&quot;: 3,
-  &quot;ignoreLocation&quot;: true,
-  &quot;shouldSort&quot;: true,
-  &quot;relevanceLabels&quot;: {
-    &quot;excellent&quot;: { &quot;maxScore&quot;: 0.05, &quot;color&quot;: &quot;success&quot; },
-    &quot;good&quot;: { &quot;maxScore&quot;: 0.15, &quot;color&quot;: &quot;info&quot; },
-    &quot;fair&quot;: { &quot;maxScore&quot;: 0.25, &quot;color&quot;: &quot;warning&quot; },
-    &quot;partial&quot;: { &quot;maxScore&quot;: 1.0, &quot;color&quot;: &quot;grey&quot; }
-  },
-  &quot;display&quot;: {
-    &quot;minSearchLength&quot;: 2,
-    &quot;answerPreviewLength&quot;: 200,
-    &quot;contextBefore&quot;: 50,
-    &quot;contextAfter&quot;: 100
-  }
-}</code></pre>
-
-<h3 id="key-configuration-options">Key Configuration Options</h3>
-
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table 4">
 <table>
 <thead><tr>
-<th>Option</th>
-<th>Value</th>
-<th>Description</th>
+<th>Step</th>
+<th>What it does</th>
 </tr></thead>
 <tbody>
 <tr>
-<td><code>threshold</code></td>
-<td>0.25</td>
-<td>Controls fuzzy matching strictness (0 = exact, 1 = match anything)</td>
+<td>Small words dropped</td>
+<td>"how", "do", "I", "the" and the like are ignored</td>
 </tr>
 <tr>
-<td><code>keys.weight</code></td>
-<td>question: 0.7, answer: 0.3</td>
-<td>Prioritizes matches in questions over answers</td>
+<td>Same-meaning words</td>
+<td>"colour" finds "color", "docx" finds "word", "xlsx" finds "excel"</td>
 </tr>
 <tr>
-<td><code>shouldSort</code></td>
-<td>true</td>
-<td>Ensures results are ranked by relevance (best first)</td>
+<td>Word endings</td>
+<td>"captions", "captioned", and "captioning" match each other</td>
 </tr>
 <tr>
-<td><code>ignoreLocation</code></td>
-<td>true</td>
-<td>Matches can be anywhere in the text</td>
+<td>Word beginnings</td>
+<td>"remed" finds "remediation" (three letters or more)</td>
 </tr>
 <tr>
-<td><code>includeScore</code></td>
-<td>true</td>
-<td>Includes score for relevance labeling</td>
+<td>Typos</td>
+<td>Tried only when nothing closer matches: two letters off in longer words, one in short ones</td>
 </tr>
 <tr>
-<td><code>includeMatches</code></td>
-<td>true</td>
-<td>Includes match positions for highlighting</td>
+<td>Abbreviations</td>
+<td>A one- or two-letter query matches capitals only, so "AA" doesn't match every "a"</td>
+</tr>
+<tr>
+<td>All words first</td>
+<td>Entries with every word come first. If fewer than three have them all, entries with at least half the words are added</td>
 </tr>
 </tbody>
 </table>
-<h3 id="relevance-ranking">Relevance Ranking</h3>
+</div>
+<p><code>findHighlights(text, query)</code> returns the <code><a href="https://github.com/ICJIA/icjia-accessibility-portal/blob/main/search.config.json" target="_blank" rel="noopener noreferrer">start, end)</code> positions to mark. The search page and <code>FaqAccordion.vue</code> both use it, so an opened answer shows the same marks as the search result.</p>
 
-<p>Results are sorted by Fuse.js score in <strong>ascending order</strong> (lower score = better match):</p>
+<p>To add a word people use for something the FAQ calls by another name, add it to the synonyms in <code>faqSearch.ts</code>, and add the query to <code>test/unit/faqSearch.test.ts</code>.</p>
 
-<table>
-<thead><tr>
-<th>Label</th>
-<th>Score Range</th>
-<th>Color</th>
-<th>Description</th>
-</tr></thead>
-<tbody>
-<tr>
-<td><strong>Excellent</strong></td>
-<td>< 0.05</td>
-<td>Green (success)</td>
-<td>Near-perfect match</td>
-</tr>
-<tr>
-<td><strong>Good</strong></td>
-<td>< 0.15</td>
-<td>Blue (info)</td>
-<td>Strong match</td>
-</tr>
-<tr>
-<td><strong>Fair</strong></td>
-<td>< 0.25</td>
-<td>Orange (warning)</td>
-<td>Moderate match</td>
-</tr>
-<tr>
-<td><strong>Partial</strong></td>
-<td>≥ 0.25</td>
-<td>Grey</td>
-<td>Weak/fuzzy match</td>
-</tr>
-</tbody>
-</table>
-<h3 id="search-features">Search Features</h3>
+<h3 id="display-settings">Display Settings</h3>
 
-<p><strong>Implemented Features</strong>:</p>
+<p>[<code>search.config.json</code></a> holds only what the page shows: the relevance labels (Excellent, Good, Fair, Partial) with their colors, the shortest query, and the length of the answer preview.</p>
 
-<ul>
-<li><strong>Fuzzy Matching</strong> - Handles typos and partial matches</li>
-<li><strong>Weighted Search</strong> - Question matches rank higher than answer matches</li>
-<li><strong>Match Highlighting</strong> - Matched text is highlighted in results</li>
-<li><strong>Relevance Badges</strong> - Visual indicator of match quality</li>
-<li><strong>Result Numbering</strong> - Shows position in ranked results</li>
-<li><strong>Section Badges</strong> - Shows which FAQ section the result belongs to</li>
-<li><strong>"New" Badges</strong> - Indicates recently added questions</li>
-<li><strong>Answer Preview</strong> - Shows context around matches in answers</li>
-<li><strong>Click to Open</strong> - Opens FAQ in new tab with scroll-to and highlight</li>
-</ul>
 <h3 id="search-testing">Search Testing</h3>
 
-<p>Comprehensive tests ensure search functionality works correctly:</p>
-
-<p><strong>Unit Tests</strong>: <a href="https://github.com/ICJIA/icjia-accessibility-portal/blob/main/test/unit/searchConfig.test.ts" target="_blank" rel="noopener noreferrer"><code>test/unit/searchConfig.test.ts</code></a></p>
 <ul>
-<li>Validates configuration structure</li>
-<li>Ensures proper threshold ranges</li>
-<li>Verifies key weights and relevance labels</li>
-</ul>
-<p><strong>Nuxt Tests</strong>: <a href="https://github.com/ICJIA/icjia-accessibility-portal/blob/main/test/nuxt/search.test.ts" target="_blank" rel="noopener noreferrer"><code>test/nuxt/search.test.ts</code></a></p>
-<ul>
-<li>Tests Fuse.js behavior with realistic FAQ data</li>
-<li>Verifies ranking order (best matches first)</li>
-<li>Tests fuzzy matching, highlighting, and edge cases</li>
+<li><a href="https://github.com/ICJIA/icjia-accessibility-portal/blob/main/test/unit/faqSearch.test.ts" target="_blank" rel="noopener noreferrer"><code>test/unit/faqSearch.test.ts</code></a> runs real questions against the real <code>content/faqs.md</code> and checks that the right answer is near the top</li>
+<li><a href="https://github.com/ICJIA/icjia-accessibility-portal/blob/main/test/unit/searchConfig.test.ts" target="_blank" rel="noopener noreferrer"><code>test/unit/searchConfig.test.ts</code></a> checks the display settings</li>
 </ul>
 <h3 id="accessibility-considerations">Accessibility Considerations</h3>
 
@@ -3248,6 +3162,7 @@ yarn generate</code></pre>
 
 <h3 id="documentation-coverage">Documentation Coverage</h3>
 
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table 5">
 <table>
 <thead><tr>
 <th>Category</th>
@@ -3257,8 +3172,8 @@ yarn generate</code></pre>
 <tbody>
 <tr>
 <td><strong>Composables</strong></td>
-<td>6</td>
-<td><code>useDeadlineCountdown</code>, <code>useFaqCollapse</code>, <code>usePrintLinks</code>, <code>useSeo</code>, <code>useSlugify</code>, <code>useStructuredData</code></td>
+<td>8</td>
+<td><code>useCurrentPath</code>, <code>useDeadlineCountdown</code>, <code>useFaqCollapse</code>, <code>usePrintLinks</code>, <code>useRenderClock</code>, <code>useSeo</code>, <code>useSlugify</code>, <code>useStructuredData</code></td>
 </tr>
 <tr>
 <td><strong>Utilities</strong></td>
@@ -3287,6 +3202,7 @@ yarn generate</code></pre>
 </tr>
 </tbody>
 </table>
+</div>
 <h3 id="output-location">Output Location</h3>
 
 <ul>

@@ -172,6 +172,7 @@ definePageMeta({
 import { computed } from "vue";
 import { useSeo } from "../composables/useSeo";
 import { usePrintLinks } from "../composables/usePrintLinks";
+import { useCurrentYear, useRenderClock } from "../composables/useRenderClock";
 import {
   wrapTablesForResponsiveScroll,
   filterNewComments,
@@ -188,6 +189,9 @@ import type { FaqBadgeKind } from "../utils/faqTransform";
 const { data: page } = await useAsyncData("faqs-print", () => {
   return queryCollection("faqs").first();
 });
+
+/** The New/Updated chips depend on today's date (see useRenderClock) */
+const renderClock = useRenderClock();
 
 /** @typedef {any} MiniMarkNode */
 type MiniMarkNode = any;
@@ -302,7 +306,7 @@ const faqSections = computed(() => {
           // Check for a {new:}/{updated:} tag within the badge window
           const taggedInfo = extractTaggedInfo(answerNodes);
           const showBadge = taggedInfo
-            ? isWithinNewWindow(taggedInfo.date)
+            ? isWithinNewWindow(taggedInfo.date, renderClock.value)
             : false;
           const filteredAnswer = filterNewComments(answerNodes);
           const responsiveAnswer = wrapTablesForResponsiveScroll(
@@ -382,7 +386,7 @@ const introContent = computed(() => {
 });
 
 // Current year for copyright
-const currentYear = new Date().getFullYear();
+const currentYear = useCurrentYear();
 
 // Format ISO date string (YYYY-MM-DD) to long format without timezone issues
 function formatIsoDateLong(dateStr: string): string {

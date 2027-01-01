@@ -138,6 +138,7 @@ import type { FaqBadgeKind } from "../utils/faqTransform";
 import { useDeadlineCountdown } from "../composables/useDeadlineCountdown";
 import { useFAQStructuredData } from "../composables/useStructuredData";
 import { slugify } from "../composables/useSlugify";
+import { useRenderClock } from "../composables/useRenderClock";
 
 const props = withDefaults(
   defineProps<{
@@ -162,6 +163,9 @@ const props = withDefaults(
 const { data: page } = await useAsyncData("faqs", () => {
   return queryCollection("faqs").first();
 });
+
+// The New/Updated chips depend on today's date (see useRenderClock)
+const renderClock = useRenderClock();
 
 // Deadline values used to keep in-content deadline phrasing current
 const { daysRemaining, deadlinePassed, daysRemainingText } =
@@ -392,7 +396,7 @@ const faqSections = computed(() => {
               wrapSeeAlsoLinks(filterNewComments(answerNodes)),
               questionText
             ).map(replaceDeadlineText),
-            isNew: taggedInfo ? isWithinNewWindow(taggedInfo.date) : false,
+            isNew: taggedInfo ? isWithinNewWindow(taggedInfo.date, renderClock.value) : false,
             newDate: taggedInfo?.date,
             badgeKind: taggedInfo?.kind,
           });

@@ -25,6 +25,11 @@ export interface ReviewEntry {
 /** Every full review, newest first. */
 export const REVIEW_HISTORY: ReviewEntry[] = [
   {
+    date: "2027-01-01",
+    summary:
+      "Every question, and the links page, read in six parts against the official sources, and every quotation from the rules compared with the published text. Changes to 59 answers. The main ones: the exceptions for older files are in the federal rule only, and Illinois's own standards have no matching exception; a signed or unalterable document is not an exception by itself; the \"minimal impact\" defense is narrower than we had described it; and ICJIA's file checker no longer repairs PDFs, so the answers that said it did are corrected. Every legal date and case status was checked again. Nothing has changed in the federal dates, and Illinois has announced no change to its standards.",
+  },
+  {
     date: "2026-12-05",
     summary:
       "A hostile review in two rounds. The goal was to find fault, not to confirm. First, ten review passes: five read every answer against the official sources, one re-checked every date and legal status, two read as critics looking for anything embarrassing, and two checked the site's code and this page's own claims. Then six more passes were set on the first round's fixes, on every page in a browser, and on the downloads. Changes to 78 answers: overstatements cut back to what the rules say, two partial quotes completed, two court filings added, and the FAQ made to follow its own advice on link text, emoji, and headings. The second round found mistakes in the first round's own fixes, and those are corrected too. This page's numbers were wrong and are fixed: 94 questions, not 120, and links to another agency's Section 504 rule are no longer counted as official sources.",

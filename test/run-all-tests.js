@@ -98,39 +98,6 @@ const TEST_DESCRIPTIONS = {
   "should handle empty items array": "Verifies the component gracefully handles an empty items array without throwing errors or rendering broken UI. This is important for sections that may temporarily have no FAQ content or when content is still loading.",
   "should use sectionId when provided": "Confirms that when a sectionId prop is provided, it's incorporated into the generated question IDs as a prefix. This creates unique anchors even when identical question text appears in different sections (e.g., 'executive-summary-q1' vs 'compliance-q1').",
   
-  // Search Functionality
-  "should return results for exact match in question": "Verifies that searching for exact question text (e.g., 'What is WCAG?') returns the matching FAQ item. The Fuse.js search engine is configured to search the 'question' field with high weight, so exact matches should appear with the best relevance scores.",
-  "should return results for partial match": "Confirms that partial word searches (e.g., 'access' matching 'accessibility') return relevant FAQ items. Fuse.js tokenizes search terms and matches against word fragments, enabling users to find content without typing complete phrases.",
-  "should return empty array for no matches": "Verifies that search queries with no matching content (e.g., 'xyz123nonexistent') return an empty array rather than null or throwing an error. This ensures the UI can safely display 'No results found' messaging.",
-  "should search in both question and answer fields": "Confirms the Fuse.js configuration includes both 'question' and 'answer' keys in its search index. This allows users to find FAQs based on answer content even when the question phrasing doesn't match their search terms.",
-  "should return results sorted by score ascending": "Verifies results are ordered by Fuse.js score from lowest to highest (0 = perfect match, 1 = no match). This ensures the most relevant results appear first in the search results list for better user experience.",
-  "should rank exact question match highest": "Confirms that an exact match in the question field (weight: 2.0) receives a lower (better) score than partial matches. This prioritizes FAQs where the user's search directly matches what they're looking for.",
-  "should rank question matches higher than answer-only matches": "Verifies the search weighting system where question matches (weight: 2.0) score better than answer-only matches (weight: 1.0). Users typically search using question phrasing, so question matches are more likely to be what they want.",
-  "should order results from closest to partial match": "Confirms the search results array is sorted so items with the lowest Fuse.js scores (best matches) appear before items with higher scores (weaker matches). This ordering is critical for displaying the most helpful results first.",
-  "should include score in results": "Verifies each search result object includes the 'score' property from Fuse.js. This score (0-1 range) is used for relevance labeling (Excellent/Good/Fair/Partial) and allows the UI to communicate match quality to users.",
-  "should have scores between 0 and 1": "Confirms Fuse.js scores are normalized to the 0-1 range where 0 represents a perfect match and 1 represents no match. This normalization enables consistent thresholding and relevance labeling across different search queries.",
-  "should return best matches with scores below threshold": "Verifies the search threshold (0.6 by default) filters out weak matches. Results with scores above 0.6 are considered too weak to be useful and are excluded, preventing users from seeing irrelevant FAQ items.",
-  "should include match indices in results": "Confirms Fuse.js returns 'matches' array with 'indices' property indicating exact character positions where the search term was found. This data enables the UI to highlight matched text within questions and answers.",
-  "should provide match positions for highlighting": "Verifies the indices arrays contain [start, end] tuples marking matched text ranges. The search results page uses these positions to wrap matched text in <mark> elements for visual highlighting of relevant terms.",
-  "should identify which key matched": "Confirms each match object includes a 'key' property indicating whether the match occurred in 'question' or 'answer' field. This allows the UI to show different highlighting or messaging based on where the match was found.",
-  "should find results with typos": "Verifies Fuse.js fuzzy matching handles common spelling errors (e.g., 'accessability' matching 'accessibility'). The fuzzy threshold allows for character substitutions, insertions, and deletions typical of user typos.",
-  "should find results with partial words": "Confirms partial word searches (e.g., 'comply' matching 'compliance') return relevant results. This substring matching is important because users often don't know the exact terminology used in FAQ questions.",
-  "should handle case-insensitive search": "Verifies the search is case-insensitive so 'WCAG', 'wcag', and 'Wcag' all return the same results. This matches user expectations and prevents missed results due to capitalization differences.",
-  "should label very close matches as Excellent": "Confirms scores below 0.1 are labeled as 'Excellent' match quality. These near-perfect matches occur when the search term closely matches question or answer text with minimal fuzzy distance.",
-  "should label good matches appropriately": "Verifies scores between 0.1 and 0.3 are labeled as 'Good' match quality. These strong matches indicate the search term was found with minor variations or as part of longer text passages.",
-  "should label fair matches appropriately": "Confirms scores between 0.3 and 0.5 are labeled as 'Fair' match quality. These moderate matches may involve word fragments, synonyms, or partial phrase matches that are still likely relevant.",
-  "should label weak matches as Partial": "Verifies scores above 0.5 (but below the 0.6 threshold) are labeled as 'Partial' match quality. These weaker matches may be tangentially related and are shown last in results with reduced visual prominence.",
-  "should handle undefined score": "Confirms the relevance labeling function handles edge cases where the score property is undefined or null. This prevents runtime errors when processing malformed search results or edge cases in the Fuse.js output.",
-  "should return results quickly for small datasets": "Verifies search execution completes within acceptable time limits (typically <100ms) for the FAQ dataset. Since the FAQ list is relatively small (<200 items), Fuse.js should provide near-instantaneous results for good user experience.",
-  "should handle multiple sequential searches": "Confirms the search engine handles rapid consecutive searches without memory leaks, race conditions, or accumulated state. Users may type quickly, triggering multiple searches in succession as they refine their query.",
-  "should handle empty search query": "Verifies an empty string search returns an empty results array without errors. The search input may be cleared by users, and the system should gracefully reset to showing no results rather than all FAQs.",
-  "should handle single character search": "Confirms single-character searches (e.g., 'a') work correctly, typically returning empty results since the minimum match length is usually 2-3 characters. This prevents overwhelming users with irrelevant matches.",
-  "should handle special characters": "Verifies searches containing special characters (e.g., '?', '@', '#', '&') don't break the search engine or cause regex errors. These characters should be treated literally or safely escaped.",
-  "should handle very long search queries": "Confirms the search engine handles unusually long queries (100+ characters) without performance degradation or crashes. While rare, users may paste full sentences or paragraphs into the search box.",
-  "should handle search with numbers": "Verifies numeric searches (e.g., '2026', '2.1') return relevant FAQs containing those numbers. Compliance deadlines, WCAG versions, and other numeric references should be searchable.",
-  "should preserve section information in results": "Confirms each search result includes the 'section' property indicating which FAQ category (Executive Summary, Compliance Requirements, etc.) the item belongs to. This context helps users evaluate result relevance.",
-  "should include isNew flag in results": "Verifies search results preserve the 'isNew' boolean flag from the original FAQ data. This allows the search results page to display 'New' badges on recently added items, maintaining visual consistency with the main FAQ page.",
-  
   // SEO and Structured Data
   "should set basic SEO meta tags with default values": "Verifies the useSeo composable sets default meta tags including title, description, og:title, og:description, og:type, and canonical URL. These defaults ensure every page has proper SEO even without explicit configuration.",
   "should set custom title with site name suffix": "Confirms page titles follow the pattern 'Page Title | ICJIA Accessibility Portal' where the site name is automatically appended. This branding consistency helps users identify the site in browser tabs and search results.",
@@ -213,15 +180,15 @@ const TEST_DESCRIPTIONS = {
   "should work correctly when used as composable": "Confirms useSlugify follows Vue 3 composable conventions and can be used within setup() functions or other composables. The returned functions should be stable references suitable for reactive contexts.",
   
   // FAQ Transform
-  "should return true for dates within the new window": "Verifies the isWithinNewWindow function returns true for dates within the past 10 days (NEW_QUESTION_DAYS constant). This controls whether the 'New' badge displays next to FAQ questions, highlighting recently added content.",
-  "should return false for dates outside the new window": "Confirms dates older than 10 days return false from isWithinNewWindow. The 'New' badge automatically disappears after content has been published for more than 10 days, reducing visual noise over time.",
+  "should return true for dates within the new window": "Verifies the isWithinNewWindow function returns true for dates within the past 21 days (NEW_QUESTION_DAYS constant). This controls whether the 'New' badge displays next to FAQ questions, highlighting recently added content.",
+  "should return false for dates outside the new window": "Confirms dates older than 21 days return false from isWithinNewWindow. The 'New' badge automatically disappears after content has been published for more than 21 days, reducing visual noise over time.",
   "should return true for today": "Verifies that today's date (formatted as YYYY-MM-DD) returns true from isWithinNewWindow. Content tagged with today's date should immediately show the 'New' badge when published.",
-  "should return true for dates exactly 10 days ago": "Confirms the boundary condition: a date exactly 10 days ago (the edge of the window) is still considered 'new'. The comparison uses <= so day 10 is included, day 11 is not.",
+  "should return true for dates exactly 21 days ago": "Confirms the boundary condition: a date exactly 21 days ago (the edge of the window) is still considered 'new'. The comparison uses <= so day 10 is included, day 11 is not.",
   "should handle date comparisons consistently in Chicago timezone context": "Verifies date string comparisons (YYYY-MM-DD format) work correctly regardless of where the server or client is running. The portal serves Illinois agencies in Chicago timezone; date logic should be consistent across timezones.",
   "should extract new date from curly braces format when within window": "Verifies the extractNewDate function parses {updated:2026-01-01} format from Markdown AST nodes. This format is embedded in FAQ answer content to mark questions as recently updated.",
   "should extract new date from HTML comment format when within window": "Confirms the extractNewDate function also parses <!-- updated:2026-01-01 --> HTML comment format. This alternative format allows editors to use HTML comments if preferred over curly brace syntax.",
   "should return null if no new date found": "Verifies extractNewDate returns null when the Markdown content has no {updated:} or <!-- updated: --> tags. Most FAQ items won't have date tags, and the function should gracefully return null for these.",
-  "should return null if date is outside new window": "Confirms extractNewDate returns null for dates older than 10 days. While the date tag exists in the source, it's no longer 'new' so the function returns null, preventing the badge from displaying.",
+  "should return null if date is outside new window": "Confirms extractNewDate returns null for dates older than 21 days. While the date tag exists in the source, it's no longer 'new' so the function returns null, preventing the badge from displaying.",
   "should extract tagged date even if outside new window": "Verifies extractTaggedDate retrieves the date string regardless of whether it's within the new window. This function is used for sorting or display purposes where the actual date matters, not just the 'new' status.",
   "should return null if no tag is present": "Confirms extractTaggedDate returns null when no date tag exists in the content. This distinguishes between 'no tag present' and 'tag present but expired' scenarios for different handling.",
   "should remove new tag from nodes": "Verifies filterNewComments removes {updated:YYYY-MM-DD} and <!-- updated:YYYY-MM-DD --> tags from the rendered content. The date tag is metadata, not user-visible content, so it must be stripped before display.",
@@ -236,34 +203,6 @@ const TEST_DESCRIPTIONS = {
   "should stop at H1, H2, or HR": "Confirms section boundary detection.",
   "should handle FAQs without new tags": "Verifies graceful handling of untagged FAQs.",
   "should return empty array for non-array input": "Confirms type safety on invalid input.",
-  
-  // Search Config
-  "should have valid threshold value (0-1 range)": "Verifies fuzzy search threshold is valid.",
-  "should have threshold set for balanced fuzzy matching": "Confirms threshold allows reasonable fuzziness.",
-  "should have distance configured": "Verifies Fuse.js distance setting exists.",
-  "should have minMatchCharLength configured": "Confirms minimum match length is set.",
-  "should include score in results for ranking": "Verifies score inclusion setting.",
-  "should include matches for highlighting": "Confirms match data is returned.",
-  "should enable sorting for proper rank order": "Verifies result sorting is enabled.",
-  "should ignore location for searching anywhere in text": "Confirms location-independent search.",
-  "should have keys array defined": "Verifies search fields are configured.",
-  "should search in question field with higher weight": "Confirms question field priority.",
-  "should search in answer field with lower weight": "Verifies answer field is included.",
-  "should prioritize question over answer (higher weight)": "Confirms field weighting order.",
-  "should have weights that sum to approximately 1": "Verifies normalized field weights.",
-  "should have relevance labels defined": "Confirms label configuration exists.",
-  "should have excellent label with lowest threshold": "Verifies 'Excellent' threshold value.",
-  "should have good label": "Confirms 'Good' label configuration.",
-  "should have fair label": "Verifies 'Fair' label configuration.",
-  "should have partial label as catch-all": "Confirms 'Partial' is the fallback label.",
-  "should have ascending threshold order": "Verifies label thresholds are ordered.",
-  "should have display settings defined": "Confirms display configuration exists.",
-  "should have minimum search length": "Verifies min search length is set.",
-  "should have answer preview length": "Confirms preview length configuration.",
-  "should have context before match": "Verifies context before setting.",
-  "should have context after match": "Confirms context after setting.",
-  "should understand that lower score = better match in Fuse.js": "Documents Fuse.js scoring behavior.",
-  "should have threshold that allows fuzzy matching": "Confirms threshold enables fuzzy search.",
 };
 
 console.log("🧪 Comprehensive Test Runner\n");
@@ -686,12 +625,12 @@ function generateHTMLReport(testResults, outputPath, rootDir) {
     }
     
     .status-pass {
-      color: #198754;
+      color: #0f5132;
       font-weight: 600;
     }
     
     .status-fail {
-      color: #dc3545;
+      color: #b02a37;
       font-weight: 600;
     }
     
@@ -710,6 +649,8 @@ function generateHTMLReport(testResults, outputPath, rootDir) {
     
     .test-file-header {
       display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 1rem;
@@ -718,6 +659,8 @@ function generateHTMLReport(testResults, outputPath, rootDir) {
     }
     
     .test-file-name {
+      min-width: 0;
+      overflow-wrap: anywhere;
       font-weight: 600;
       color: #212529;
       font-size: 1.1rem;
@@ -772,7 +715,7 @@ function generateHTMLReport(testResults, outputPath, rootDir) {
     
     .test-case-duration {
       font-size: 0.85rem;
-      color: #6c757d;
+      color: #495057;
     }
     
     .test-case-description {
@@ -781,7 +724,7 @@ function generateHTMLReport(testResults, outputPath, rootDir) {
     
     .test-case-description summary {
       font-size: 0.8rem;
-      color: #0d6efd;
+      color: #0a58ca;
       cursor: pointer;
       user-select: none;
       display: inline-flex;
@@ -892,7 +835,7 @@ function generateHTMLReport(testResults, outputPath, rootDir) {
       padding-top: 2rem;
       border-top: 2px solid #dee2e6;
       text-align: center;
-      color: #6c757d;
+      color: #495057;
       font-size: 0.875rem;
     }
   </style>
@@ -1005,7 +948,7 @@ function generateHTMLReport(testResults, outputPath, rootDir) {
 
 function generateTestFilesHTML(results, rootDir) {
   if (results.length === 0) {
-    return '<div style="text-align: center; padding: 3rem; color: #6c757d;"><p>No test results available</p></div>';
+    return '<div style="text-align: center; padding: 3rem; color: #495057;"><p>No test results available</p></div>';
   }
 
   return results
@@ -1023,7 +966,7 @@ function generateTestFilesHTML(results, rootDir) {
       let testCasesHTML = "";
       if (testCases.length === 0) {
         testCasesHTML =
-          '<p style="color: #6c757d;">No test cases in this file</p>';
+          '<p style="color: #495057;">No test cases in this file</p>';
       } else {
         testCasesHTML = testCases
           .map((testCase) => {
@@ -1041,6 +984,8 @@ function generateTestFilesHTML(results, rootDir) {
             ) {
               const failureText = testCase.failureMessages
                 .join("\n")
+                // This report is published: keep local folder names out of it
+                .replaceAll(rootDir, "")
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;");
               failureHTML = `<div class="failure-message"><pre>${failureText}</pre></div>`;
@@ -1074,8 +1019,8 @@ function generateTestFilesHTML(results, rootDir) {
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">${fileName}</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
             ${passedCount} passed, ${failedCount} failed, ${skippedCount} skipped
           </span>
           <span class="test-file-status ${statusClass}">${status.toUpperCase()}</span>
@@ -1143,9 +1088,8 @@ async function main() {
 
     if (hasFailures) {
       console.log(`❌ ${failedTests.summary.failedTests} test(s) failed\n`);
-      console.log(
-        `💡 Tip: Share ${outputPath} with an LLM for help fixing issues\n`
-      );
+      console.log(`Details: ${outputPath}
+`);
       process.exit(1);
     } else {
       console.log("✅ All tests passed!\n");

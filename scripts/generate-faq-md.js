@@ -75,9 +75,9 @@ async function main() {
 
 ## About These FAQs
 
-**Created by:** These FAQs were created by ICJIA's IDS Unit as a best-effort explanation of the ADA Title II web rule and Illinois's IITAA standards in practical terms. Christopher Schweda (christopher.schweda@illinois.gov) created the FAQs and maintains, updates, and reviews them.
+**Created by:** These FAQs were created by ICJIA's IDS Unit as a best-effort explanation of the ADA Title II web rule and Illinois's IITAA standards in practical terms. Christopher Schweda created the FAQs and maintains, updates, and reviews them.
 
-**Corrections:** We make mistakes. We welcome feedback. If you find any incorrect or incomplete information, please contact ICJIA's IDS Unit with specific corrections.
+**Corrections:** We make mistakes. We welcome feedback. If you find any incorrect or incomplete information, please file a Freshservice ticket (ICJIA staff) with specific corrections.
 
 **Not legal advice:** This FAQ provides general guidance based on public information and common practices. It is not legal advice. For specific legal questions or interpretations, consult with ICJIA's legal counsel or Illinois DoIT's accessibility guidance.
 

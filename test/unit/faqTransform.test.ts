@@ -403,6 +403,13 @@ describe('faqTransform', () => {
 
 
 describe('wrapTablesForResponsiveScroll', () => {
+  it('lets the keyboard reach code samples, each with its own name', () => {
+    const pre = () => ['pre', { class: 'language-css' }, ['code', {}, 'a {}']] as any
+    const [first, second] = wrapTablesForResponsiveScroll([pre(), pre()], 'What are focus indicators?') as any[]
+    expect(first[1]).toMatchObject({ class: 'language-css', tabindex: '0', role: 'region', 'aria-label': 'Code sample: What are focus indicators?' })
+    expect(second[1]['aria-label']).toBe('Code sample: What are focus indicators? (2)')
+  })
+
   const table = (): any => ['table', {}, ['tbody', {}, ['tr', {}, ['td', {}, 'x']]]]
 
   it('wraps a table in a focusable region named after its question', () => {

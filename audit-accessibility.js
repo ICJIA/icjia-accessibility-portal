@@ -1052,7 +1052,7 @@ function generateHTMLReport(results) {
     
     .stat-card .click-hint {
       font-size: 0.75rem;
-      color: #6c757d;
+      color: #495057;
       margin-top: 0.5rem;
       font-style: italic;
     }
@@ -1118,12 +1118,12 @@ function generateHTMLReport(results) {
     }
     
     .status-pass {
-      color: #198754;
+      color: #0f5132;
       font-weight: 600;
     }
     
     .status-fail {
-      color: #dc3545;
+      color: #b02a37;
       font-weight: 600;
     }
     
@@ -1168,7 +1168,7 @@ function generateHTMLReport(results) {
     .modal-close {
       font-size: 2rem;
       font-weight: bold;
-      color: #999;
+      color: #595959;
       cursor: pointer;
       border: none;
       background: none;
@@ -1200,7 +1200,7 @@ function generateHTMLReport(results) {
     .test-id {
       font-family: monospace;
       font-weight: 600;
-      color: #0d6efd;
+      color: #0a58ca;
       margin-right: 0.5rem;
     }
     
@@ -1224,7 +1224,7 @@ function generateHTMLReport(results) {
     }
     
     .info-block h2 {
-      color: #0d6efd;
+      color: #0a58ca;
       font-size: 1.5rem;
       margin-top: 0;
       margin-bottom: 1rem;
@@ -1277,7 +1277,7 @@ function generateHTMLReport(results) {
     }
     
     .info-block a {
-      color: #0d6efd;
+      color: #0a58ca;
       text-decoration: underline;
       text-underline-offset: 2px;
     }
@@ -1288,7 +1288,7 @@ function generateHTMLReport(results) {
     }
     
     .framework-rules-link {
-      color: #0d6efd;
+      color: #0a58ca;
       text-decoration: underline;
       text-underline-offset: 2px;
       cursor: pointer;
@@ -1395,7 +1395,7 @@ function generateHTMLReport(results) {
     }
     
     .info-section a {
-      color: #0d6efd;
+      color: #0a58ca;
       text-decoration: none;
     }
     
@@ -1470,11 +1470,17 @@ function generateHTMLReport(results) {
       padding-top: 2rem;
       border-top: 2px solid #dee2e6;
       text-align: center;
-      color: #6c757d;
+      color: #495057;
       font-size: 0.875rem;
     }
     
     @media (max-width: 768px) {
+      /* No hover on a phone, and the hidden boxes made the page scroll sideways.
+         aria-describedby still reads them. */
+      .framework-rules-link .tooltip {
+        display: none;
+      }
+
       table {
         font-size: 0.875rem;
       }
@@ -1507,14 +1513,14 @@ function generateHTMLReport(results) {
     ${SITE_INFO.description ? `<p class="meta" style="margin-top: 0.5rem; margin-bottom: 1rem;">${escapeHtml(SITE_INFO.description)}</p>` : ""}
     <div class="meta">
       <p><strong>Generated:</strong> ${new Date(timestamp).toLocaleString()}</p>
-      <p><strong>Environment:</strong> <a href="#" onclick="openEnvironmentModal(); return false;" class="framework-rules-link" aria-describedby="tooltip-environment" aria-label="Environment: ${TARGET_ENV === "production" ? "Production" : "Development"} - More info about environments"><span style="font-weight: 600; color: ${TARGET_ENV === "production" ? "#198754" : "#0d6efd"};">${TARGET_ENV === "production" ? "Production" : "Development"}</span><span class="tooltip" id="tooltip-environment" role="tooltip">More info about environments</span></a> (${BASE_URL})</p>
+      <p><strong>Environment:</strong> <a href="#" onclick="openEnvironmentModal(); return false;" class="framework-rules-link" aria-describedby="tooltip-environment" aria-label="Environment: ${TARGET_ENV === "production" ? "Production" : "Development"} - More info about environments"><span style="font-weight: 600; color: ${TARGET_ENV === "production" ? "#0f5132" : "#0a58ca"};">${TARGET_ENV === "production" ? "Production" : "Development"}</span><span class="tooltip" id="tooltip-environment" role="tooltip">More info about environments</span></a> (${BASE_URL})</p>
       <p><strong>axe-core version:</strong> ${axeVersion}</p>
       <p><strong>Pages tested:</strong> ${uniquePages}</p>
       <p><strong>Viewports tested:</strong> ${VIEWPORTS.map((v) => v.name).join(", ")}</p>
       <p><strong>Themes tested:</strong> ${THEMES.map((t) => t.name).join(", ")}</p>
       <p><strong>Rule categories:</strong> WCAG 2.1 AA (${wcagRules.length} rules), Best Practice (${bestPracticeRules.length} rules)${experimentalRules.length > 0 ? `, Experimental (${experimentalRules.length} rules)` : ""}${otherRules.length > 0 ? `, Other (${otherRules.length} rules)` : ""}</p>
-      ${configuredRulesStatus.enabled.length > 0 ? `<p><strong><a href="#" onclick="openConfiguredRulesModal(); return false;" class="framework-rules-link" aria-describedby="tooltip-enabled" aria-label="Configured rules enabled: ${configuredRulesStatus.enabled.length} rules - Click for details"><span style="color: #198754;">✅ Enabled Rules:</span><span class="tooltip" id="tooltip-enabled" role="tooltip">Click to see all enabled rules and their descriptions</span></a></strong> <span style="color: #198754; font-weight: 600;">${configuredRulesStatus.enabled.length} rule${configuredRulesStatus.enabled.length !== 1 ? "s" : ""}</span> (${configuredRulesStatus.enabled.join(", ")})</p>` : ""}
-      ${configuredRulesStatus.disabled.length > 0 ? `<p style="color: #6c757d;"><strong><a href="#" onclick="openConfiguredRulesModal(); return false;" class="framework-rules-link" aria-describedby="tooltip-disabled" aria-label="Configured rules disabled: ${configuredRulesStatus.disabled.length} rules - Click for details"><span style="color: #6c757d;">❌ Disabled Rules:</span><span class="tooltip" id="tooltip-disabled" role="tooltip">Click to see all disabled rules and why they're disabled</span></a></strong> <span style="color: #6c757d; font-weight: 600;">${configuredRulesStatus.disabled.length} rule${configuredRulesStatus.disabled.length !== 1 ? "s" : ""}</span> (${configuredRulesStatus.disabled.join(", ")})</p>` : ""}
+      ${configuredRulesStatus.enabled.length > 0 ? `<p><strong><a href="#" onclick="openConfiguredRulesModal(); return false;" class="framework-rules-link" aria-describedby="tooltip-enabled" aria-label="Enabled Rules: ${configuredRulesStatus.enabled.length} rules - Click for details"><span style="color: #0f5132;">✅ Enabled Rules:</span><span class="tooltip" id="tooltip-enabled" role="tooltip">Click to see all enabled rules and their descriptions</span></a></strong> <span style="color: #0f5132; font-weight: 600;">${configuredRulesStatus.enabled.length} rule${configuredRulesStatus.enabled.length !== 1 ? "s" : ""}</span> (${configuredRulesStatus.enabled.join(", ")})</p>` : ""}
+      ${configuredRulesStatus.disabled.length > 0 ? `<p style="color: #495057;"><strong><a href="#" onclick="openConfiguredRulesModal(); return false;" class="framework-rules-link" aria-describedby="tooltip-disabled" aria-label="Disabled Rules: ${configuredRulesStatus.disabled.length} rules - Click for details"><span style="color: #495057;">❌ Disabled Rules:</span><span class="tooltip" id="tooltip-disabled" role="tooltip">Click to see all disabled rules and why they're disabled</span></a></strong> <span style="color: #495057; font-weight: 600;">${configuredRulesStatus.disabled.length} rule${configuredRulesStatus.disabled.length !== 1 ? "s" : ""}</span> (${configuredRulesStatus.disabled.join(", ")})</p>` : ""}
     </div>
     
     <div class="stats-grid">
@@ -1543,6 +1549,7 @@ function generateHTMLReport(results) {
     </div>
     
     <h2>📋 All Tested Pages</h2>
+    <div style="overflow-x: auto;" tabindex="0" role="region" aria-label="All tested pages">
     <table>
       <thead>
         <tr>
@@ -1577,6 +1584,7 @@ function generateHTMLReport(results) {
           .join("")}
       </tbody>
     </table>
+    </div>
     
     <div class="info-section">
       <div class="info-block">
@@ -1640,7 +1648,7 @@ function generateHTMLReport(results) {
           configuredRulesStatus.enabled.length > 0
             ? `
         <div style="margin: 1rem 0; padding: 1rem; background: #d1e7dd; border-left: 4px solid #198754; border-radius: 4px;">
-          <h4 style="color: #198754; margin-top: 0; margin-bottom: 0.75rem;">✅ Enabled Rules (${configuredRulesStatus.enabled.length})</h4>
+          <h4 style="color: #0f5132; margin-top: 0; margin-bottom: 0.75rem;">✅ Enabled Rules (${configuredRulesStatus.enabled.length})</h4>
           <p style="margin: 0 0 0.5rem 0; font-size: 0.9em; color: #495057;">
             The following rules are currently <strong>enabled</strong> and will be tested:
           </p>
@@ -1648,7 +1656,7 @@ function generateHTMLReport(results) {
             ${configuredRulesStatus.enabled
               .map((rule) => {
                 const description = ruleDescriptions[rule] || "Accessibility rule.";
-                return `<li style="margin-bottom: 0.5rem;"><strong style="color: #198754;">${rule}:</strong> <span style="color: #495057;">${description}</span></li>`;
+                return `<li style="margin-bottom: 0.5rem;"><strong style="color: #0f5132;">${rule}:</strong> <span style="color: #495057;">${description}</span></li>`;
               })
               .join("")}
           </ul>
@@ -1661,7 +1669,7 @@ function generateHTMLReport(results) {
           configuredRulesStatus.disabled.length > 0
             ? `
         <div style="margin: 1rem 0; padding: 1rem; background: #f8f9fa; border-left: 4px solid #6c757d; border-radius: 4px;">
-          <h4 style="color: #6c757d; margin-top: 0; margin-bottom: 0.75rem;">❌ Disabled Rules (${configuredRulesStatus.disabled.length})</h4>
+          <h4 style="color: #495057; margin-top: 0; margin-bottom: 0.75rem;">❌ Disabled Rules (${configuredRulesStatus.disabled.length})</h4>
           <p style="margin: 0 0 0.5rem 0; font-size: 0.9em; color: #495057;">
             The following rules are currently <strong>disabled</strong>:
           </p>
@@ -1675,7 +1683,7 @@ function generateHTMLReport(results) {
                   const description = ruleDescriptions[rule] || "Accessibility rule.";
                   explanation = `${description} Can be enabled by setting to <code>true</code> in <code>AXE_RULE_CONFIG</code>.`;
                 }
-                return `<li style="margin-bottom: 0.5rem;"><strong style="color: #6c757d;">${rule}:</strong> <span style="color: #495057;">${explanation}</span></li>`;
+                return `<li style="margin-bottom: 0.5rem;"><strong style="color: #495057;">${rule}:</strong> <span style="color: #495057;">${explanation}</span></li>`;
               })
               .join("")}
           </ul>
@@ -1784,10 +1792,10 @@ function generateHTMLReport(results) {
       ${
         wcagRules.length > 0
           ? `
-      <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.1rem; color: #0d6efd; font-weight: 600;">
+      <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.1rem; color: #0a58ca; font-weight: 600;">
         WCAG 2.1 Level A & AA Rules (${wcagRules.length} rules)
       </h3>
-      <p style="font-size: 0.9em; color: #6c757d; margin-bottom: 0.75rem;">
+      <p style="font-size: 0.9em; color: #495057; margin-bottom: 0.75rem;">
         These rules test for compliance with Web Content Accessibility Guidelines 2.1 Level A and AA standards.
       </p>
       <ul class="test-list">
@@ -1812,7 +1820,7 @@ function generateHTMLReport(results) {
       <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.1rem; color: #856404; font-weight: 600;">
         Best Practice Rules (${bestPracticeRules.length} rules)
       </h3>
-      <p style="font-size: 0.9em; color: #6c757d; margin-bottom: 0.75rem;">
+      <p style="font-size: 0.9em; color: #495057; margin-bottom: 0.75rem;">
         These rules test for accessibility best practices that are recommended but not explicitly required by WCAG 2.1 AA.
       </p>
       <ul class="test-list">
@@ -1837,7 +1845,7 @@ function generateHTMLReport(results) {
       <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.1rem; color: #6f42c1; font-weight: 600;">
         Experimental/Cutting-edge Rules (${experimentalRules.length} rules)
       </h3>
-      <p style="font-size: 0.9em; color: #6c757d; margin-bottom: 0.75rem;">
+      <p style="font-size: 0.9em; color: #495057; margin-bottom: 0.75rem;">
         These are cutting-edge accessibility rules that are still being validated. They may catch issues that standard rules miss, but may also have false positives. Enable these in <code>AXE_RULE_CONFIG</code> to test them.
       </p>
       <ul class="test-list">
@@ -1878,7 +1886,7 @@ function generateHTMLReport(results) {
           : ""
       }
       
-      <p style="margin-top: 1.5rem; font-size: 0.9em; color: #6c757d;">
+      <p style="margin-top: 1.5rem; font-size: 0.9em; color: #495057;">
         <strong>Note:</strong> Each test rule may have passed, failed, been incomplete, or been inapplicable depending on the content of each page and viewport combination.
       </p>
     </div>
@@ -1936,7 +1944,7 @@ function generateHTMLReport(results) {
         ${
           configuredRulesStatus.enabled.length > 0
             ? `
-        <h3 style="margin-top: 2rem; color: #198754;">✅ Enabled Rules (${configuredRulesStatus.enabled.length} rule${configuredRulesStatus.enabled.length !== 1 ? "s" : ""})</h3>
+        <h3 style="margin-top: 2rem; color: #0f5132;">✅ Enabled Rules (${configuredRulesStatus.enabled.length} rule${configuredRulesStatus.enabled.length !== 1 ? "s" : ""})</h3>
         <p style="font-size: 0.95em; color: #495057; margin-bottom: 0.5rem;">
           These rules are currently enabled and will be tested during the audit:
         </p>
@@ -1944,7 +1952,7 @@ function generateHTMLReport(results) {
           ${configuredRulesStatus.enabled
             .map((rule) => {
               const description = ruleDescriptions[rule] || "Accessibility rule enabled for testing.";
-              return `<li style="margin-bottom: 0.75rem;"><strong style="color: #198754;">${rule}:</strong> ${description}</li>`;
+              return `<li style="margin-bottom: 0.75rem;"><strong style="color: #0f5132;">${rule}:</strong> ${description}</li>`;
             })
             .join("")}
         </ul>
@@ -1955,7 +1963,7 @@ function generateHTMLReport(results) {
         ${
           configuredRulesStatus.disabled.length > 0
             ? `
-        <h3 style="margin-top: 2rem; color: #6c757d;">❌ Disabled Rules (${configuredRulesStatus.disabled.length} rule${configuredRulesStatus.disabled.length !== 1 ? "s" : ""})</h3>
+        <h3 style="margin-top: 2rem; color: #495057;">❌ Disabled Rules (${configuredRulesStatus.disabled.length} rule${configuredRulesStatus.disabled.length !== 1 ? "s" : ""})</h3>
         <p style="font-size: 0.95em; color: #495057; margin-bottom: 0.5rem;">
           These rules are disabled. ${configuredRulesStatus.disabled.includes("region") ? "The 'region' rule is disabled due to known incompatibility with Nuxt/Vue component structure. All other rules can be enabled by setting them to <code>true</code> in <code>AXE_RULE_CONFIG</code>." : "They can be enabled by setting them to <code>true</code> in <code>AXE_RULE_CONFIG</code>."}
         </p>
@@ -1970,7 +1978,7 @@ function generateHTMLReport(results) {
                 const description = ruleDescriptions[rule] || "Accessibility rule.";
                 explanation = `${description} Currently disabled - can be enabled in <code>AXE_RULE_CONFIG</code>.`;
               }
-              return `<li style="margin-bottom: 0.75rem;"><strong style="color: #6c757d;">${rule}:</strong> ${explanation}</li>`;
+              return `<li style="margin-bottom: 0.75rem;"><strong style="color: #495057;">${rule}:</strong> ${explanation}</li>`;
             })
             .join("")}
         </ul>

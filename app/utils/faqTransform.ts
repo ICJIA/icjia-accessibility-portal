@@ -149,19 +149,20 @@ function extractNodeText(node: MarkdownNode): string {
  * (default: 21 days) of the current date.
  *
  * @param {string} dateStr - Date string in YYYY-MM-DD format
+ * @param {number} [now] - The time to compare with. Pages pass `useRenderClock()`
+ * so the server and the browser agree while the page hydrates.
  * @returns {boolean} True if the date is within the new window, false otherwise
  *
  * @example
  * ```ts
  * // If today is 2026-01-10
- * isWithinNewWindow('2026-01-05') // true (5 days ago, within 10 day window)
- * isWithinNewWindow('2025-12-20') // false (21 days ago, outside window)
+ * isWithinNewWindow('2026-01-05') // true (5 days ago, within the 21-day window)
+ * isWithinNewWindow('2025-12-15') // false (26 days ago, outside the window)
  * ```
  */
-export function isWithinNewWindow(dateStr: string): boolean {
+export function isWithinNewWindow(dateStr: string, now: number = Date.now()): boolean {
   const addedDate = new Date(dateStr);
-  const now = new Date();
-  const diffTime = now.getTime() - addedDate.getTime();
+  const diffTime = now - addedDate.getTime();
   const diffDays = diffTime / (1000 * 60 * 60 * 24);
   return diffDays <= NEW_QUESTION_DAYS;
 }
@@ -574,6 +575,9 @@ export function wrapSeeAlsoLinks(nodes: MarkdownNode[]): MarkdownNode[] {
  *   (axe `landmark-unique`), so each table is named after its question, with
  *   "(n of m)" added when one answer holds several tables.
  *
+ * Code samples (`<pre>`) scroll sideways as well, so they get the same focus,
+ * role, and a name of their own ("Code sample: <label>").
+ *
  * @param nodes - Markdown nodes that may contain tables
  * @param label - What the tables belong to (usually the question text); used to
  *   give each scroll region a unique accessible name
@@ -603,6 +607,14 @@ export function wrapTablesForResponsiveScroll(
   const nextName = (): string => {
     seen += 1;
     return total > 1 ? `${base} (${seen} of ${total})` : base;
+  };
+
+  // Code samples scroll sideways too: each one is numbered within its answer.
+  let codeSeen = 0;
+  const codeName = (): string => {
+    codeSeen += 1;
+    const name = `Code sample: ${(label || "").trim() || "scrollable content"}`;
+    return codeSeen > 1 ? `${name} (${codeSeen})` : name;
   };
 
   const wrapNode = (node: MarkdownNode): MarkdownNode => {
@@ -641,6 +653,14 @@ export function wrapTablesForResponsiveScroll(
           "aria-label": nextName(),
         },
         tableNode,
+      ] as unknown as MarkdownElementNode;
+    }
+
+    if (tag === "pre") {
+      return [
+        tag,
+        { ...attrs, tabindex: "0", role: "region", "aria-label": codeName() },
+        ...processedChildren,
       ] as unknown as MarkdownElementNode;
     }
 

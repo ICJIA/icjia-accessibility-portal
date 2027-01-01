@@ -45,20 +45,6 @@ export default defineNuxtConfig({
     '@nuxt/test-utils/module'
   ],
 
-  /**
-   * Nitro prerendering configuration.
-   *
-   * We host a static documentation portal under `/docs/` from the `public/` directory.
-   * During `nuxt generate`, Nitro's crawler can attempt to prerender `/docs/` as an app route,
-   * which results in a 404 and fails the build. We explicitly ignore `/docs` paths for prerendering
-   * (they are static assets and do not need SSR prerender).
-   */
-  nitro: {
-    prerender: {
-      ignore: ['/docs', '/docs/', '/docs/**']
-    }
-  },
-
   plausible: {
     domain: 'accessibility.icjia.app',
     apiHost: 'https://plausible.icjia.cloud'
@@ -169,7 +155,9 @@ export default defineNuxtConfig({
     preset: 'static',
     prerender: {
       crawlLinks: true,
-      ignore: ['/docs/accessibility', '/docs/architecture']
+      // The documentation portal is static files in public/docs/. The crawler
+      // would try to render /docs as an app route, get a 404, and fail the build.
+      ignore: ['/docs']
     },
     hooks: {
       async 'close'() {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test Results Report - 1/26/2026</title>
+  <title>Test Results Report - 1/1/2027</title>
   <style>
     * {
       margin: 0;
@@ -128,12 +128,12 @@
     }
     
     .status-pass {
-      color: #198754;
+      color: #0f5132;
       font-weight: 600;
     }
     
     .status-fail {
-      color: #dc3545;
+      color: #b02a37;
       font-weight: 600;
     }
     
@@ -152,6 +152,8 @@
     
     .test-file-header {
       display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 1rem;
@@ -160,6 +162,8 @@
     }
     
     .test-file-name {
+      min-width: 0;
+      overflow-wrap: anywhere;
       font-weight: 600;
       color: #212529;
       font-size: 1.1rem;
@@ -214,7 +218,7 @@
     
     .test-case-duration {
       font-size: 0.85rem;
-      color: #6c757d;
+      color: #495057;
     }
     
     .test-case-description {
@@ -223,7 +227,7 @@
     
     .test-case-description summary {
       font-size: 0.8rem;
-      color: #0d6efd;
+      color: #0a58ca;
       cursor: pointer;
       user-select: none;
       display: inline-flex;
@@ -334,7 +338,7 @@
       padding-top: 2rem;
       border-top: 2px solid #dee2e6;
       text-align: center;
-      color: #6c757d;
+      color: #495057;
       font-size: 0.875rem;
     }
   </style>
@@ -354,31 +358,31 @@
     <h1>🧪 ICJIA Accessibility Portal - Test Results Report</h1>
     <p class="meta" style="margin-top: 0.5rem; margin-bottom: 1rem;">Comprehensive test results for unit, Nuxt, and E2E tests</p>
     <div class="meta">
-      <p><strong>Generated:</strong> 1/26/2026, 11:40:58 AM</p>
-      <p><strong>Total Tests:</strong> 228</p>
-      <p><strong>Duration:</strong> 6.45 seconds</p>
+      <p><strong>Generated:</strong> 1/1/2027, 10:12:48 AM</p>
+      <p><strong>Total Tests:</strong> 241</p>
+      <p><strong>Duration:</strong> 5.75 seconds</p>
     </div>
     
     <div class="stats-grid">
-      <div class="stat-card error">
+      <div class="stat-card success">
         <div class="label">Total Tests</div>
-        <div class="number">228</div>
+        <div class="number">241</div>
       </div>
       <div class="stat-card success">
         <div class="label">Passed</div>
-        <div class="number">223</div>
+        <div class="number">241</div>
       </div>
-      <div class="stat-card error">
+      <div class="stat-card success">
         <div class="label">Failed</div>
-        <div class="number">5</div>
+        <div class="number">0</div>
       </div>
       <div class="stat-card success">
         <div class="label">Skipped</div>
         <div class="number">0</div>
       </div>
-      <div class="stat-card error">
+      <div class="stat-card success">
         <div class="label">Pass Rate</div>
-        <div class="number">97.8%</div>
+        <div class="number">100.0%</div>
       </div>
     </div>
     
@@ -398,17 +402,17 @@
         
         <tr>
           <td><strong>unit</strong></td>
-          <td>98</td>
-          <td class="status-pass">98</td>
+          <td>142</td>
+          <td class="status-pass">142</td>
           <td class="status-success">0</td>
           <td class="status-pass">✅ Pass</td>
         </tr>
         <tr>
           <td><strong>nuxt</strong></td>
-          <td>130</td>
-          <td class="status-pass">125</td>
-          <td class="status-error">5</td>
-          <td class="status-fail">❌ Fail</td>
+          <td>99</td>
+          <td class="status-pass">99</td>
+          <td class="status-success">0</td>
+          <td class="status-pass">✅ Pass</td>
         </tr>
       </tbody>
     </table>
@@ -419,9 +423,9 @@
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">/test/unit/faqDownloadGenerators.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
-            25 passed, 0 failed, 0 skipped
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
+            28 passed, 0 failed, 0 skipped
           </span>
           <span class="test-file-status passed">PASSED</span>
         </div>
@@ -429,7 +433,7 @@
       
       <div class="test-case passed">
         <div class="test-case-title">✅ should generate a plain text file from markdown</div>
-        <div class="test-case-duration">Duration: 52.78ms</div>
+        <div class="test-case-duration">Duration: 81.88ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -440,7 +444,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should include proper header with metadata</div>
-        <div class="test-case-duration">Duration: 2.51ms</div>
+        <div class="test-case-duration">Duration: 1.46ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -451,7 +455,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should convert headings to uppercase with separators</div>
-        <div class="test-case-duration">Duration: 3.15ms</div>
+        <div class="test-case-duration">Duration: 1.27ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -462,7 +466,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should preserve links with URLs in parentheses</div>
-        <div class="test-case-duration">Duration: 8.01ms</div>
+        <div class="test-case-duration">Duration: 0.34ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -473,7 +477,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should remove markdown formatting symbols</div>
-        <div class="test-case-duration">Duration: 6.62ms</div>
+        <div class="test-case-duration">Duration: 0.30ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -484,7 +488,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should include footer with copyright</div>
-        <div class="test-case-duration">Duration: 6.47ms</div>
+        <div class="test-case-duration">Duration: 0.28ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -494,19 +498,19 @@
         
       </div>
       <div class="test-case passed">
-        <div class="test-case-title">✅ should handle {new:} tags appropriately</div>
-        <div class="test-case-duration">Duration: 10.83ms</div>
+        <div class="test-case-title">✅ should handle {updated:} tags appropriately</div>
+        <div class="test-case-duration">Duration: 0.28ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Verifies that {new:YYYY-MM-DD} date tags embedded in FAQ content are either stripped completely (in TXT) or converted to visible '[NEW]' indicators. These tags mark recently updated content within the 10-day 'new' window defined in the application.</p>
+                    <p>Verifies that {updated:YYYY-MM-DD} date tags embedded in FAQ content are either stripped completely (in TXT) or converted to visible '[UPDATED]' indicators. These tags mark recently updated content within the 10-day 'new' window defined in the application.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should be readable as plain ASCII text</div>
-        <div class="test-case-duration">Duration: 3.84ms</div>
+        <div class="test-case-duration">Duration: 0.40ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -516,8 +520,20 @@
         
       </div>
       <div class="test-case passed">
+        <div class="test-case-title">✅ should keep fenced code verbatim, without its fences</div>
+        <div class="test-case-duration">Duration: 0.94ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should still convert inline code outside fences</div>
+        <div class="test-case-duration">Duration: 0.49ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
         <div class="test-case-title">✅ should generate a markdown file from source</div>
-        <div class="test-case-duration">Duration: 106.07ms</div>
+        <div class="test-case-duration">Duration: 93.59ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -528,7 +544,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should include proper header with metadata</div>
-        <div class="test-case-duration">Duration: 4.66ms</div>
+        <div class="test-case-duration">Duration: 0.34ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -539,7 +555,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should remove original YAML frontmatter</div>
-        <div class="test-case-duration">Duration: 0.34ms</div>
+        <div class="test-case-duration">Duration: 0.87ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -550,7 +566,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should preserve markdown formatting</div>
-        <div class="test-case-duration">Duration: 0.36ms</div>
+        <div class="test-case-duration">Duration: 0.28ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -561,7 +577,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should preserve tables</div>
-        <div class="test-case-duration">Duration: 0.30ms</div>
+        <div class="test-case-duration">Duration: 0.17ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -571,19 +587,19 @@
         
       </div>
       <div class="test-case passed">
-        <div class="test-case-title">✅ should convert {new:} tags to visible badges</div>
-        <div class="test-case-duration">Duration: 0.37ms</div>
+        <div class="test-case-title">✅ should convert {updated:} tags to visible badges</div>
+        <div class="test-case-duration">Duration: 0.25ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Checks that {new:YYYY-MM-DD} date tags are converted to '🆕 *New*' emoji badges in Markdown output. This provides visual indication of recently updated content while maintaining Markdown syntax that renders as styled text in compatible viewers.</p>
+                    <p>Checks that {updated:YYYY-MM-DD} date tags are converted to '🔄 *Updated*' emoji badges in Markdown output. This provides visual indication of recently updated content while maintaining Markdown syntax that renders as styled text in compatible viewers.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should include footer with document info</div>
-        <div class="test-case-duration">Duration: 0.50ms</div>
+        <div class="test-case-duration">Duration: 0.16ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -594,7 +610,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should generate a docx file from markdown</div>
-        <div class="test-case-duration">Duration: 159.36ms</div>
+        <div class="test-case-duration">Duration: 140.81ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -605,7 +621,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should create a valid ZIP-based docx file</div>
-        <div class="test-case-duration">Duration: 0.24ms</div>
+        <div class="test-case-duration">Duration: 0.74ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -616,7 +632,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should have reasonable file size</div>
-        <div class="test-case-duration">Duration: 0.37ms</div>
+        <div class="test-case-duration">Duration: 1.29ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -627,7 +643,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should contain document content in XML format</div>
-        <div class="test-case-duration">Duration: 1.87ms</div>
+        <div class="test-case-duration">Duration: 1.55ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -637,8 +653,14 @@
         
       </div>
       <div class="test-case passed">
+        <div class="test-case-title">✅ should not print the YAML frontmatter as body text</div>
+        <div class="test-case-duration">Duration: 47.50ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
         <div class="test-case-title">✅ should be readable without any special software</div>
-        <div class="test-case-duration">Duration: 1.42ms</div>
+        <div class="test-case-duration">Duration: 0.41ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -649,7 +671,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should use clear visual structure with ASCII separators</div>
-        <div class="test-case-duration">Duration: 0.17ms</div>
+        <div class="test-case-duration">Duration: 0.05ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -660,13 +682,13 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should be readable as plain text</div>
-        <div class="test-case-duration">Duration: 0.08ms</div>
+        <div class="test-case-duration">Duration: 0.04ms</div>
         
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should have proper heading hierarchy</div>
-        <div class="test-case-duration">Duration: 0.06ms</div>
+        <div class="test-case-duration">Duration: 0.02ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -677,7 +699,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should be a valid Office Open XML file</div>
-        <div class="test-case-duration">Duration: 0.56ms</div>
+        <div class="test-case-duration">Duration: 0.05ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -688,7 +710,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should contain structured content</div>
-        <div class="test-case-duration">Duration: 0.06ms</div>
+        <div class="test-case-duration">Duration: 0.07ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -701,8 +723,8 @@
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">/test/unit/faqInternalLinks.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
             7 passed, 0 failed, 0 skipped
           </span>
           <span class="test-file-status passed">PASSED</span>
@@ -711,43 +733,247 @@
       
       <div class="test-case passed">
         <div class="test-case-title">✅ should have parsed FAQ structure correctly</div>
-        <div class="test-case-duration">Duration: 0.65ms</div>
+        <div class="test-case-duration">Duration: 0.91ms</div>
         
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should have found internal links to verify</div>
-        <div class="test-case-duration">Duration: 0.12ms</div>
-        
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have all internal links pointing to valid targets</div>
-        <div class="test-case-duration">Duration: 0.43ms</div>
-        
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should verify each link individually</div>
-        <div class="test-case-duration">Duration: 0.62ms</div>
-        
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have unique question IDs (no collisions)</div>
         <div class="test-case-duration">Duration: 0.17ms</div>
         
         
       </div>
       <div class="test-case passed">
+        <div class="test-case-title">✅ should have all internal links pointing to valid targets</div>
+        <div class="test-case-duration">Duration: 0.78ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should verify each link individually</div>
+        <div class="test-case-duration">Duration: 0.77ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should have unique question IDs (no collisions)</div>
+        <div class="test-case-duration">Duration: 0.23ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
         <div class="test-case-title">✅ should not have excessively long IDs that might be truncated</div>
-        <div class="test-case-duration">Duration: 0.25ms</div>
+        <div class="test-case-duration">Duration: 0.29ms</div>
         
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should have all major sections represented</div>
-        <div class="test-case-duration">Duration: 0.15ms</div>
+        <div class="test-case-duration">Duration: 0.19ms</div>
+        
+        
+      </div>
+    </div>
+    <div class="test-file">
+      <div class="test-file-header">
+        <div class="test-file-name">/test/unit/faqSearch.test.ts</div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
+            32 passed, 0 failed, 0 skipped
+          </span>
+          <span class="test-file-status passed">PASSED</span>
+        </div>
+      </div>
+      
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "how do I fix my pdf" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 5.30ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "captions live meeting" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.72ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "do I need captions for a webinar" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.79ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "someone filed a complaint" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 1.63ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "we have never had a complaint" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.38ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "alt text for charts" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.62ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "how long should alt text be" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.34ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "old pdf" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.17ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "archive a file" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.98ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "powerpoint slides" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.16ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "make excel accessible" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.28ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "too expensive to fix" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.11ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "undue burden" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.08ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "what is a vpat" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.06ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "web page instead of pdf" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.29ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "grantees" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.08ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "my file failed" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.13ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "accessibility statement" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.17ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ "what happens if we miss the deadline" finds the right answer in the top three</div>
+        <div class="test-case-duration">Duration: 0.13ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ puts the question that asks exactly this first</div>
+        <div class="test-case-duration">Duration: 0.35ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ forgives typos</div>
+        <div class="test-case-duration">Duration: 3.95ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ treats singular and plural, and British spelling, alike</div>
+        <div class="test-case-duration">Duration: 0.26ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ matches the start of a word while the reader is still typing</div>
+        <div class="test-case-duration">Duration: 0.09ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ finds success-criterion and section numbers</div>
+        <div class="test-case-duration">Duration: 0.08ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ finds nothing for nonsense, blanks, and markup</div>
+        <div class="test-case-duration">Duration: 0.39ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ reads a two-letter query as an abbreviation, in capitals only</div>
+        <div class="test-case-duration">Duration: 0.62ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ says how good each match is, best first</div>
+        <div class="test-case-duration">Duration: 0.65ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ answers fast enough to search on every keystroke</div>
+        <div class="test-case-duration">Duration: 18.49ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ marks the words searched for, in any form, and not the small words</div>
+        <div class="test-case-duration">Duration: 0.16ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ does not light up the insides of other words</div>
+        <div class="test-case-duration">Duration: 0.07ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ marks the start of a word for an unfinished word</div>
+        <div class="test-case-duration">Duration: 0.04ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ marks nothing for an empty query</div>
+        <div class="test-case-duration">Duration: 0.03ms</div>
         
         
       </div>
@@ -755,9 +981,9 @@
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">/test/unit/faqTransform.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
-            26 passed, 0 failed, 0 skipped
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
+            38 passed, 0 failed, 0 skipped
           </span>
           <span class="test-file-status passed">PASSED</span>
         </div>
@@ -765,11 +991,11 @@
       
       <div class="test-case passed">
         <div class="test-case-title">✅ should return true for dates within the new window</div>
-        <div class="test-case-duration">Duration: 1.58ms</div>
+        <div class="test-case-duration">Duration: 1.70ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Verifies the isWithinNewWindow function returns true for dates within the past 10 days (NEW_QUESTION_DAYS constant). This controls whether the 'New' badge displays next to FAQ questions, highlighting recently added content.</p>
+                    <p>Verifies the isWithinNewWindow function returns true for dates within the past 21 days (NEW_QUESTION_DAYS constant). This controls whether the 'New' badge displays next to FAQ questions, highlighting recently added content.</p>
                   </div>
                 </details>
         
@@ -780,14 +1006,14 @@
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Confirms dates older than 10 days return false from isWithinNewWindow. The 'New' badge automatically disappears after content has been published for more than 10 days, reducing visual noise over time.</p>
+                    <p>Confirms dates older than 21 days return false from isWithinNewWindow. The 'New' badge automatically disappears after content has been published for more than 21 days, reducing visual noise over time.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should return true for today</div>
-        <div class="test-case-duration">Duration: 0.05ms</div>
+        <div class="test-case-duration">Duration: 0.07ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -797,19 +1023,14 @@
         
       </div>
       <div class="test-case passed">
-        <div class="test-case-title">✅ should return true for dates exactly 10 days ago</div>
-        <div class="test-case-duration">Duration: 0.23ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms the boundary condition: a date exactly 10 days ago (the edge of the window) is still considered 'new'. The comparison uses <= so day 10 is included, day 11 is not.</p>
-                  </div>
-                </details>
+        <div class="test-case-title">✅ should return true for dates near the end of the 21-day window</div>
+        <div class="test-case-duration">Duration: 0.10ms</div>
+        
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle date comparisons consistently in Chicago timezone context</div>
-        <div class="test-case-duration">Duration: 0.07ms</div>
+        <div class="test-case-duration">Duration: 0.09ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -820,57 +1041,92 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should extract new date from curly braces format when within window</div>
-        <div class="test-case-duration">Duration: 0.13ms</div>
+        <div class="test-case-duration">Duration: 0.16ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Verifies the extractNewDate function parses {new:2026-01-01} format from Markdown AST nodes. This format is embedded in FAQ answer content to mark questions as recently updated.</p>
+                    <p>Verifies the extractNewDate function parses {updated:2026-01-01} format from Markdown AST nodes. This format is embedded in FAQ answer content to mark questions as recently updated.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should extract new date from HTML comment format when within window</div>
-        <div class="test-case-duration">Duration: 0.11ms</div>
+        <div class="test-case-duration">Duration: 0.14ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Confirms the extractNewDate function also parses <!-- new:2026-01-01 --> HTML comment format. This alternative format allows editors to use HTML comments if preferred over curly brace syntax.</p>
+                    <p>Confirms the extractNewDate function also parses <!-- updated:2026-01-01 --> HTML comment format. This alternative format allows editors to use HTML comments if preferred over curly brace syntax.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should return null if no new date found</div>
-        <div class="test-case-duration">Duration: 0.08ms</div>
+        <div class="test-case-duration">Duration: 0.13ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Verifies extractNewDate returns null when the Markdown content has no {new:} or <!-- new: --> tags. Most FAQ items won't have date tags, and the function should gracefully return null for these.</p>
+                    <p>Verifies extractNewDate returns null when the Markdown content has no {updated:} or <!-- updated: --> tags. Most FAQ items won't have date tags, and the function should gracefully return null for these.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should return null if date is outside new window</div>
-        <div class="test-case-duration">Duration: 0.19ms</div>
+        <div class="test-case-duration">Duration: 0.24ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Confirms extractNewDate returns null for dates older than 10 days. While the date tag exists in the source, it's no longer 'new' so the function returns null, preventing the badge from displaying.</p>
+                    <p>Confirms extractNewDate returns null for dates older than 21 days. While the date tag exists in the source, it's no longer 'new' so the function returns null, preventing the badge from displaying.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should extract tagged date even if outside new window</div>
-        <div class="test-case-duration">Duration: 0.09ms</div>
+        <div class="test-case-duration">Duration: 0.12ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
                     <p>Verifies extractTaggedDate retrieves the date string regardless of whether it's within the new window. This function is used for sorting or display purposes where the actual date matters, not just the 'new' status.</p>
                   </div>
                 </details>
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should extract date from a {new:} tag</div>
+        <div class="test-case-duration">Duration: 0.26ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should return null if no tag is present</div>
+        <div class="test-case-duration">Duration: 0.09ms</div>
+        <details class="test-case-description">
+                  <summary>What does this test verify?</summary>
+                  <div class="description-content">
+                    <p>Confirms extractTaggedDate returns null when no date tag exists in the content. This distinguishes between 'no tag present' and 'tag present but expired' scenarios for different handling.</p>
+                  </div>
+                </details>
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should return kind "updated" for {updated:} tags</div>
+        <div class="test-case-duration">Duration: 0.45ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should return kind "new" for {new:} tags</div>
+        <div class="test-case-duration">Duration: 0.07ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should support the HTML comment format for both kinds</div>
+        <div class="test-case-duration">Duration: 0.06ms</div>
+        
         
       </div>
       <div class="test-case passed">
@@ -885,19 +1141,31 @@
         
       </div>
       <div class="test-case passed">
+        <div class="test-case-title">✅ should keep a paragraph that holds only a screenshot</div>
+        <div class="test-case-duration">Duration: 0.60ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
         <div class="test-case-title">✅ should remove new tag from nodes</div>
-        <div class="test-case-duration">Duration: 1.20ms</div>
+        <div class="test-case-duration">Duration: 0.09ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Verifies filterNewComments removes {new:YYYY-MM-DD} and <!-- new:YYYY-MM-DD --> tags from the rendered content. The date tag is metadata, not user-visible content, so it must be stripped before display.</p>
+                    <p>Verifies filterNewComments removes {updated:YYYY-MM-DD} and <!-- updated:YYYY-MM-DD --> tags from the rendered content. The date tag is metadata, not user-visible content, so it must be stripped before display.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
+        <div class="test-case-title">✅ should remove {new:} tags from nodes</div>
+        <div class="test-case-duration">Duration: 0.08ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
         <div class="test-case-title">✅ should replace dynamic placeholders</div>
-        <div class="test-case-duration">Duration: 0.14ms</div>
+        <div class="test-case-duration">Duration: 0.12ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -908,7 +1176,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should filter out empty nodes after removing new tag</div>
-        <div class="test-case-duration">Duration: 0.08ms</div>
+        <div class="test-case-duration">Duration: 0.06ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -919,7 +1187,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle mixed content with new tags and regular text</div>
-        <div class="test-case-duration">Duration: 0.18ms</div>
+        <div class="test-case-duration">Duration: 0.13ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -930,7 +1198,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should wrap H3 questions and answers in div.qa-card</div>
-        <div class="test-case-duration">Duration: 0.15ms</div>
+        <div class="test-case-duration">Duration: 0.13ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -941,7 +1209,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should stop wrapping at next H1, H2, H3, or HR</div>
-        <div class="test-case-duration">Duration: 0.13ms</div>
+        <div class="test-case-duration">Duration: 0.07ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -952,7 +1220,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should leave non-H3 nodes unchanged</div>
-        <div class="test-case-duration">Duration: 0.03ms</div>
+        <div class="test-case-duration">Duration: 0.89ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -963,19 +1231,19 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle empty array</div>
-        <div class="test-case-duration">Duration: 0.03ms</div>
+        <div class="test-case-duration">Duration: 0.10ms</div>
         
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle non-array input</div>
-        <div class="test-case-duration">Duration: 0.03ms</div>
+        <div class="test-case-duration">Duration: 0.05ms</div>
         
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should transform FAQ markdown AST to accordion data</div>
-        <div class="test-case-duration">Duration: 0.24ms</div>
+        <div class="test-case-duration">Duration: 0.57ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -986,7 +1254,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should extract multiple FAQs</div>
-        <div class="test-case-duration">Duration: 0.08ms</div>
+        <div class="test-case-duration">Duration: 0.26ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -997,7 +1265,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should stop at H1, H2, or HR</div>
-        <div class="test-case-duration">Duration: 0.19ms</div>
+        <div class="test-case-duration">Duration: 0.12ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1008,7 +1276,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle FAQs without new tags</div>
-        <div class="test-case-duration">Duration: 0.10ms</div>
+        <div class="test-case-duration">Duration: 0.22ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1019,7 +1287,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should return empty array for non-array input</div>
-        <div class="test-case-duration">Duration: 0.52ms</div>
+        <div class="test-case-duration">Duration: 0.73ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1030,7 +1298,103 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle empty array</div>
-        <div class="test-case-duration">Duration: 0.04ms</div>
+        <div class="test-case-duration">Duration: 0.07ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ lets the keyboard reach code samples, each with its own name</div>
+        <div class="test-case-duration">Duration: 0.74ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ wraps a table in a focusable region named after its question</div>
+        <div class="test-case-duration">Duration: 0.17ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ numbers several tables in one answer so each region name is unique</div>
+        <div class="test-case-duration">Duration: 0.10ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ never uses role="group" (fails axe focus-order-semantics on a focusable wrapper)</div>
+        <div class="test-case-duration">Duration: 0.17ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ is idempotent</div>
+        <div class="test-case-duration">Duration: 0.23ms</div>
+        
+        
+      </div>
+    </div>
+    <div class="test-file">
+      <div class="test-file-header">
+        <div class="test-file-name">/test/unit/renamedQuestions.test.ts</div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
+            3 passed, 0 failed, 0 skipped
+          </span>
+          <span class="test-file-status passed">PASSED</span>
+        </div>
+      </div>
+      
+      <div class="test-case passed">
+        <div class="test-case-title">✅ sends every old address to a question that exists</div>
+        <div class="test-case-duration">Duration: 0.85ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ keeps the section part of an address</div>
+        <div class="test-case-duration">Duration: 0.23ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ leaves other addresses alone</div>
+        <div class="test-case-duration">Duration: 0.08ms</div>
+        
+        
+      </div>
+    </div>
+    <div class="test-file">
+      <div class="test-file-header">
+        <div class="test-file-name">/test/unit/reviewHistory.test.ts</div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
+            4 passed, 0 failed, 0 skipped
+          </span>
+          <span class="test-file-status passed">PASSED</span>
+        </div>
+      </div>
+      
+      <div class="test-case passed">
+        <div class="test-case-title">✅ has at least one review</div>
+        <div class="test-case-duration">Duration: 1.05ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ uses YYYY-MM-DD dates and a summary for every review</div>
+        <div class="test-case-duration">Duration: 0.53ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ is newest first, with no date twice</div>
+        <div class="test-case-duration">Duration: 0.33ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ starts with the FAQ's own lastReviewed date</div>
+        <div class="test-case-duration">Duration: 0.85ms</div>
         
         
       </div>
@@ -1038,301 +1402,38 @@
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">/test/unit/searchConfig.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
-            26 passed, 0 failed, 0 skipped
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
+            3 passed, 0 failed, 0 skipped
           </span>
           <span class="test-file-status passed">PASSED</span>
         </div>
       </div>
       
       <div class="test-case passed">
-        <div class="test-case-title">✅ should have valid threshold value (0-1 range)</div>
-        <div class="test-case-duration">Duration: 0.57ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies fuzzy search threshold is valid.</p>
-                  </div>
-                </details>
+        <div class="test-case-title">✅ has a label and a color for every relevance level, best first</div>
+        <div class="test-case-duration">Duration: 1.12ms</div>
+        
         
       </div>
       <div class="test-case passed">
-        <div class="test-case-title">✅ should have threshold set for balanced fuzzy matching</div>
+        <div class="test-case-title">✅ accepts a two-letter abbreviation such as "AI" or "IT"</div>
+        <div class="test-case-duration">Duration: 0.13ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ shows enough of an answer to judge a result by</div>
         <div class="test-case-duration">Duration: 0.09ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms threshold allows reasonable fuzziness.</p>
-                  </div>
-                </details>
         
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have distance configured</div>
-        <div class="test-case-duration">Duration: 0.07ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies Fuse.js distance setting exists.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have minMatchCharLength configured</div>
-        <div class="test-case-duration">Duration: 0.35ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms minimum match length is set.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should include score in results for ranking</div>
-        <div class="test-case-duration">Duration: 0.16ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies score inclusion setting.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should include matches for highlighting</div>
-        <div class="test-case-duration">Duration: 0.05ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms match data is returned.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should enable sorting for proper rank order</div>
-        <div class="test-case-duration">Duration: 0.09ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies result sorting is enabled.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should ignore location for searching anywhere in text</div>
-        <div class="test-case-duration">Duration: 0.08ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms location-independent search.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have keys array defined</div>
-        <div class="test-case-duration">Duration: 0.17ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies search fields are configured.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should search in question field with higher weight</div>
-        <div class="test-case-duration">Duration: 0.07ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms question field priority.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should search in answer field with lower weight</div>
-        <div class="test-case-duration">Duration: 0.04ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies answer field is included.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should prioritize question over answer (higher weight)</div>
-        <div class="test-case-duration">Duration: 0.03ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms field weighting order.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have weights that sum to approximately 1</div>
-        <div class="test-case-duration">Duration: 0.05ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies normalized field weights.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have relevance labels defined</div>
-        <div class="test-case-duration">Duration: 0.02ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms label configuration exists.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have excellent label with lowest threshold</div>
-        <div class="test-case-duration">Duration: 0.05ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies 'Excellent' threshold value.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have good label</div>
-        <div class="test-case-duration">Duration: 0.04ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms 'Good' label configuration.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have fair label</div>
-        <div class="test-case-duration">Duration: 0.08ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies 'Fair' label configuration.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have partial label as catch-all</div>
-        <div class="test-case-duration">Duration: 0.04ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms 'Partial' is the fallback label.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have ascending threshold order (excellent < good < fair < partial)</div>
-        <div class="test-case-duration">Duration: 0.04ms</div>
-        
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have display settings defined</div>
-        <div class="test-case-duration">Duration: 0.02ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms display configuration exists.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have minimum search length</div>
-        <div class="test-case-duration">Duration: 0.04ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies min search length is set.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have answer preview length</div>
-        <div class="test-case-duration">Duration: 0.03ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms preview length configuration.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have context before match</div>
-        <div class="test-case-duration">Duration: 0.03ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies context before setting.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have context after match</div>
-        <div class="test-case-duration">Duration: 0.03ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms context after setting.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should understand that lower score = better match in Fuse.js</div>
-        <div class="test-case-duration">Duration: 0.02ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Documents Fuse.js scoring behavior.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have threshold that allows fuzzy matching</div>
-        <div class="test-case-duration">Duration: 0.03ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms threshold enables fuzzy search.</p>
-                  </div>
-                </details>
         
       </div>
     </div>
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">/test/unit/useSlugify.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
             14 passed, 0 failed, 0 skipped
           </span>
           <span class="test-file-status passed">PASSED</span>
@@ -1341,7 +1442,7 @@
       
       <div class="test-case passed">
         <div class="test-case-title">✅ should convert text to lowercase</div>
-        <div class="test-case-duration">Duration: 0.60ms</div>
+        <div class="test-case-duration">Duration: 0.95ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1352,7 +1453,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should replace non-alphanumeric characters with hyphens</div>
-        <div class="test-case-duration">Duration: 0.08ms</div>
+        <div class="test-case-duration">Duration: 0.11ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1363,7 +1464,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should remove leading and trailing hyphens</div>
-        <div class="test-case-duration">Duration: 0.05ms</div>
+        <div class="test-case-duration">Duration: 0.06ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1374,7 +1475,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should truncate to maxLength</div>
-        <div class="test-case-duration">Duration: 0.31ms</div>
+        <div class="test-case-duration">Duration: 0.09ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1396,7 +1497,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle empty string</div>
-        <div class="test-case-duration">Duration: 0.04ms</div>
+        <div class="test-case-duration">Duration: 0.05ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1407,7 +1508,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle special characters</div>
-        <div class="test-case-duration">Duration: 0.07ms</div>
+        <div class="test-case-duration">Duration: 0.08ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1418,7 +1519,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle numbers</div>
-        <div class="test-case-duration">Duration: 0.04ms</div>
+        <div class="test-case-duration">Duration: 0.09ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1429,7 +1530,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should combine section and question slugs</div>
-        <div class="test-case-duration">Duration: 0.20ms</div>
+        <div class="test-case-duration">Duration: 0.34ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1440,7 +1541,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle different sections with same question</div>
-        <div class="test-case-duration">Duration: 0.32ms</div>
+        <div class="test-case-duration">Duration: 0.31ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1451,7 +1552,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle special characters in section and question</div>
-        <div class="test-case-duration">Duration: 0.05ms</div>
+        <div class="test-case-duration">Duration: 0.10ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1462,7 +1563,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should use default maxLength of 150</div>
-        <div class="test-case-duration">Duration: 0.03ms</div>
+        <div class="test-case-duration">Duration: 0.04ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1473,7 +1574,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should return slugify and getQuestionId functions</div>
-        <div class="test-case-duration">Duration: 0.04ms</div>
+        <div class="test-case-duration">Duration: 0.05ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1484,7 +1585,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should work correctly when used as composable</div>
-        <div class="test-case-duration">Duration: 0.03ms</div>
+        <div class="test-case-duration">Duration: 0.05ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1496,18 +1597,108 @@
     </div>
     <div class="test-file">
       <div class="test-file-header">
-        <div class="test-file-name">/test/nuxt/DownloadDialog.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
-            28 passed, 2 failed, 0 skipped
+        <div class="test-file-name">/test/unit/whatsNew.test.ts</div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
+            13 passed, 0 failed, 0 skipped
           </span>
-          <span class="test-file-status failed">FAILED</span>
+          <span class="test-file-status passed">PASSED</span>
+        </div>
+      </div>
+      
+      <div class="test-case passed">
+        <div class="test-case-title">✅ has at least one entry</div>
+        <div class="test-case-duration">Duration: 1.09ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ gives every entry a unique id</div>
+        <div class="test-case-duration">Duration: 0.27ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ uses real YYYY-MM-DD dates</div>
+        <div class="test-case-duration">Duration: 2.07ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ fills in every required field</div>
+        <div class="test-case-duration">Duration: 6.14ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ is written newest first, so the source reads like the page</div>
+        <div class="test-case-duration">Duration: 0.29ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ links only to FAQ questions that exist</div>
+        <div class="test-case-duration">Duration: 44.85ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ returns entries newest first</div>
+        <div class="test-case-duration">Duration: 0.44ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ returns a copy, not the source array</div>
+        <div class="test-case-duration">Duration: 0.24ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ returns the newest entry</div>
+        <div class="test-case-duration">Duration: 0.45ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ formats a long date</div>
+        <div class="test-case-duration">Duration: 0.38ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ returns anything else unchanged</div>
+        <div class="test-case-duration">Duration: 0.22ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ formats a short date without leading zeros</div>
+        <div class="test-case-duration">Duration: 0.15ms</div>
+        
+        
+      </div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ tells external links from internal ones</div>
+        <div class="test-case-duration">Duration: 0.15ms</div>
+        
+        
+      </div>
+    </div>
+    <div class="test-file">
+      <div class="test-file-header">
+        <div class="test-file-name">/test/nuxt/DownloadDialog.test.ts</div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
+            27 passed, 0 failed, 0 skipped
+          </span>
+          <span class="test-file-status passed">PASSED</span>
         </div>
       </div>
       
       <div class="test-case passed">
         <div class="test-case-title">✅ should render when modelValue is true</div>
-        <div class="test-case-duration">Duration: 16.90ms</div>
+        <div class="test-case-duration">Duration: 20.34ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1518,7 +1709,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should not render dialog content when modelValue is false</div>
-        <div class="test-case-duration">Duration: 0.74ms</div>
+        <div class="test-case-duration">Duration: 0.77ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1529,7 +1720,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should display dialog title</div>
-        <div class="test-case-duration">Duration: 4.30ms</div>
+        <div class="test-case-duration">Duration: 6.67ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1540,18 +1731,18 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should display description text</div>
-        <div class="test-case-duration">Duration: 5.48ms</div>
+        <div class="test-case-duration">Duration: 4.11ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Verifies the introductory text 'Choose your preferred accessible format...' is displayed below the title. This description helps users understand that all formats are accessible and guides their selection decision.</p>
+                    <p>Verifies the introductory text 'Choose a format...' is displayed below the title. This description helps users understand that all formats are accessible and guides their selection decision.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should display Word Document option</div>
-        <div class="test-case-duration">Duration: 3.10ms</div>
+        <div class="test-case-duration">Duration: 4.10ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1562,7 +1753,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should display Markdown option</div>
-        <div class="test-case-duration">Duration: 3.39ms</div>
+        <div class="test-case-duration">Duration: 4.52ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1573,7 +1764,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should display Plain Text option</div>
-        <div class="test-case-duration">Duration: 3.91ms</div>
+        <div class="test-case-duration">Duration: 6.12ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1584,7 +1775,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should have correct download links</div>
-        <div class="test-case-duration">Duration: 5.15ms</div>
+        <div class="test-case-duration">Duration: 4.39ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1595,7 +1786,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should have download attributes on links</div>
-        <div class="test-case-duration">Duration: 3.68ms</div>
+        <div class="test-case-duration">Duration: 4.53ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1606,7 +1797,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should display accessibility notes for each format</div>
-        <div class="test-case-duration">Duration: 3.35ms</div>
+        <div class="test-case-duration">Duration: 4.79ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1617,7 +1808,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should have expandable Markdown explanation</div>
-        <div class="test-case-duration">Duration: 4.87ms</div>
+        <div class="test-case-duration">Duration: 6.02ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1628,7 +1819,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should explain what Markdown is</div>
-        <div class="test-case-duration">Duration: 2.96ms</div>
+        <div class="test-case-duration">Duration: 3.95ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1639,18 +1830,18 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should include Windows native options</div>
-        <div class="test-case-duration">Duration: 2.88ms</div>
+        <div class="test-case-duration">Duration: 3.26ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Verifies the Markdown explanation lists Windows-specific viewing options: Notepad (built-in plain text), WordPad (built-in), Microsoft Edge (drag & drop viewing), and Visual Studio Code (with 'Open Preview' for formatted view). This helps Windows users view files without additional software.</p>
+                    <p>Verifies the Markdown explanation lists Windows-specific viewing options: Notepad (built-in plain text), Microsoft Edge (drag & drop viewing), and Visual Studio Code (with 'Open Preview' for formatted view). This helps Windows users view files without additional software.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should include macOS native options</div>
-        <div class="test-case-duration">Duration: 2.88ms</div>
+        <div class="test-case-duration">Duration: 2.83ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1661,7 +1852,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should include cross-platform apps</div>
-        <div class="test-case-duration">Duration: 5.62ms</div>
+        <div class="test-case-duration">Duration: 4.68ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1672,7 +1863,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should include online viewers</div>
-        <div class="test-case-duration">Duration: 2.35ms</div>
+        <div class="test-case-duration">Duration: 3.25ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1683,7 +1874,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should include ICJIA markdown viewer as recommended option</div>
-        <div class="test-case-duration">Duration: 2.18ms</div>
+        <div class="test-case-duration">Duration: 3.62ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1694,7 +1885,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should have aria-labelledby for dialog</div>
-        <div class="test-case-duration">Duration: 2.48ms</div>
+        <div class="test-case-duration">Duration: 3.60ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1704,72 +1895,42 @@
         
       </div>
       <div class="test-case passed">
-        <div class="test-case-title">✅ should have download options with role="list"</div>
-        <div class="test-case-duration">Duration: 4.60ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies the container div holding download options has role='list' attribute. Combined with role='listitem' on children, this creates proper list semantics for screen readers to announce 'list of 3 items' when navigating the download options.</p>
-                  </div>
-                </details>
+        <div class="test-case-title">✅ should have the download options in a real list</div>
+        <div class="test-case-duration">Duration: 5.94ms</div>
+        
         
       </div>
       <div class="test-case passed">
-        <div class="test-case-title">✅ should have download options with role="listitem"</div>
-        <div class="test-case-duration">Duration: 2.54ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms each of the three download option anchor elements has role='listitem' attribute. This creates proper ARIA list semantics so screen readers announce position (e.g., '1 of 3') when users navigate between download format choices.</p>
-                  </div>
-                </details>
+        <div class="test-case-title">✅ should keep each download a link (no role that hides it)</div>
+        <div class="test-case-duration">Duration: 3.64ms</div>
+        
         
       </div>
-      <div class="test-case failed">
-        <div class="test-case-title">❌ should have cancel button with aria-label</div>
-        <div class="test-case-duration">Duration: 5.01ms</div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should have cancel button with aria-label</div>
+        <div class="test-case-duration">Duration: 2.82ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
                     <p>Checks the Cancel button includes aria-label='Close download dialog' attribute. Since the button text is just 'Cancel', the aria-label provides additional context that this action closes the dialog rather than canceling a download in progress.</p>
                   </div>
                 </details>
-        <div class="failure-message"><pre>AssertionError: expected false to be true // Object.is equality
-    at /Volumes/satechi/webdev/icjia-accessibility-portal/test/nuxt/DownloadDialog.test.ts:190:34
-    at file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:145:11
-    at file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:915:26
-    at file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:1243:20
-    at new Promise (&lt;anonymous&gt;)
-    at runWithTimeout (file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:1209:10)
-    at file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:1653:37
-    at Traces.$ (file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/vitest/dist/chunks/traces.U4xDYhzZ.js:115:27)
-    at trace (file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/vitest/dist/chunks/test.B8ej_ZHS.js:239:21)
-    at runTest (file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:1653:12)</pre></div>
+        
       </div>
-      <div class="test-case failed">
-        <div class="test-case-title">❌ should emit update:modelValue when cancel is clicked</div>
-        <div class="test-case-duration">Duration: 2.80ms</div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should emit update:modelValue when cancel is clicked</div>
+        <div class="test-case-duration">Duration: 3.69ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
                     <p>Verifies clicking the Cancel button emits an 'update:modelValue' event with value 'false'. This follows Vue 3's v-model pattern where the child component requests the parent to update the modelValue prop, properly closing the dialog.</p>
                   </div>
                 </details>
-        <div class="failure-message"><pre>Error: Cannot call trigger on an empty DOMWrapper.
-    at Object.get (/Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:1574:27)
-    at /Volumes/satechi/webdev/icjia-accessibility-portal/test/nuxt/DownloadDialog.test.ts:199:23
-    at file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:145:11
-    at file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:915:26
-    at file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:1243:20
-    at new Promise (&lt;anonymous&gt;)
-    at runWithTimeout (file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:1209:10)
-    at file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:1653:37
-    at Traces.$ (file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/vitest/dist/chunks/traces.U4xDYhzZ.js:115:27)
-    at trace (file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/vitest/dist/chunks/test.B8ej_ZHS.js:239:21)</pre></div>
+        
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should include tip for screen reader users</div>
-        <div class="test-case-duration">Duration: 4.58ms</div>
+        <div class="test-case-duration">Duration: 5.05ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1780,7 +1941,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should use fullscreen prop for mobile detection</div>
-        <div class="test-case-duration">Duration: 2.36ms</div>
+        <div class="test-case-duration">Duration: 3.04ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1791,7 +1952,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should have responsive CSS classes</div>
-        <div class="test-case-duration">Duration: 2.23ms</div>
+        <div class="test-case-duration">Duration: 3.21ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1802,7 +1963,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should have touch-friendly minimum heights on download options</div>
-        <div class="test-case-duration">Duration: 2.21ms</div>
+        <div class="test-case-duration">Duration: 3.19ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1812,55 +1973,17 @@
         
       </div>
       <div class="test-case passed">
-        <div class="test-case-title">✅ should indicate Markdown is good for LLM input</div>
-        <div class="test-case-duration">Duration: 4.51ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies the Markdown option displays a robot icon badge with 'Great for AI: Ideal for pasting into ChatGPT, Claude, or other LLMs'. This indicates Markdown's clean text format works well for AI language model input without formatting artifacts.</p>
-                  </div>
-                </details>
+        <div class="test-case-title">✅ should not carry advice about AI tools</div>
+        <div class="test-case-duration">Duration: 5.10ms</div>
         
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should indicate Plain Text is good for LLM input</div>
-        <div class="test-case-duration">Duration: 2.11ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies the Plain Text option displays a robot icon badge with 'Great for AI: Perfect for pasting into ChatGPT, Claude, or other LLMs'. Plain text is the most reliable format for AI tools as it has no hidden formatting that could interfere.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should explain how to use with AI assistants</div>
-        <div class="test-case-duration">Duration: 1.97ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms the expanded Markdown section includes step-by-step instructions: 1) Open the file in a text editor, 2) Select all and copy (Ctrl+A, Ctrl+C or Cmd+A, Cmd+C), 3) Paste into AI chat. This practical guidance helps users leverage AI for understanding accessibility requirements.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should mention specific AI tools</div>
-        <div class="test-case-duration">Duration: 2.01ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Checks that the dialog text explicitly mentions current popular AI assistants: ChatGPT, Claude, Gemini, and Copilot. Naming specific tools helps users understand the practical applications and provides searchable terms if they need to learn more.</p>
-                  </div>
-                </details>
         
       </div>
     </div>
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">/test/nuxt/FaqAccordion.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
             7 passed, 0 failed, 0 skipped
           </span>
           <span class="test-file-status passed">PASSED</span>
@@ -1869,7 +1992,7 @@
       
       <div class="test-case passed">
         <div class="test-case-title">✅ should render FAQ items</div>
-        <div class="test-case-duration">Duration: 22.92ms</div>
+        <div class="test-case-duration">Duration: 12.66ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1880,7 +2003,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should display question text</div>
-        <div class="test-case-duration">Duration: 3.54ms</div>
+        <div class="test-case-duration">Duration: 2.83ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1891,7 +2014,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should display new badge when isNew is true</div>
-        <div class="test-case-duration">Duration: 1.36ms</div>
+        <div class="test-case-duration">Duration: 1.02ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1902,7 +2025,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should not display new badge when isNew is false</div>
-        <div class="test-case-duration">Duration: 0.98ms</div>
+        <div class="test-case-duration">Duration: 1.18ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1913,7 +2036,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should generate question IDs correctly</div>
-        <div class="test-case-duration">Duration: 2.02ms</div>
+        <div class="test-case-duration">Duration: 1.78ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1924,7 +2047,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle empty items array</div>
-        <div class="test-case-duration">Duration: 0.63ms</div>
+        <div class="test-case-duration">Duration: 0.48ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1935,7 +2058,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should use sectionId when provided</div>
-        <div class="test-case-duration">Duration: 1.24ms</div>
+        <div class="test-case-duration">Duration: 0.78ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -1947,357 +2070,39 @@
     </div>
     <div class="test-file">
       <div class="test-file-header">
-        <div class="test-file-name">/test/nuxt/search.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
-            31 passed, 0 failed, 0 skipped
+        <div class="test-file-name">/test/nuxt/renderClock.test.ts</div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
+            3 passed, 0 failed, 0 skipped
           </span>
           <span class="test-file-status passed">PASSED</span>
         </div>
       </div>
       
       <div class="test-case passed">
-        <div class="test-case-title">✅ should return results for exact match in question</div>
-        <div class="test-case-duration">Duration: 2.24ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies that searching for exact question text (e.g., 'What is WCAG?') returns the matching FAQ item. The Fuse.js search engine is configured to search the 'question' field with high weight, so exact matches should appear with the best relevance scores.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should return results for partial match</div>
-        <div class="test-case-duration">Duration: 0.52ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms that partial word searches (e.g., 'access' matching 'accessibility') return relevant FAQ items. Fuse.js tokenizes search terms and matches against word fragments, enabling users to find content without typing complete phrases.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should return empty array for no matches</div>
-        <div class="test-case-duration">Duration: 0.81ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies that search queries with no matching content (e.g., 'xyz123nonexistent') return an empty array rather than null or throwing an error. This ensures the UI can safely display 'No results found' messaging.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should search in both question and answer fields</div>
-        <div class="test-case-duration">Duration: 1.08ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms the Fuse.js configuration includes both 'question' and 'answer' keys in its search index. This allows users to find FAQs based on answer content even when the question phrasing doesn't match their search terms.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should return results sorted by score ascending (best match first)</div>
-        <div class="test-case-duration">Duration: 0.41ms</div>
+        <div class="test-case-title">✅ draws the footer year from the shared clock, then follows it</div>
+        <div class="test-case-duration">Duration: 226.98ms</div>
         
         
       </div>
       <div class="test-case passed">
-        <div class="test-case-title">✅ should rank exact question match highest</div>
-        <div class="test-case-duration">Duration: 0.62ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms that an exact match in the question field (weight: 2.0) receives a lower (better) score than partial matches. This prioritizes FAQs where the user's search directly matches what they're looking for.</p>
-                  </div>
-                </details>
+        <div class="test-case-title">✅ uses the year in Chicago, not in UTC</div>
+        <div class="test-case-duration">Duration: 6.63ms</div>
+        
         
       </div>
       <div class="test-case passed">
-        <div class="test-case-title">✅ should rank question matches higher than answer-only matches</div>
-        <div class="test-case-duration">Duration: 0.66ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies the search weighting system where question matches (weight: 2.0) score better than answer-only matches (weight: 1.0). Users typically search using question phrasing, so question matches are more likely to be what they want.</p>
-                  </div>
-                </details>
+        <div class="test-case-title">✅ judges the New and Updated chips by the time it is given</div>
+        <div class="test-case-duration">Duration: 0.46ms</div>
         
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should order results from closest to partial match</div>
-        <div class="test-case-duration">Duration: 0.95ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms the search results array is sorted so items with the lowest Fuse.js scores (best matches) appear before items with higher scores (weaker matches). This ordering is critical for displaying the most helpful results first.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should include score in results</div>
-        <div class="test-case-duration">Duration: 1.34ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies each search result object includes the 'score' property from Fuse.js. This score (0-1 range) is used for relevance labeling (Excellent/Good/Fair/Partial) and allows the UI to communicate match quality to users.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should have scores between 0 and 1</div>
-        <div class="test-case-duration">Duration: 1.15ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms Fuse.js scores are normalized to the 0-1 range where 0 represents a perfect match and 1 represents no match. This normalization enables consistent thresholding and relevance labeling across different search queries.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should return best matches with scores below threshold</div>
-        <div class="test-case-duration">Duration: 0.33ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies the search threshold (0.6 by default) filters out weak matches. Results with scores above 0.6 are considered too weak to be useful and are excluded, preventing users from seeing irrelevant FAQ items.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should include match indices in results</div>
-        <div class="test-case-duration">Duration: 0.28ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms Fuse.js returns 'matches' array with 'indices' property indicating exact character positions where the search term was found. This data enables the UI to highlight matched text within questions and answers.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should provide match positions for highlighting</div>
-        <div class="test-case-duration">Duration: 0.23ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies the indices arrays contain [start, end] tuples marking matched text ranges. The search results page uses these positions to wrap matched text in <mark> elements for visual highlighting of relevant terms.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should identify which key matched</div>
-        <div class="test-case-duration">Duration: 0.20ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms each match object includes a 'key' property indicating whether the match occurred in 'question' or 'answer' field. This allows the UI to show different highlighting or messaging based on where the match was found.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should find results with typos</div>
-        <div class="test-case-duration">Duration: 0.24ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies Fuse.js fuzzy matching handles common spelling errors (e.g., 'accessability' matching 'accessibility'). The fuzzy threshold allows for character substitutions, insertions, and deletions typical of user typos.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should find results with partial words</div>
-        <div class="test-case-duration">Duration: 0.23ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms partial word searches (e.g., 'comply' matching 'compliance') return relevant results. This substring matching is important because users often don't know the exact terminology used in FAQ questions.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should handle case-insensitive search</div>
-        <div class="test-case-duration">Duration: 0.32ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies the search is case-insensitive so 'WCAG', 'wcag', and 'Wcag' all return the same results. This matches user expectations and prevents missed results due to capitalization differences.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should label very close matches as Excellent</div>
-        <div class="test-case-duration">Duration: 0.07ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms scores below 0.1 are labeled as 'Excellent' match quality. These near-perfect matches occur when the search term closely matches question or answer text with minimal fuzzy distance.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should label good matches appropriately</div>
-        <div class="test-case-duration">Duration: 0.05ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies scores between 0.1 and 0.3 are labeled as 'Good' match quality. These strong matches indicate the search term was found with minor variations or as part of longer text passages.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should label fair matches appropriately</div>
-        <div class="test-case-duration">Duration: 0.05ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms scores between 0.3 and 0.5 are labeled as 'Fair' match quality. These moderate matches may involve word fragments, synonyms, or partial phrase matches that are still likely relevant.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should label weak matches as Partial</div>
-        <div class="test-case-duration">Duration: 0.05ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies scores above 0.5 (but below the 0.6 threshold) are labeled as 'Partial' match quality. These weaker matches may be tangentially related and are shown last in results with reduced visual prominence.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should handle undefined score</div>
-        <div class="test-case-duration">Duration: 0.05ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms the relevance labeling function handles edge cases where the score property is undefined or null. This prevents runtime errors when processing malformed search results or edge cases in the Fuse.js output.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should return results quickly for small datasets</div>
-        <div class="test-case-duration">Duration: 0.44ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies search execution completes within acceptable time limits (typically <100ms) for the FAQ dataset. Since the FAQ list is relatively small (<200 items), Fuse.js should provide near-instantaneous results for good user experience.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should handle multiple sequential searches</div>
-        <div class="test-case-duration">Duration: 1.07ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms the search engine handles rapid consecutive searches without memory leaks, race conditions, or accumulated state. Users may type quickly, triggering multiple searches in succession as they refine their query.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should handle empty search query</div>
-        <div class="test-case-duration">Duration: 0.07ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies an empty string search returns an empty results array without errors. The search input may be cleared by users, and the system should gracefully reset to showing no results rather than all FAQs.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should handle single character search</div>
-        <div class="test-case-duration">Duration: 0.14ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms single-character searches (e.g., 'a') work correctly, typically returning empty results since the minimum match length is usually 2-3 characters. This prevents overwhelming users with irrelevant matches.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should handle special characters</div>
-        <div class="test-case-duration">Duration: 0.13ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies symbols like ?, !, @, #, $, %, &, *, () are either removed or converted to hyphens. Special characters must be handled to create valid HTML ID attributes and URL fragments.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should handle very long search queries</div>
-        <div class="test-case-duration">Duration: 4.22ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms the search engine handles unusually long queries (100+ characters) without performance degradation or crashes. While rare, users may paste full sentences or paragraphs into the search box.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should handle search with numbers</div>
-        <div class="test-case-duration">Duration: 0.33ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies numeric searches (e.g., '2026', '2.1') return relevant FAQs containing those numbers. Compliance deadlines, WCAG versions, and other numeric references should be searchable.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should preserve section information in results</div>
-        <div class="test-case-duration">Duration: 0.16ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Confirms each search result includes the 'section' property indicating which FAQ category (Executive Summary, Compliance Requirements, etc.) the item belongs to. This context helps users evaluate result relevance.</p>
-                  </div>
-                </details>
-        
-      </div>
-      <div class="test-case passed">
-        <div class="test-case-title">✅ should include isNew flag in results</div>
-        <div class="test-case-duration">Duration: 1.25ms</div>
-        <details class="test-case-description">
-                  <summary>What does this test verify?</summary>
-                  <div class="description-content">
-                    <p>Verifies search results preserve the 'isNew' boolean flag from the original FAQ data. This allows the search results page to display 'New' badges on recently added items, maintaining visual consistency with the main FAQ page.</p>
-                  </div>
-                </details>
         
       </div>
     </div>
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">/test/nuxt/useDeadlineCountdown.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
             9 passed, 0 failed, 0 skipped
           </span>
           <span class="test-file-status passed">PASSED</span>
@@ -2306,29 +2111,29 @@
       
       <div class="test-case passed">
         <div class="test-case-title">✅ should calculate days remaining correctly</div>
-        <div class="test-case-duration">Duration: 2.69ms</div>
+        <div class="test-case-duration">Duration: 2.61ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Verifies days until the April 24, 2026 deadline are calculated accurately using Chicago timezone (America/Chicago, CDT = UTC-5). The calculation divides milliseconds difference by (1000 * 60 * 60 * 24) and floors the result to get whole days.</p>
+                    <p>Verifies days until the April 26, 2027 deadline are calculated accurately using Chicago timezone (America/Chicago, CDT = UTC-5). The calculation divides milliseconds difference by (1000 * 60 * 60 * 24) and floors the result to get whole days.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should return 0 days when deadline has passed</div>
-        <div class="test-case-duration">Duration: 1.13ms</div>
+        <div class="test-case-duration">Duration: 0.54ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Confirms that when the current date is past April 24, 2026 in Chicago timezone, daysRemaining returns 0 rather than negative numbers. This ensures the UI displays sensible information post-deadline.</p>
+                    <p>Confirms that when the current date is past April 26, 2027 in Chicago timezone, daysRemaining returns 0 rather than negative numbers. This ensures the UI displays sensible information post-deadline.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should format days remaining text correctly</div>
-        <div class="test-case-duration">Duration: 0.84ms</div>
+        <div class="test-case-duration">Duration: 0.27ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2339,7 +2144,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should format "1 day" correctly</div>
-        <div class="test-case-duration">Duration: 0.65ms</div>
+        <div class="test-case-duration">Duration: 0.19ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2350,7 +2155,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should format "less than 1 day" when less than 24 hours remain</div>
-        <div class="test-case-duration">Duration: 0.61ms</div>
+        <div class="test-case-duration">Duration: 0.19ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2361,18 +2166,18 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should show deadline passed message when deadline has passed</div>
-        <div class="test-case-duration">Duration: 0.56ms</div>
+        <div class="test-case-duration">Duration: 0.16ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Confirms daysRemainingText returns 'the deadline has passed' when the current date is beyond April 24, 2026 CDT. This message replaces the countdown on the homepage after the compliance deadline.</p>
+                    <p>Confirms daysRemainingText returns 'the deadline has passed' when the current date is beyond April 26, 2027 CDT. This message replaces the countdown on the homepage after the compliance deadline.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should provide urgency text for different time ranges</div>
-        <div class="test-case-duration">Duration: 1.56ms</div>
+        <div class="test-case-duration">Duration: 0.82ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2383,22 +2188,22 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should update deadlinePassed correctly</div>
-        <div class="test-case-duration">Duration: 0.33ms</div>
+        <div class="test-case-duration">Duration: 0.57ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Confirms the deadlinePassed reactive boolean correctly reflects whether the current date is before (false) or after (true) the April 24, 2026 deadline. This flag controls conditional UI rendering throughout the portal.</p>
+                    <p>Confirms the deadlinePassed reactive boolean correctly reflects whether the current date is before (false) or after (true) the April 26, 2027 deadline. This flag controls conditional UI rendering throughout the portal.</p>
                   </div>
                 </details>
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should use Chicago timezone (America/Chicago) for all calculations</div>
-        <div class="test-case-duration">Duration: 0.41ms</div>
+        <div class="test-case-duration">Duration: 0.63ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
-                    <p>Verifies the deadline timestamp uses explicit CDT offset (-05:00) for April dates. Tests 11:59 PM on April 23 (not passed) vs 12:01 AM on April 24 (passed) to confirm timezone boundary handling. Illinois state agencies operate in Central Time.</p>
+                    <p>Verifies the deadline timestamp uses explicit CDT offset (-05:00) for April dates. Tests 11:59 PM on April 25 (not passed) vs 12:01 AM on April 26 (passed) to confirm timezone boundary handling. Illinois state agencies operate in Central Time.</p>
                   </div>
                 </details>
         
@@ -2407,8 +2212,8 @@
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">/test/nuxt/useFaqCollapse.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
             10 passed, 0 failed, 0 skipped
           </span>
           <span class="test-file-status passed">PASSED</span>
@@ -2417,7 +2222,7 @@
       
       <div class="test-case passed">
         <div class="test-case-title">✅ should initialize with collapseSignal at 0</div>
-        <div class="test-case-duration">Duration: 3.21ms</div>
+        <div class="test-case-duration">Duration: 0.78ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2428,7 +2233,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should initialize with openAccordion as null</div>
-        <div class="test-case-duration">Duration: 0.78ms</div>
+        <div class="test-case-duration">Duration: 0.47ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2439,7 +2244,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should increment collapseSignal when collapseAll is called</div>
-        <div class="test-case-duration">Duration: 0.39ms</div>
+        <div class="test-case-duration">Duration: 0.21ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2450,7 +2255,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should reset openAccordion when collapseAll is called</div>
-        <div class="test-case-duration">Duration: 0.48ms</div>
+        <div class="test-case-duration">Duration: 0.27ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2461,7 +2266,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should set open accordion correctly</div>
-        <div class="test-case-duration">Duration: 0.37ms</div>
+        <div class="test-case-duration">Duration: 0.48ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2472,7 +2277,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should close accordion when setOpenAccordion is called with undefined</div>
-        <div class="test-case-duration">Duration: 0.08ms</div>
+        <div class="test-case-duration">Duration: 0.13ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2483,7 +2288,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should check if panel is open correctly</div>
-        <div class="test-case-duration">Duration: 0.12ms</div>
+        <div class="test-case-duration">Duration: 0.27ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2494,7 +2299,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should get open panel index correctly</div>
-        <div class="test-case-duration">Duration: 0.07ms</div>
+        <div class="test-case-duration">Duration: 0.32ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2505,7 +2310,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should return undefined when no panel is open</div>
-        <div class="test-case-duration">Duration: 0.11ms</div>
+        <div class="test-case-duration">Duration: 0.39ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2516,7 +2321,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle multiple accordions correctly</div>
-        <div class="test-case-duration">Duration: 0.14ms</div>
+        <div class="test-case-duration">Duration: 0.30ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2529,59 +2334,50 @@
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">/test/nuxt/usePrintLinks.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
-            4 passed, 3 failed, 0 skipped
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
+            7 passed, 0 failed, 0 skipped
           </span>
-          <span class="test-file-status failed">FAILED</span>
+          <span class="test-file-status passed">PASSED</span>
         </div>
       </div>
       
-      <div class="test-case failed">
-        <div class="test-case-title">❌ should append URL to external links</div>
-        <div class="test-case-duration">Duration: 617.00ms</div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should append URL to external links</div>
+        <div class="test-case-duration">Duration: 613.56ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
                     <p>Verifies that external links (href starting with http:// or https://) have their full URL appended in parentheses after the link text for print view. Example: 'Visit WCAG (https://www.w3.org/WAI/WCAG21/)'. This ensures printed documents contain accessible URLs.</p>
                   </div>
                 </details>
-        <div class="failure-message"><pre>AssertionError: expected 'Example Link' to contain 'https://example.com'
-    at /Volumes/satechi/webdev/icjia-accessibility-portal/test/nuxt/usePrintLinks.test.ts:49:24
-    at file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:915:20</pre></div>
+        
       </div>
-      <div class="test-case failed">
-        <div class="test-case-title">❌ should handle links without text by using URL</div>
-        <div class="test-case-duration">Duration: 608.05ms</div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should handle links without text by using URL</div>
+        <div class="test-case-duration">Duration: 603.26ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
                     <p>Confirms that anchor elements with empty or whitespace-only text content are given the URL as their visible text. This prevents blank clickable areas and ensures all links are visible in print output.</p>
                   </div>
                 </details>
-        <div class="failure-message"><pre>AssertionError: expected '' to contain 'https://example.com'
-    at /Volumes/satechi/webdev/icjia-accessibility-portal/test/nuxt/usePrintLinks.test.ts:75:24
-    at file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:915:20</pre></div>
+        
       </div>
-      <div class="test-case failed">
-        <div class="test-case-title">❌ should style internal links as bold text</div>
-        <div class="test-case-duration">Duration: 609.94ms</div>
+      <div class="test-case passed">
+        <div class="test-case-title">✅ should style internal links as bold text</div>
+        <div class="test-case-duration">Duration: 605.38ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
                     <p>Verifies that internal links (relative URLs or same-domain) are styled with bold text rather than showing URLs. Internal navigation isn't useful in printed documents, so bold styling indicates linked content without cluttering with URLs.</p>
                   </div>
                 </details>
-        <div class="failure-message"><pre>AssertionError: expected [] to include 'print-internal-link'
-    at Proxy.&lt;anonymous&gt; (file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/expect/dist/index.js:1252:15)
-    at Proxy.&lt;anonymous&gt; (file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/expect/dist/index.js:1090:14)
-    at Proxy.methodWrapper (file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/chai/index.js:1700:25)
-    at /Volumes/satechi/webdev/icjia-accessibility-portal/test/nuxt/usePrintLinks.test.ts:97:30
-    at file:///Volumes/satechi/webdev/icjia-accessibility-portal/node_modules/@vitest/runner/dist/index.js:915:20</pre></div>
+        
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should not duplicate URLs if already appended</div>
-        <div class="test-case-duration">Duration: 609.00ms</div>
+        <div class="test-case-duration">Duration: 603.84ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2592,7 +2388,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should add text to empty table headers</div>
-        <div class="test-case-duration">Duration: 606.23ms</div>
+        <div class="test-case-duration">Duration: 604.12ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2603,7 +2399,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle headers with only HTML comments</div>
-        <div class="test-case-duration">Duration: 606.16ms</div>
+        <div class="test-case-duration">Duration: 603.15ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2614,7 +2410,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should provide text content for empty table headers without aria-label</div>
-        <div class="test-case-duration">Duration: 605.99ms</div>
+        <div class="test-case-duration">Duration: 602.69ms</div>
         
         
       </div>
@@ -2622,8 +2418,8 @@
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">/test/nuxt/useSeo.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
             15 passed, 0 failed, 0 skipped
           </span>
           <span class="test-file-status passed">PASSED</span>
@@ -2632,7 +2428,7 @@
       
       <div class="test-case passed">
         <div class="test-case-title">✅ should set basic SEO meta tags with default values</div>
-        <div class="test-case-duration">Duration: 1.02ms</div>
+        <div class="test-case-duration">Duration: 0.90ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2643,7 +2439,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should set custom title with site name suffix</div>
-        <div class="test-case-duration">Duration: 0.23ms</div>
+        <div class="test-case-duration">Duration: 0.21ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2654,7 +2450,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should set custom description</div>
-        <div class="test-case-duration">Duration: 0.17ms</div>
+        <div class="test-case-duration">Duration: 0.24ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2665,7 +2461,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should build full URL from relative path</div>
-        <div class="test-case-duration">Duration: 0.30ms</div>
+        <div class="test-case-duration">Duration: 0.20ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2676,7 +2472,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle URL with leading slash</div>
-        <div class="test-case-duration">Duration: 0.45ms</div>
+        <div class="test-case-duration">Duration: 0.43ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2687,7 +2483,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle URL without leading slash</div>
-        <div class="test-case-duration">Duration: 0.28ms</div>
+        <div class="test-case-duration">Duration: 0.14ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2698,7 +2494,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should build image URL from relative path</div>
-        <div class="test-case-duration">Duration: 0.27ms</div>
+        <div class="test-case-duration">Duration: 0.17ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2709,7 +2505,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should use absolute image URL as-is</div>
-        <div class="test-case-duration">Duration: 0.18ms</div>
+        <div class="test-case-duration">Duration: 0.15ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2720,7 +2516,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle keywords array</div>
-        <div class="test-case-duration">Duration: 0.82ms</div>
+        <div class="test-case-duration">Duration: 0.47ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2731,7 +2527,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle article type with published time</div>
-        <div class="test-case-duration">Duration: 0.29ms</div>
+        <div class="test-case-duration">Duration: 0.32ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2742,7 +2538,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle noindex and nofollow flags</div>
-        <div class="test-case-duration">Duration: 0.25ms</div>
+        <div class="test-case-duration">Duration: 0.13ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2753,19 +2549,19 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle noindex only</div>
-        <div class="test-case-duration">Duration: 0.23ms</div>
+        <div class="test-case-duration">Duration: 0.09ms</div>
         
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle nofollow only</div>
-        <div class="test-case-duration">Duration: 0.18ms</div>
+        <div class="test-case-duration">Duration: 0.09ms</div>
         
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should set custom author</div>
-        <div class="test-case-duration">Duration: 0.26ms</div>
+        <div class="test-case-duration">Duration: 0.11ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2776,7 +2572,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle all options together</div>
-        <div class="test-case-duration">Duration: 0.48ms</div>
+        <div class="test-case-duration">Duration: 0.11ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2789,8 +2585,8 @@
     <div class="test-file">
       <div class="test-file-header">
         <div class="test-file-name">/test/nuxt/useStructuredData.test.ts</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span style="font-size: 0.85rem; color: #6c757d;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;">
+          <span style="font-size: 0.85rem; color: #495057;">
             21 passed, 0 failed, 0 skipped
           </span>
           <span class="test-file-status passed">PASSED</span>
@@ -2799,7 +2595,7 @@
       
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle empty FAQ array</div>
-        <div class="test-case-duration">Duration: 0.93ms</div>
+        <div class="test-case-duration">Duration: 0.89ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2810,7 +2606,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle FAQ items</div>
-        <div class="test-case-duration">Duration: 0.22ms</div>
+        <div class="test-case-duration">Duration: 0.25ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2821,7 +2617,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle single FAQ item</div>
-        <div class="test-case-duration">Duration: 0.14ms</div>
+        <div class="test-case-duration">Duration: 0.12ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2832,7 +2628,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle FAQ with special characters</div>
-        <div class="test-case-duration">Duration: 0.22ms</div>
+        <div class="test-case-duration">Duration: 0.15ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2843,7 +2639,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should work with default values</div>
-        <div class="test-case-duration">Duration: 0.22ms</div>
+        <div class="test-case-duration">Duration: 0.19ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2854,7 +2650,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle custom organization name</div>
-        <div class="test-case-duration">Duration: 0.13ms</div>
+        <div class="test-case-duration">Duration: 0.19ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2865,7 +2661,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle custom URL</div>
-        <div class="test-case-duration">Duration: 0.26ms</div>
+        <div class="test-case-duration">Duration: 0.13ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2876,7 +2672,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle custom logo</div>
-        <div class="test-case-duration">Duration: 0.31ms</div>
+        <div class="test-case-duration">Duration: 0.20ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2887,19 +2683,19 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle logo with leading slash</div>
-        <div class="test-case-duration">Duration: 0.55ms</div>
+        <div class="test-case-duration">Duration: 0.42ms</div>
         
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle logo without leading slash</div>
-        <div class="test-case-duration">Duration: 0.48ms</div>
+        <div class="test-case-duration">Duration: 0.16ms</div>
         
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle custom description</div>
-        <div class="test-case-duration">Duration: 0.70ms</div>
+        <div class="test-case-duration">Duration: 0.08ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2910,7 +2706,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle contact point</div>
-        <div class="test-case-duration">Duration: 0.46ms</div>
+        <div class="test-case-duration">Duration: 0.07ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2921,7 +2717,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle all options together</div>
-        <div class="test-case-duration">Duration: 0.32ms</div>
+        <div class="test-case-duration">Duration: 0.10ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2932,7 +2728,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should work without search URL</div>
-        <div class="test-case-duration">Duration: 0.29ms</div>
+        <div class="test-case-duration">Duration: 0.32ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2943,7 +2739,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle search URL with leading slash</div>
-        <div class="test-case-duration">Duration: 0.17ms</div>
+        <div class="test-case-duration">Duration: 0.16ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2954,13 +2750,13 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle search URL without leading slash</div>
-        <div class="test-case-duration">Duration: 0.28ms</div>
+        <div class="test-case-duration">Duration: 0.11ms</div>
         
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle empty breadcrumb array</div>
-        <div class="test-case-duration">Duration: 0.19ms</div>
+        <div class="test-case-duration">Duration: 0.11ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2971,7 +2767,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle single breadcrumb</div>
-        <div class="test-case-duration">Duration: 0.21ms</div>
+        <div class="test-case-duration">Duration: 0.14ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2982,7 +2778,7 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle multiple breadcrumbs</div>
-        <div class="test-case-duration">Duration: 0.16ms</div>
+        <div class="test-case-duration">Duration: 0.18ms</div>
         <details class="test-case-description">
                   <summary>What does this test verify?</summary>
                   <div class="description-content">
@@ -2993,21 +2789,21 @@
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle breadcrumbs with URLs with leading slash</div>
-        <div class="test-case-duration">Duration: 0.15ms</div>
+        <div class="test-case-duration">Duration: 0.10ms</div>
         
         
       </div>
       <div class="test-case passed">
         <div class="test-case-title">✅ should handle breadcrumbs with URLs without leading slash</div>
-        <div class="test-case-duration">Duration: 0.14ms</div>
+        <div class="test-case-duration">Duration: 0.09ms</div>
         
         
       </div>
     </div>
     
     <footer>
-      <p>Generated on 1/26/2026, 11:40:58 AM</p>
-      <p>Total duration: 6.45 seconds</p>
+      <p>Generated on 1/1/2027, 10:12:48 AM</p>
+      <p>Total duration: 5.75 seconds</p>
     </footer>
     </main>
   </div>

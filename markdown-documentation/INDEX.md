@@ -160,7 +160,8 @@ This repo includes both. Use prompts when you want an LLM to implement a feature
 #### Work with search functionality
 
 👉 **[ARCHITECTURE_GUIDE.md](ARCHITECTURE_GUIDE.md)** - Section 11: Search Functionality  
-👉 Edit `search.config.json` for Fuse.js configuration  
+👉 Edit `app/utils/faqSearch.ts` for how matches are found and ranked  
+👉 Edit `search.config.json` for the relevance labels and preview length  
 👉 Edit `app/pages/search.vue` for search UI
 
 #### Build a similar app

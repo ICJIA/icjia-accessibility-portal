@@ -4,12 +4,17 @@
  * in FAQ and links content areas for security and UX. Also handles internal FAQ anchor links.
  */
 
+import { currentAnchor } from "~/utils/renamedQuestions";
+
 /**
  * Finds a FAQ question element by anchor ID, searching across all sections
- * @param {string} anchorId - The anchor ID (without #)
+ * @param {string} requestedId - The anchor ID (without #)
  * @returns {HTMLElement | null} The matching FAQ panel element or null
  */
-const findFaqQuestionById = (anchorId: string): HTMLElement | null => {
+const findFaqQuestionById = (requestedId: string): HTMLElement | null => {
+  // A renamed question is found by its new address
+  const anchorId = currentAnchor(requestedId);
+
   // First try exact match
   let element = document.getElementById(anchorId);
   if (element && element.classList.contains('faq-panel')) {
@@ -303,15 +308,20 @@ const processLinks = () => {
  * // No manual configuration needed
  * ```
  */
-export default defineNuxtPlugin(() => {
+export default defineNuxtPlugin((nuxtApp) => {
   // Process links when DOM is ready
   if (typeof window !== 'undefined') {
+    // Read now: while the page hydrates, the router takes the hash out of the
+    // address for a moment, so neither a component's onMounted nor the hook
+    // below can rely on finding it there.
+    const initialHash = window.location.hash;
+
     /**
      * Handles initial page load with hash (for direct navigation to FAQ questions)
      * @returns {void}
      */
     const handleInitialHash = () => {
-      const hash = window.location.hash;
+      const hash = initialHash;
       if (hash && hash.startsWith('#')) {
         const anchorId = hash.substring(1);
         if (anchorId) {
@@ -363,9 +373,6 @@ export default defineNuxtPlugin(() => {
     // Add global click handler with capture
     document.addEventListener('click', globalClickHandler, { capture: true });
 
-    // Process immediately
-    setTimeout(processLinks, 100);
-
     // Process links after Vue updates (for dynamic content)
     const observer = new MutationObserver(() => {
       processLinks();
@@ -387,16 +394,23 @@ export default defineNuxtPlugin(() => {
       });
     };
 
-    // Start observing when DOM is ready
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => {
-        observeContent();
-        handleInitialHash();
-      });
-    } else {
+    // Only once the page is hydrated: changing links before that made Vue report
+    // a hydration mismatch.
+    let hydrated = false;
+    nuxtApp.hook('app:suspense:resolve', () => {
+      if (hydrated) return;
+      hydrated = true;
       observeContent();
+      processLinks();
       handleInitialHash();
-    }
+    });
+
+    // And again after each move to another page, which has links of its own.
+    nuxtApp.hook('page:finish', () => {
+      if (!hydrated) return;
+      observeContent();
+      processLinks();
+    });
 
     // Clean up global listeners on page hide to support bfcache
     window.addEventListener('pagehide', () => {

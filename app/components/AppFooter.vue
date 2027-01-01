@@ -8,12 +8,11 @@
           target="_blank"
           rel="noopener noreferrer"
           class="copyright-link"
-          :aria-label="`${currentYear} Illinois Criminal Justice Information Authority (opens in new tab)`"
         >
           <v-icon size="16" class="mr-1" aria-hidden="true" :icon="mdiCopyright" />
           <span
             >{{ currentYear }} Illinois Criminal Justice Information
-            Authority</span
+            Authority<span class="sr-only"> (opens in a new tab)</span></span
           >
         </a>
       </div>
@@ -23,7 +22,7 @@
         <a
           href="/trust"
           class="footer-link"
-          :aria-current="route.path === '/trust' ? 'page' : undefined"
+          :aria-current="currentPath === '/trust' ? 'page' : undefined"
         >
           <v-icon size="16" class="mr-1" aria-hidden="true" :icon="mdiShieldCheckOutline" />
           <span>Can I trust this?</span>
@@ -32,7 +31,7 @@
         <a
           href="/whats-new"
           class="footer-link"
-          :aria-current="route.path === '/whats-new' ? 'page' : undefined"
+          :aria-current="currentPath === '/whats-new' ? 'page' : undefined"
         >
           <v-icon size="16" class="mr-1" aria-hidden="true" :icon="mdiUpdate" />
           <span>What's New</span>
@@ -134,11 +133,11 @@
 import { ref } from "vue";
 import { mdiShieldCheckOutline, mdiUpdate, mdiCopyright, mdiMagnify, mdiPrinter, mdiDownload, mdiFileCheckOutline, mdiFileDocumentOutline, mdiCheckCircle, mdiGithub, mdiOpenInNew } from '~/utils/icons'
 
-/** Current route, for aria-current on the What's New link */
-const route = useRoute();
+/** Current page, for aria-current */
+const currentPath = useCurrentPath();
 
-/** @type {number} Current year for copyright display */
-const currentYear = new Date().getFullYear();
+/** Current year for the copyright line */
+const currentYear = useCurrentYear();
 
 /** @type {Ref<boolean>} Download dialog visibility state */
 const showDownloadDialog = ref(false);
