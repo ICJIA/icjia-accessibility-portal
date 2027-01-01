@@ -2,16 +2,8 @@
   <v-container>
     <div class="pk-page">
       <div class="pk-page-inner">
-        <!-- Countdown Timer - ClientOnly to avoid hydration mismatch (timer differs server vs client) -->
-        <ClientOnly>
-          <CountdownTimer compact />
-          <template #fallback>
-            <div class="countdown-fallback">
-              <p class="pk-label">Countdown to WCAG 2.1 AA Compliance</p>
-              <v-progress-circular indeterminate color="white" size="32" width="3" aria-label="Loading countdown" />
-            </div>
-          </template>
-        </ClientOnly>
+        <!-- Prerendered with blank numbers, which the browser fills in -->
+        <CountdownTimer compact />
 
         <!-- Shared FAQ experience (disclaimer, sort, review panel, sections) — also used on the homepage -->
         <FaqBrowser title-tag="h1" inject-faq-schema />

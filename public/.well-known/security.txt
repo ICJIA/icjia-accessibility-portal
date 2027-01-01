@@ -1,6 +1,8 @@
 # Security contact for accessibility.icjia.app (RFC 9116)
-# To report a security problem with this site, email the address below.
-Contact: mailto:christopher.schweda@illinois.gov
+# To report a security problem with this site, open an issue at the address
+# below. Issues are public: say that you found a problem and ask for a private
+# way to send the details. ICJIA staff: file a Freshservice ticket.
+Contact: https://github.com/ICJIA/icjia-accessibility-portal/issues
 Expires: 2027-11-25T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://accessibility.icjia.app/.well-known/security.txt

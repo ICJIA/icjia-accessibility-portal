@@ -3,7 +3,7 @@ title: Accessibility Links
 description: A collection of helpful accessibility resources and links
 ---
 
-A curated collection of links for website and content accessibility compliance, with a focus on ADA Title II requirements and WCAG 2.1 guidelines.
+A curated collection of links for website and content accessibility compliance, with a focus on ADA Title II, the Illinois standards (IITAA), and WCAG 2.1.
 
 ---
 
@@ -13,7 +13,8 @@ A curated collection of links for website and content accessibility compliance, 
 
 - <a href="https://www.ada.gov/title-ii-web-rule/" target="_blank" rel="noopener noreferrer">**ADA.gov - Webinar: Title II Web & Mobile App Accessibility Rule**</a> — DOJ's recorded summary of the rule
 - <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener noreferrer">**ADA.gov - Fact Sheet: Web Content and Mobile Apps Rule**</a> — Plain language summary of requirements and exceptions
-- <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">**Federal Register - Final Rule (April 24, 2024)**</a> — Complete legal text of the rule
+- <a href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state" target="_blank" rel="noopener noreferrer">**Federal Register - Final Rule (April 24, 2024)**</a> — Full text as first published, with DOJ's explanation (its compliance dates were later extended; see below)
+- <a href="https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H" target="_blank" rel="noopener noreferrer">**eCFR - 28 CFR Part 35, Subpart H**</a> — The rule as it reads today, with the current compliance dates
 
 ### Key Compliance Dates
 
@@ -28,6 +29,15 @@ A curated collection of links for website and content accessibility compliance, 
 
 - <a href="https://www.levelaccess.com/blog/ada-title-ii-updates/" target="_blank" rel="noopener noreferrer">**Level Access - ADA Title II Requirements Guide**</a> — Comprehensive breakdown with compliance steps
 - <a href="https://www.deque.com/blog/ada-title-ii-urgent-digital-accessibility-requirements-for-us-state-and-local-governments-and-their-third-party-vendors/" target="_blank" rel="noopener noreferrer">**Deque - ADA Title II Requirements for Government**</a> — Focus on third-party vendor requirements (written before the April 2026 extension, so its dates are a year early)
+
+---
+
+## Illinois Requirements (IITAA)
+
+- <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa.html" target="_blank" rel="noopener noreferrer">**Illinois DoIT - IITAA**</a> — Overview of the Illinois Information Technology Accessibility Act
+- <a href="https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-2-1-standards.html" target="_blank" rel="noopener noreferrer">**Illinois DoIT - IITAA 2.1 Standards**</a> — The state standards, based on WCAG 2.1 Level AA
+- <a href="https://doit.illinois.gov/initiatives/accessibility/guides.html" target="_blank" rel="noopener noreferrer">**Illinois DoIT - Accessibility Guides**</a> — How to create accessible web pages and documents
+- <a href="https://doit.illinois.gov/initiatives/accessibility/testing.html" target="_blank" rel="noopener noreferrer">**Illinois DoIT - Accessibility Testing**</a> — How to test web pages and web apps
 
 ---
 
@@ -102,7 +112,8 @@ A curated collection of links for website and content accessibility compliance, 
 
 ### Testing Tools
 
-- <a href="https://pac.pdf-accessibility.org/" target="_blank" rel="noopener noreferrer">**PAC 2026 (PDF Accessibility Checker)**</a> — Free PDF/UA validator
+- <a href="https://pac.pdf-accessibility.org/" target="_blank" rel="noopener noreferrer">**PAC 2026 (PDF Accessibility Checker)**</a> — Free PDF/UA validator (Windows only)
+- <a href="https://audit.icjia.app" target="_blank" rel="noopener noreferrer">**ICJIA File Accessibility Audit**</a> — Free checker for PDF, Word, PowerPoint, and Excel files
 - <a href="https://helpx.adobe.com/acrobat/using/create-verify-pdf-accessibility.html" target="_blank" rel="noopener noreferrer">**Adobe Acrobat Pro - Accessibility Tools**</a> — Built-in accessibility checker and remediation
 
 ### Remediation Software
@@ -125,7 +136,7 @@ A curated collection of links for website and content accessibility compliance, 
 ### Guidelines and Best Practices
 
 - <a href="https://www.section508.gov/create/social-media/" target="_blank" rel="noopener noreferrer">**Section508.gov - Social Media Accessibility**</a> — Federal social media guidance
-- <a href="https://www.w3.org/WAI/standards-guidelines/atag/social-media/" target="_blank" rel="noopener noreferrer">**W3C WAI - Social Media Platform Guidelines (ATAG)**</a> — Standards for authoring tools
+- <a href="https://www.w3.org/WAI/standards-guidelines/atag/social-media/" target="_blank" rel="noopener noreferrer">**W3C WAI - Social Media Platform Guidelines (ATAG)**</a> — For people who build social media platforms, not for writing posts
 - <a href="https://accessibility.umich.edu/how-to/social-media/make-posts-accessible" target="_blank" rel="noopener noreferrer">**University of Michigan - Make Social Media Posts Accessible**</a> — Platform-specific guidance
 - <a href="https://www.local.gov.uk/our-support/communications-and-community-engagement/social-media-guidance-councillors/guide" target="_blank" rel="noopener noreferrer">**UK Local Government Association - Social Media Accessibility Guide**</a> — Practical tips for government accounts
 
@@ -159,7 +170,7 @@ A curated collection of links for website and content accessibility compliance, 
 
 ### Other Design Tools
 
-- <a href="https://help.figma.com/hc/en-us/articles/35063862380311-Accessibility-at-Figma" target="_blank" rel="noopener noreferrer">**Figma Accessibility Resources**</a> — Accessibility features and plugins
+- <a href="https://help.figma.com/hc/en-us/articles/35063862380311-Accessibility-at-Figma" target="_blank" rel="noopener noreferrer">**Figma Accessibility Features**</a> — Using Figma with a keyboard, screen reader, zoom, or higher contrast
 - <a href="https://www.getstark.co/" target="_blank" rel="noopener noreferrer">**Stark Plugin for Figma**</a> — Accessibility testing for designers
 - <a href="https://www.adobe.com/accessibility.html" target="_blank" rel="noopener noreferrer">**Adobe Creative Cloud Accessibility**</a> — Accessibility across Adobe products
 

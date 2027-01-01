@@ -172,24 +172,6 @@
   opacity: 1 !important;
 }
 
-/* Placeholder shown while the compact countdown loads on a reading page:
-   the same purple band, so nothing jumps when the numbers arrive. */
-.countdown-fallback {
-  background: var(--pk-brand);
-  color: var(--pk-brand-ink);
-  min-height: 7.5rem;
-  padding: 1.25rem 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.countdown-fallback p {
-  margin: 0;
-}
-
 /* --------------------------------------------------------------------------
    Focus: one visible ring everywhere. On the purple block the ring is white,
    because the link blue does not stand out against purple.

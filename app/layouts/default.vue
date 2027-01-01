@@ -29,7 +29,11 @@
   min-height: 100vh;
 }
 
+/* The app bar is fixed and 64px tall. Vuetify only works that out in the
+   browser, so the prerendered page drew its content under the bar and then
+   dropped it 64px (a layout shift of 0.43 on a phone). */
 .main-content {
+  --v-layout-top: 64px !important;
   flex: 1 0 auto;
 }
 

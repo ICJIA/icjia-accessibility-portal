@@ -183,7 +183,7 @@ app/layouts/
 │   │   ├── faqs.vue            # Dedicated FAQs page
 │   │   ├── faqs-print.vue      # Printer-friendly FAQs
 │   │   ├── links.vue           # Resources page
-│   │   ├── search.vue          # Fuzzy search page (Fuse.js)
+│   │   ├── search.vue          # Search page (MiniSearch)
 │   │   └── whats-new.vue       # What's New archive (every entry, newest first)
 │   ├── plugins/                # Nuxt plugins
 │   │   ├── content-links.client.ts
@@ -255,7 +255,7 @@ app/layouts/
 ├── regenerate-faq-links.mjs     # Regenerate internal FAQ links with 150-char slugs
 ├── nuxt.config.ts              # Nuxt configuration
 ├── content.config.ts           # Nuxt Content configuration
-├── search.config.json          # Fuse.js search configuration
+├── search.config.json          # Search page display settings
 ├── typedoc.json                # TypeDoc/JSDoc configuration
 ├── tsconfig.typedoc.json       # TypeScript config for TypeDoc (separate from Nuxt)
 ├── vitest.config.ts            # Vitest test configuration
@@ -2474,93 +2474,40 @@ const TEST_DESCRIPTIONS = {
 
 ### Overview
 
-The portal includes a powerful fuzzy search feature powered by **Fuse.js** that allows users to instantly search across all FAQs with relevance-based ranking.
+People search the FAQ the way they would ask a person: "how do I fix my pdf", "what happens if we miss the deadline". The search runs in the browser with **MiniSearch** (MIT, no dependencies, about 6 KB compressed), so nothing anyone types leaves the page.
+
+Until v1.11.1 the search used Fuse.js, which compares the whole query with the text as one fuzzy phrase. Real questions often found nothing. MiniSearch indexes the words, so the order and the small words don't matter.
 
 **Route**: `/search` - [`app/pages/search.vue`](https://github.com/ICJIA/icjia-accessibility-portal/blob/main/app/pages/search.vue)
 
-### Search Configuration
+**Search logic**: [`app/utils/faqSearch.ts`](https://github.com/ICJIA/icjia-accessibility-portal/blob/main/app/utils/faqSearch.ts)
 
-All search parameters are externalized to a JSON configuration file for easy tuning without code changes.
+### How a Query Is Matched
 
-**File**: [`search.config.json`](https://github.com/ICJIA/icjia-accessibility-portal/blob/main/search.config.json)
+`createFaqSearch(items)` builds the index once and returns a function: query in, ranked `{ item, relevance }[]` out.
 
-```json
-{
-  "keys": [
-    { "name": "question", "weight": 0.7 },
-    { "name": "answer", "weight": 0.3 }
-  ],
-  "includeScore": true,
-  "includeMatches": true,
-  "threshold": 0.25,
-  "distance": 100,
-  "minMatchCharLength": 2,
-  "ignoreLocation": true,
-  "shouldSort": true,
-  "relevanceLabels": {
-    "excellent": { "maxScore": 0.05, "color": "success" },
-    "good": { "maxScore": 0.15, "color": "info" },
-    "fair": { "maxScore": 0.25, "color": "warning" },
-    "partial": { "maxScore": 1.0, "color": "grey" }
-  },
-  "display": {
-    "minSearchLength": 2,
-    "answerPreviewLength": 200,
-    "contextBefore": 50,
-    "contextAfter": 100
-  }
-}
-```
+| Step | What it does |
+|------|--------------|
+| Small words dropped | "how", "do", "I", "the" and the like are ignored |
+| Same-meaning words | "colour" finds "color", "docx" finds "word", "xlsx" finds "excel" |
+| Word endings | "captions", "captioned", and "captioning" match each other |
+| Word beginnings | "remed" finds "remediation" (three letters or more) |
+| Typos | Tried only when nothing closer matches: two letters off in longer words, one in short ones |
+| Abbreviations | A one- or two-letter query matches capitals only, so "AA" doesn't match every "a" |
+| All words first | Entries with every word come first. If fewer than three have them all, entries with at least half the words are added |
 
-### Key Configuration Options
+`findHighlights(text, query)` returns the `[start, end)` positions to mark. The search page and `FaqAccordion.vue` both use it, so an opened answer shows the same marks as the search result.
 
-| Option | Value | Description |
-|--------|-------|-------------|
-| `threshold` | 0.25 | Controls fuzzy matching strictness (0 = exact, 1 = match anything) |
-| `keys.weight` | question: 0.7, answer: 0.3 | Prioritizes matches in questions over answers |
-| `shouldSort` | true | Ensures results are ranked by relevance (best first) |
-| `ignoreLocation` | true | Matches can be anywhere in the text |
-| `includeScore` | true | Includes score for relevance labeling |
-| `includeMatches` | true | Includes match positions for highlighting |
+To add a word people use for something the FAQ calls by another name, add it to the synonyms in `faqSearch.ts`, and add the query to `test/unit/faqSearch.test.ts`.
 
-### Relevance Ranking
+### Display Settings
 
-Results are sorted by Fuse.js score in **ascending order** (lower score = better match):
-
-| Label | Score Range | Color | Description |
-|-------|-------------|-------|-------------|
-| **Excellent** | < 0.05 | Green (success) | Near-perfect match |
-| **Good** | < 0.15 | Blue (info) | Strong match |
-| **Fair** | < 0.25 | Orange (warning) | Moderate match |
-| **Partial** | ≥ 0.25 | Grey | Weak/fuzzy match |
-
-### Search Features
-
-**Implemented Features**:
-
-- **Fuzzy Matching** - Handles typos and partial matches
-- **Weighted Search** - Question matches rank higher than answer matches
-- **Match Highlighting** - Matched text is highlighted in results
-- **Relevance Badges** - Visual indicator of match quality
-- **Result Numbering** - Shows position in ranked results
-- **Section Badges** - Shows which FAQ section the result belongs to
-- **"New" Badges** - Indicates recently added questions
-- **Answer Preview** - Shows context around matches in answers
-- **Click to Open** - Opens FAQ in new tab with scroll-to and highlight
+[`search.config.json`](https://github.com/ICJIA/icjia-accessibility-portal/blob/main/search.config.json) holds only what the page shows: the relevance labels (Excellent, Good, Fair, Partial) with their colors, the shortest query, and the length of the answer preview.
 
 ### Search Testing
 
-Comprehensive tests ensure search functionality works correctly:
-
-**Unit Tests**: [`test/unit/searchConfig.test.ts`](https://github.com/ICJIA/icjia-accessibility-portal/blob/main/test/unit/searchConfig.test.ts)
-- Validates configuration structure
-- Ensures proper threshold ranges
-- Verifies key weights and relevance labels
-
-**Nuxt Tests**: [`test/nuxt/search.test.ts`](https://github.com/ICJIA/icjia-accessibility-portal/blob/main/test/nuxt/search.test.ts)
-- Tests Fuse.js behavior with realistic FAQ data
-- Verifies ranking order (best matches first)
-- Tests fuzzy matching, highlighting, and edge cases
+- [`test/unit/faqSearch.test.ts`](https://github.com/ICJIA/icjia-accessibility-portal/blob/main/test/unit/faqSearch.test.ts) runs real questions against the real `content/faqs.md` and checks that the right answer is near the top
+- [`test/unit/searchConfig.test.ts`](https://github.com/ICJIA/icjia-accessibility-portal/blob/main/test/unit/searchConfig.test.ts) checks the display settings
 
 ### Accessibility Considerations
 
@@ -2625,7 +2572,7 @@ yarn generate
 
 | Category | Files | Description |
 |----------|-------|-------------|
-| **Composables** | 6 | `useDeadlineCountdown`, `useFaqCollapse`, `usePrintLinks`, `useSeo`, `useSlugify`, `useStructuredData` |
+| **Composables** | 8 | `useCurrentPath`, `useDeadlineCountdown`, `useFaqCollapse`, `usePrintLinks`, `useRenderClock`, `useSeo`, `useSlugify`, `useStructuredData` |
 | **Utilities** | 3 | `faqTransform.ts` (15+ functions), `icons.ts`, `whatsNew.ts` |
 | **Plugins** | 6 | Client and server plugins |
 | **Vue Components** | 8 | `AppFooter`, `AppNavbar`, `CountdownTimer`, `DownloadDialog`, `FaqAccordion`, `FaqBrowser`, `SkipLink`, `WhatsNewBanner` |

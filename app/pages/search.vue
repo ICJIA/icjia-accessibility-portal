@@ -58,11 +58,11 @@
                 <div class="relevance-indicator">
                   <v-chip
                     size="x-small"
-                    :color="getRelevanceColor(result.score)"
+                    :color="relevanceLabels[result.relevance].color"
                     variant="flat"
                     class="relevance-chip"
                   >
-                    {{ getRelevanceLabel(result.score) }}
+                    {{ relevanceLabels[result.relevance].label }}
                   </v-chip>
                   <span class="result-number text-caption text-medium-emphasis">
                     #{{ index + 1 }}
@@ -85,7 +85,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="result-link"
-                    ><span v-html="highlightMatches(result.item.question, result)"></span
+                    ><span v-html="markText(result.item.question, findHighlights(result.item.question, trimmedQuery))"></span
                     ><span class="sr-only"> (opens in a new tab)</span></a
                   >
                 </h2>
@@ -98,7 +98,7 @@
                 </div>
 
                 <!-- Answer preview with highlighted matches -->
-                <p class="result-preview" v-html="getAnswerPreview(result)"></p>
+                <p class="result-preview" v-html="getAnswerPreview(result.item.answer)"></p>
 
                 <!-- Open indicator -->
                 <div class="open-indicator" aria-hidden="true">
@@ -113,7 +113,7 @@
               <v-icon size="64" color="grey-lighten-1" class="mb-4" :icon="mdiFileSearchOutline" />
               <h2 class="text-h6 text-medium-emphasis mb-2">No results found</h2>
               <p class="text-body-2 text-medium-emphasis">
-                Try different or broader keywords.
+                Try fewer words, or a different word for the same thing.
               </p>
             </div>
           </div>
@@ -130,9 +130,9 @@
                 <strong>Tips:</strong>
               </p>
               <ul class="text-caption text-medium-emphasis">
-                <li>Use keywords like "WCAG", "deadline", "PDF", "alt text"</li>
-                <li>Fuzzy search handles typos and partial matches</li>
-                <li>Results are ranked by relevance</li>
+                <li>Ask a question the way you would say it: "how do I fix my PDF"</li>
+                <li>Or use a few keywords: "captions live meeting"</li>
+                <li>Small typos are fine, and the best matches come first</li>
               </ul>
             </div>
           </div>
@@ -144,13 +144,14 @@
 
 <script setup lang="ts">
 /**
- * @fileoverview Search page with Fuse.js fuzzy search for FAQs
- * @description Provides instant fuzzy search across all FAQs with relevance ranking
+ * @fileoverview Search page for the FAQs
+ * @description Searches every question and answer as the reader types. The
+ * search itself is in `app/utils/faqSearch.ts` (MiniSearch).
  */
 
-import { ref, computed, watch, onMounted } from "vue";
+import { ref, shallowRef, computed, watch, onMounted } from "vue";
 import { mdiMagnify, mdiOpenInNew, mdiFileSearchOutline, mdiTextSearch } from '~/utils/icons';
-import Fuse from "fuse.js";
+import { createFaqSearch, findHighlights, type FaqSearchHit } from "../utils/faqSearch";
 import {
   extractTaggedDate,
   extractTaggedInfo,
@@ -182,24 +183,17 @@ interface FaqItem {
   newDate?: string;
 }
 
-interface FuseResult {
-  item: FaqItem;
-  score?: number;
-  matches?: Array<{
-    indices: ReadonlyArray<[number, number]>;
-    key?: string;
-    value?: string;
-  }>;
-}
+type SearchResult = FaqSearchHit<FaqItem>;
 
 // Config values
-const minSearchLength = searchConfig.display.minSearchLength;
+const { minSearchLength, answerPreviewLength, contextBefore, contextAfter } = searchConfig.display;
+const relevanceLabels = searchConfig.relevanceLabels;
 
 // Refs
 const searchQuery = ref("");
 const searchInputRef = ref<HTMLInputElement | null>(null);
-const faqItems = ref<FaqItem[]>([]);
-const fuse = ref<Fuse<FaqItem> | null>(null);
+/** Rebuilt when the FAQ loads; null until then. */
+const search = shallowRef<((query: string) => SearchResult[]) | null>(null);
 
 // Load FAQ data
 const { data: page } = await useAsyncData("faqs-search", () => {
@@ -299,21 +293,7 @@ function parseFaqData() {
     i++;
   }
 
-  faqItems.value = items;
-
-  // Initialize Fuse.js with settings from search.config.json
-  fuse.value = new Fuse(items, {
-    keys: searchConfig.keys,
-    includeScore: searchConfig.includeScore,
-    includeMatches: searchConfig.includeMatches,
-    threshold: searchConfig.threshold,
-    distance: searchConfig.distance,
-    minMatchCharLength: searchConfig.minMatchCharLength,
-    ignoreLocation: searchConfig.ignoreLocation,
-    findAllMatches: searchConfig.findAllMatches,
-    useExtendedSearch: searchConfig.useExtendedSearch,
-    shouldSort: searchConfig.shouldSort,
-  });
+  search.value = createFaqSearch(items);
 }
 
 // Parse FAQ data on mount
@@ -329,124 +309,27 @@ watch(page, () => {
 /** The search text without leading or trailing spaces (spaces alone are not a search). */
 const trimmedQuery = computed(() => (searchQuery.value || "").trim());
 
-/**
- * Search results computed from Fuse.js
- */
-const searchResults = computed<FuseResult[]>(() => {
-  const query = trimmedQuery.value;
-  if (!fuse.value || query.length < minSearchLength) {
-    return [];
-  }
-  // A two-letter query ("AI", "IT") is almost always an abbreviation. Fuzzy
-  // matching finds those two letters inside nearly every answer, so match
-  // them as a whole word instead (an optional plural "s" is allowed).
-  if (query.length <= SHORT_QUERY_LENGTH) return wholeWordResults(query);
-  return fuse.value.search(query);
-});
-
-/** Queries this short are matched as whole words, not fuzzily. */
-const SHORT_QUERY_LENGTH = 2;
+/** Matching questions, best first. */
+const searchResults = computed<SearchResult[]>(() =>
+  search.value && trimmedQuery.value.length >= minSearchLength
+    ? search.value(trimmedQuery.value)
+    : []
+);
 
 /**
- * Whole-word search for very short queries, shaped like Fuse results so the
- * same highlighting and previews work. Questions that contain the word come
- * first, then answers by how often they use it.
- * @param {string} query - The trimmed search text
- * @returns {FuseResult[]} Matching questions, best first
+ * Escapes a text and wraps the given ranges in <mark>.
+ * @param {string} text - Plain text
+ * @param {Array<[number, number]>} ranges - Start and end (exclusive) of each part to mark
+ * @returns {string} Safe HTML
  */
-function wholeWordResults(query: string): FuseResult[] {
-  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  // Matched in capitals only: "it" finds the abbreviation "IT", not the pronoun.
-  const find = (value: string): Array<[number, number]> => {
-    const word = new RegExp(`(?<![A-Za-z0-9])${escaped.toUpperCase()}s?(?![A-Za-z0-9])`, "g");
-    const indices: Array<[number, number]> = [];
-    for (const m of value.matchAll(word)) {
-      indices.push([m.index ?? 0, (m.index ?? 0) + m[0].length - 1]);
-    }
-    return indices;
-  };
-  const found: Array<FuseResult & { hits: number }> = [];
-  for (const item of faqItems.value) {
-    const inQuestion = find(item.question);
-    const inAnswer = find(item.answer);
-    if (inQuestion.length === 0 && inAnswer.length === 0) continue;
-    const matches: NonNullable<FuseResult["matches"]> = [];
-    if (inQuestion.length) matches.push({ indices: inQuestion, key: "question", value: item.question });
-    if (inAnswer.length) matches.push({ indices: inAnswer, key: "answer", value: item.answer });
-    found.push({
-      item,
-      score: inQuestion.length ? 0.05 : 0.3,
-      matches,
-      hits: inQuestion.length * 10 + inAnswer.length,
-    });
-  }
-  return found.sort((a, b) => b.hits - a.hits);
-}
-
-/**
- * Get relevance color based on score (uses search.config.json)
- */
-function getRelevanceColor(score?: number): string {
-  if (score === undefined) return "grey";
-  const labels = searchConfig.relevanceLabels;
-  if (score < labels.excellent.maxScore) return labels.excellent.color;
-  if (score < labels.good.maxScore) return labels.good.color;
-  if (score < labels.fair.maxScore) return labels.fair.color;
-  return labels.partial.color;
-}
-
-/**
- * Get relevance label based on score (uses search.config.json)
- */
-function getRelevanceLabel(score?: number): string {
-  if (score === undefined) return "Match";
-  const labels = searchConfig.relevanceLabels;
-  if (score < labels.excellent.maxScore) return "Excellent";
-  if (score < labels.good.maxScore) return "Good";
-  if (score < labels.fair.maxScore) return "Fair";
-  return "Partial";
-}
-
-/**
- * Highlight matched text in the result
- */
-function highlightMatches(text: string, result: FuseResult): string {
-  const questionMatches = result.matches?.filter(m => m.key === "question") || [];
-  
-  if (questionMatches.length === 0) {
-    return escapeHtml(text);
-  }
-
-  // Collect all highlight ranges
-  const ranges: Array<[number, number]> = [];
-  for (const match of questionMatches) {
-    for (const [start, end] of match.indices) {
-      ranges.push([start, end + 1]);
-    }
-  }
-
-  // Sort and merge overlapping ranges
-  ranges.sort((a, b) => a[0] - b[0]);
-  const merged: Array<[number, number]> = [];
+function markText(text: string, ranges: Array<[number, number]>): string {
+  let html = "";
+  let last = 0;
   for (const [start, end] of ranges) {
-    if (merged.length === 0 || merged[merged.length - 1][1] < start) {
-      merged.push([start, end]);
-    } else {
-      merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], end);
-    }
+    html += `${escapeHtml(text.slice(last, start))}<mark class="search-highlight">${escapeHtml(text.slice(start, end))}</mark>`;
+    last = end;
   }
-
-  // Build highlighted string
-  let result_text = "";
-  let lastIndex = 0;
-  for (const [start, end] of merged) {
-    result_text += escapeHtml(text.slice(lastIndex, start));
-    result_text += `<mark class="search-highlight">${escapeHtml(text.slice(start, end))}</mark>`;
-    lastIndex = end;
-  }
-  result_text += escapeHtml(text.slice(lastIndex));
-
-  return result_text;
+  return html + escapeHtml(text.slice(last));
 }
 
 /**
@@ -459,43 +342,20 @@ function escapeHtml(text: string): string {
 }
 
 /**
- * Get answer preview with highlighted matches (uses search.config.json)
+ * The part of an answer around its first match, with the matches marked
+ * (lengths come from search.config.json).
+ * @param {string} answer - The answer as plain text
+ * @returns {string} Safe HTML
  */
-function getAnswerPreview(result: FuseResult): string {
-  const answerMatches = result.matches?.filter(m => m.key === "answer") || [];
-  const answer = result.item.answer;
-  const maxLength = searchConfig.display.answerPreviewLength;
-
-  if (answerMatches.length === 0 || answerMatches[0].indices.length === 0) {
-    // No matches in answer, return beginning
-    const preview = answer.slice(0, maxLength);
-    return escapeHtml(preview) + (answer.length > maxLength ? "..." : "");
-  }
-
-  // Find first match position and create context around it
-  const firstMatch = answerMatches[0].indices[0];
-  const matchStart = firstMatch[0];
-  const matchEnd = firstMatch[1] + 1;
-
-  // Calculate window around match (uses search.config.json)
-  const contextBefore = searchConfig.display.contextBefore;
-  const contextAfter = searchConfig.display.contextAfter;
-  const start = Math.max(0, matchStart - contextBefore);
-  const end = Math.min(answer.length, matchEnd + contextAfter);
-
-  let preview = answer.slice(start, end);
-  let prefix = start > 0 ? "..." : "";
-  let suffix = end < answer.length ? "..." : "";
-
-  // Highlight the match within the preview
-  const highlightStart = matchStart - start;
-  const highlightEnd = matchEnd - start;
-  
-  const beforeMatch = escapeHtml(preview.slice(0, highlightStart));
-  const match = escapeHtml(preview.slice(highlightStart, highlightEnd));
-  const afterMatch = escapeHtml(preview.slice(highlightEnd));
-
-  return `${prefix}${beforeMatch}<mark class="search-highlight">${match}</mark>${afterMatch}${suffix}`;
+function getAnswerPreview(answer: string): string {
+  const first = findHighlights(answer, trimmedQuery.value)[0];
+  let start = first ? Math.max(0, first[0] - contextBefore) : 0;
+  // Start on a whole word
+  if (start > 0) start = answer.indexOf(" ", start) + 1;
+  const end = first ? first[1] + contextAfter : answerPreviewLength;
+  const preview = answer.slice(start, end);
+  const html = markText(preview, findHighlights(preview, trimmedQuery.value));
+  return `${start > 0 ? "..." : ""}${html}${end < answer.length ? "..." : ""}`;
 }
 
 /**
@@ -512,17 +372,17 @@ function getFaqId(item: FaqItem): string {
 /**
  * Open FAQ in new window with search term highlighted
  */
-function openFaqInNewWindow(result: FuseResult) {
+function openFaqInNewWindow(result: SearchResult) {
   window.open(resultUrl(result), "_blank", "noopener,noreferrer");
 }
 
 /**
  * The address of a result: the home page, with the search term to highlight
  * and the question's anchor (the query string comes before the hash).
- * @param {FuseResult} result - A search result
+ * @param {SearchResult} result - A search result
  * @returns {string} The URL the result's link points to
  */
-function resultUrl(result: FuseResult): string {
+function resultUrl(result: SearchResult): string {
   const query = encodeURIComponent(trimmedQuery.value);
   return `/?highlight=${query}#${getFaqId(result.item)}`;
 }
@@ -678,6 +538,11 @@ function handleEnterKey() {
 .relevance-chip.bg-grey {
   background: var(--pk-border-input) !important;
   color: var(--pk-heading) !important;
+}
+
+/* "Good" is light blue, which needs dark text: white on it is 2.5:1. */
+.relevance-chip.bg-info {
+  color: var(--pk-body) !important;
 }
 
 .result-section :deep(.v-chip) {

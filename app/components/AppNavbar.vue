@@ -43,7 +43,7 @@
           class="nav-btn"
           :aria-label="item.ariaLabel || `Navigate to ${item.title}`"
           :aria-current="
-            !item.isDownload && route.path === item.to ? 'page' : undefined
+            !item.isDownload && currentPath === item.to ? 'page' : undefined
           "
           @click="item.isDownload ? openDownloadDialog($event) : undefined"
         >
@@ -60,14 +60,16 @@
               icon
               variant="text"
               aria-label="Open navigation menu"
-              aria-haspopup="true"
+              :aria-haspopup="undefined"
               :aria-expanded="menuOpen"
               style="min-width: 44px; min-height: 44px"
             >
               <v-icon :icon="mdiMenu" />
             </v-btn>
           </template>
-          <v-list>
+          <!-- A group of links, not an ARIA menu: Vuetify's own list role
+               would need list items inside it, and these are links. -->
+          <v-list role="navigation" aria-label="Site pages">
             <v-list-item
               v-for="item in navItems"
               :key="item.to"
@@ -78,7 +80,7 @@
               :role="item.isDownload ? 'button' : undefined"
               :aria-haspopup="item.isDownload ? 'dialog' : undefined"
               :aria-current="
-                !item.isDownload && route.path === item.to ? 'page' : undefined
+                !item.isDownload && currentPath === item.to ? 'page' : undefined
               "
               @click="item.isDownload ? openDownloadDialog($event) : undefined"
             >
@@ -87,7 +89,7 @@
             <v-list-item
               href="/search"
               :prepend-icon="mdiMagnify"
-              :aria-current="route.path === '/search' ? 'page' : undefined"
+              :aria-current="currentPath === '/search' ? 'page' : undefined"
             >
               <v-list-item-title>Search</v-list-item-title>
             </v-list-item>
@@ -116,7 +118,7 @@
           variant="text"
           class="search-btn nav-btn"
           aria-label="Search FAQs"
-          :aria-current="route.path === '/search' ? 'page' : undefined"
+          :aria-current="currentPath === '/search' ? 'page' : undefined"
         >
           Search
         </v-btn>
@@ -152,7 +154,7 @@
 import { ref } from "vue";
 import { mdiHome, mdiPrinter, mdiDownload, mdiFileCheckOutline, mdiLink, mdiMenu, mdiMagnify, mdiShieldCheckOutline } from "~/utils/icons";
 
-const route = useRoute();
+const currentPath = useCurrentPath();
 const { collapseAll } = useFaqCollapse();
 const menuOpen = ref(false);
 const showDownloadDialog = ref(false);
@@ -204,7 +206,7 @@ const navItems: NavItem[] = [
 ];
 
 function handleLogoClick(event: MouseEvent) {
-  const isHomePage = route.path === "/";
+  const isHomePage = currentPath.value === "/";
 
   if (isHomePage) {
     event.preventDefault();

@@ -2,14 +2,14 @@
 
 # ICJIA Accessibility Portal
 
-[![Version 1.11.1](https://img.shields.io/badge/Version-1.11.1-blue)](CHANGELOG.md)
+[![Version 1.12.0](https://img.shields.io/badge/Version-1.12.0-blue)](CHANGELOG.md)
 [![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA-green)](https://www.w3.org/WAI/WCAG21/quickref/)
 [![Nuxt 4](https://img.shields.io/badge/Nuxt-4.6.4+-00DC82)](https://nuxt.com)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5.45+-42b883)](https://vuejs.org)
 [![Lighthouse 100%](https://img.shields.io/badge/Lighthouse-100%25-brightgreen)](https://developer.chrome.com/docs/lighthouse/)
 [![Best Practices 100%](https://img.shields.io/badge/Best%20Practices-100%25-brightgreen)](https://developer.chrome.com/docs/lighthouse/)
 [![Zero Hydration Errors](https://img.shields.io/badge/Hydration%20Errors-0-brightgreen)](#ssr-hydration-fix-vuetify--nuxt)
-[![Security Audited](https://img.shields.io/badge/Security-Audited%20Nov%202026-blueviolet)](#security-audits)
+[![Security Audited](https://img.shields.io/badge/Security-Audited%20Jan%202027-blueviolet)](#security-audits)
 
 A modern, accessible portal for the Illinois Criminal Justice Information Authority (ICJIA) designed to keep all accessibility information in one place to meet the **ADA Title II April 26, 2027 guideline**. This portal consolidates accessibility resources including comprehensive FAQs and curated links to ensure compliance and provide a centralized resource for accessibility information.
 
@@ -109,8 +109,8 @@ yarn generate:serve
 
 ### Search & Discovery
 
-- **Fuse.js** - Lightweight fuzzy-search library for client-side search with relevance ranking
-- **search.config.json** - Externalized search configuration for easy tuning
+- **MiniSearch** - Small full-text search library that runs in the browser; the matching rules are in `app/utils/faqSearch.ts`
+- **search.config.json** - Relevance labels and preview length for the search page
 
 ### Development Tools
 
@@ -186,11 +186,12 @@ yarn generate:serve
   - Formats are generated at build time for static hosting, or on-demand during development
 - **Markdown-based Content** - Easy content management via Nuxt Content
 - **Deadline text that stays current** - Fixed deadline phrases in the FAQ are rewritten with the live day count (see [Content Management](#deadline-text-that-stays-current))
-- **Fuzzy Search** - Instant client-side search with Fuse.js
+- **Search that takes ordinary questions** - Instant, in the browser, with MiniSearch ("how do I fix my pdf")
+  - Small words ignored; word endings, common other spellings, and typos handled
   - Relevance-ranked results (best matches first)
   - Match highlighting in questions and answers
   - Relevance badges (Excellent/Good/Fair/Partial)
-  - Configurable via `search.config.json`
+  - Matching rules in `app/utils/faqSearch.ts`; labels and preview length in `search.config.json`
 
 ### Design & Performance
 
@@ -322,7 +323,7 @@ The `netlify.toml` file includes:
 yarn generate
 
 # Deploy using Netlify CLI
-netlify deploy --prod --dir=.output/public
+npx netlify-cli deploy --prod --dir=.output/public
 ```
 
 ### Build Process
@@ -354,7 +355,7 @@ The automated build process:
 │   │   ├── faqs.vue            # Dedicated FAQ page
 │   │   ├── faqs-print.vue      # Printer-friendly FAQs page
 │   │   ├── links.vue           # Accessibility links page
-│   │   ├── search.vue          # Fuzzy search page with Fuse.js
+│   │   ├── search.vue          # Search page (MiniSearch)
 │   │   ├── trust.vue           # Why trust these FAQs? (sources, link counts, review history)
 │   │   └── whats-new.vue       # What's New: every update, newest first
 │   ├── components/
@@ -369,7 +370,9 @@ The automated build process:
 │   ├── composables/
 │   │   ├── useDeadlineCountdown.ts  # Composable for deadline timer
 │   │   ├── useFaqCollapse.ts        # Composable for FAQ collapse state
+│   │   ├── useCurrentPath.ts        # Current path without a trailing slash (marks the current page)
 │   │   ├── usePrintLinks.ts         # Composable for print-friendly link handling
+│   │   ├── useRenderClock.ts        # One clock for server and browser (footer year, New/Updated chips)
 │   │   ├── useSeo.ts                # Composable for SEO meta tags
 │   │   ├── useSlugify.ts            # Composable for creating URL slugs (150-char limit)
 │   │   └── useStructuredData.ts     # Composable for JSON-LD structured data
@@ -378,11 +381,14 @@ The automated build process:
 │   │   ├── ensure-accessibility-report.server.ts  # Server plugin for report placeholder
 │   │   ├── optimize-css.client.ts   # Client plugin for CSS optimization
 │   │   ├── optimize-fonts.client.ts # Client plugin for font loading optimization
+│   │   ├── render-clock.client.ts   # Moves the render clock to the reader's time after hydration
 │   │   ├── suppress-vuetify-logs.client.ts  # Suppresses Vuetify console warnings (client)
 │   │   └── suppress-vuetify-logs.server.ts  # Suppresses Vuetify console warnings (server)
 │   ├── utils/
+│   │   ├── faqSearch.ts        # Search: matching, ranking, and highlighting (MiniSearch)
 │   │   ├── faqTransform.ts     # FAQ AST transforms: New/Updated chips, "See also" cards, responsive tables
 │   │   ├── icons.ts            # Tree-shaken @mdi/js SVG icons (29 icons, `svg:` prefixed)
+│   │   ├── renamedQuestions.ts # Old addresses of renamed questions, so links to them still work
 │   │   ├── reviewHistory.ts    # Every full FAQ review, newest first (shown on /trust)
 │   │   └── whatsNew.ts         # What's New entries (newest first) and date helpers
 │   ├── router.options.ts       # Custom router configuration
@@ -427,7 +433,7 @@ The automated build process:
 ├── content.config.ts           # Nuxt Content configuration
 ├── netlify.toml                # Netlify deployment configuration
 ├── nuxt.config.ts              # Nuxt configuration
-├── search.config.json          # Fuse.js search configuration (thresholds, weights, labels)
+├── search.config.json          # Search page settings (relevance labels, preview length)
 └── routes.json                 # Auto-generated routes list (from Nuxt build)
 ```
 
@@ -728,14 +734,16 @@ After the fixes, all pages were verified clean using Puppeteer to capture consol
 /search ....... No hydration errors
 ```
 
+Checked again for v1.12.0 (January 1, 2027) on every page, with the browser's clock set to 2027 and 2028 and the processor slowed six times: no hydration errors. Anything drawn from the clock starts from the build's time (`useRenderClock`) and moves to the reader's once the page is ready.
+
 ### Files Changed
 
 | File | Change |
 | --- | --- |
 | `app/components/AppNavbar.vue` | Removed `d-flex` from nav container divs; added `!important` to display rules; breakpoint 600px at the time (1024px since v1.6.0) |
 | `app/pages/faqs.vue` | Removed `getCachedData: () => undefined` from `useAsyncData` |
-| `app/pages/faqs.vue` | Wrapped `CountdownTimer` in `<ClientOnly>` with loading fallback |
-| `app/pages/links.vue` | Wrapped `CountdownTimer` in `<ClientOnly>` with loading fallback |
+| `app/pages/faqs.vue` | Wrapped `CountdownTimer` in `<ClientOnly>` with loading fallback (since v1.12.0 the band is prerendered with blank numbers instead) |
+| `app/pages/links.vue` | The same as `faqs.vue` |
 | `server/plugins/fix-vuetify-ssr-nan.ts` | Reverted to no-op (documented why modifications cause mismatches) |
 
 ---
@@ -950,10 +958,36 @@ Every red/blue team security audit of this site is listed here, newest first. Th
 
 | Date | Version | Result |
 |------|---------|--------|
-| **November 25, 2026** | 1.5.3 | 0 critical, 0 high in the deployed site. 12 findings: 9 resolved, 3 accepted with reasons, none open |
+| **January 1, 2027** | 1.12.0 | 0 critical, 0 high in the deployed site. 4 findings: 3 fixed, 1 accepted with reasons. Dependency advisories 287 → 13 |
+| November 25, 2026 | 1.5.3 | 0 critical, 0 high in the deployed site. 12 findings: 9 resolved, 3 accepted with reasons, none open |
 | March 26, 2026 | 1.1.0 | 0 critical. 7 findings: 2 fixed (CSP and HSTS headers added), 5 dev-only or low risk |
 
-### November 25, 2026 — Red/Blue Team Audit (v1.5.3)
+### January 1, 2027 — Red/Blue Team Audit (v1.12.0)
+
+**Overall risk: LOW.** Nothing about the site's shape has changed since November: static files on Netlify, with no server code, login, database, forms that post anywhere, or uploads. No way was found to run script in a visitor's browser, read anything private, or change the site.
+
+**Scope and method.** The deployed site at v1.11.1, the source, the packages it is built with, and the repository settings. Red team: response headers and files that should not be public on the live site; every place the app writes HTML from a string, with the new search tried on markup; the published documentation pages; `yarn audit`; secret scanning. Blue team: each finding fixed or given a written reason, then re-tested on a fresh build served with the site's own Content-Security-Policy.
+
+#### Red team findings
+
+| # | Severity | Finding | Mitigation | Status |
+|---|----------|---------|------------|--------|
+| 1 | Critical and high by advisory rating; low in practice | `yarn audit` reported 287 advisory paths (4 critical, 161 high, 88 moderate, 34 low). Most came through two developer packages the project does not use in any script, `netlify-cli` and `@axe-core/cli`. None was in the JavaScript sent to browsers. | Both packages removed; `puppeteer` updated to 26; `tar`, `ws`, and `vite` held at patched versions. Now 13 paths: 0 critical, 1 high, 10 moderate, 2 low. | **Fixed** |
+| 2 | Info | The published test report (`/docs/tests/`) printed folder names from the computer that ran the tests. | The report now leaves the project's folder path out of file names and failure messages, and was regenerated. | **Fixed** |
+| 3 | Info | A test imported `jszip`, which was installed only because another package happened to need it. A package that is not declared is not under the project's control. | Declared as a developer dependency. | **Fixed** |
+| 4 | High by advisory rating; low in practice | The 13 paths that remain are in `zod` 3.x (Nuxt Content's build step) and `glob` 13 and `minimatch` 10 (Nitro's file tracing, TypeDoc, and test utilities). | Build and test tools that only read this repository's own files; none reaches the browser, and no server runs in production. None has a fix short of a major version in its parent package. | **Accepted, monitored** |
+
+#### Blue team: verified with no finding
+
+- **Vite development-server advisory (GHSA-p4f5-76q4-ffq7):** the lockfile holds one Vite version, 8.3.8, which is patched. The development server listens on `localhost` only.
+- **No script injection through the new search.** Typing `<img src=x onerror=…>` renders nothing and runs nothing: every piece of text is escaped before it is marked.
+- **Headers** from the November audit are all in place on the live site, and every page of the new build loads under the same Content-Security-Policy with no violation.
+- **Nothing private is served**, secret scanning reports no alerts, and the ruleset on `main` is still active.
+- **`security.txt`** is valid until November 25, 2027.
+- **Supply chain.** Every package in `yarn.lock` comes from the npm registry with an integrity hash.
+
+<details>
+<summary><strong>November 25, 2026 — Red/Blue Team Audit (v1.5.3)</strong>: 0 critical, 0 high in the deployed site; 12 findings; Content-Security-Policy and other headers tightened</summary>
 
 **Overall risk: LOW.** The site is static files on Netlify: no server code, no login, no database, no forms that post anywhere, and no user uploads. No way was found to run script in a visitor's browser, read anything private, or change the site.
 
@@ -976,7 +1010,7 @@ Every red/blue team security audit of this site is listed here, newest first. Th
 | 11 | Info (owner) | The GitHub repository had no branch protection on `main` and no secret scanning (neither was available while it was private on its plan). | The repository was made public later the same day, which makes both available at no cost. The owner then added a ruleset on `main` that blocks branch deletion and force pushes (no bypass list), and turned on secret scanning with push protection. Verified through the GitHub API the same day: the ruleset is active, and secret scanning reports no alerts. Pull requests are not required, by choice: the site has one maintainer. No secret was found in the tree or anywhere in the full git history (531,000 diff lines scanned for key and token patterns). | **Resolved** |
 | 12 | Info (owner) | The site's footer and this README linked to the GitHub repository, which the public could not open while it was private. | The owner made the repository public on November 25, 2026; the links now work. | **Resolved** |
 
-The maintainer's email address is published on the site as a `mailto:` link at the owner's request; it can be collected by address harvesters. Noted, not counted as a finding.
+The maintainer's email address is published on the site as a `mailto:` link at the owner's request; it can be collected by address harvesters. Noted, not counted as a finding. (Removed from the site in v1.12.0; `security.txt` now points to this repository's issues.)
 
 #### Blue team: verified with no finding
 
@@ -994,6 +1028,8 @@ The maintainer's email address is published on the site as a `mailto:` link at t
 #### Re-test
 
 After the fixes: 250/250 tests pass; the production build was served locally with the new headers and every page (including `/docs/`) loaded with no Content-Security-Policy violation and no console error; axe-core reports 0 violations.
+
+</details>
 
 <details>
 <summary><strong>March 26, 2026 — Red/Blue Team Audit (v1.1.0)</strong>: 0 critical; 7 findings; CSP and HSTS headers added</summary>
@@ -1064,8 +1100,9 @@ See [CHANGELOG.md](CHANGELOG.md) for a complete history of all releases, milesto
 - ✅ Documentation portal with audit reports
 - ✅ Comprehensive JSDoc documentation throughout all JavaScript/TypeScript files
 
-### Recent Updates (November–December 2026)
+### Recent Updates (November 2026–January 2027)
 
+- **v1.12.0 — full review, and a search that takes ordinary questions** (2027-01-01): every question and the links page read against the official sources; 59 answers corrected or made clearer (the exceptions for older files are federal only, "it can't be altered" is not an exception by itself, and the file checker no longer repairs PDFs). Search now runs on MiniSearch, so "how do I fix my pdf" finds answers. Pages no longer jump as they load or log hydration errors after the year changes, code samples can be scrolled with the keyboard, and dependency advisories fall from 287 to 13. See [CHANGELOG.md](CHANGELOG.md) and [Security Audits](#security-audits)
 - **v1.11.1 — the search box shows its focus** (2026-12-28): the site's focus ring is drawn around the search box; before, only the blinking cursor changed.
 - **v1.11.0 — screenshots of the file checker** (2026-12-08): the FAQ's first images. Two answers show audit.icjia.app's drop box and its public sample report (grade, list of fixes, and the note that a tool checks only part of accessibility). Each has full alt text; the Word and text downloads carry the description in place of the picture
 - **v1.10.0 — two questions on "we've never had a complaint"** (2026-12-07): near the top, why no complaints and no audit findings doesn't mean a file works, and what to do when someone tells you your file failed an accessibility check (with a grant budget spreadsheet as the example). 110 questions in all
@@ -1182,8 +1219,8 @@ See [CHANGELOG.md](CHANGELOG.md) for a complete history of all releases, milesto
 
 ### Version Information
 
-**Version**: 1.11.1
-**Last Updated**: December 8, 2026
+**Version**: 1.12.0
+**Last Updated**: January 1, 2027
 
 **Core Dependencies**:
 

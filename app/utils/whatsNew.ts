@@ -44,6 +44,36 @@ export interface WhatsNewEntry {
  */
 export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
   {
+    id: "2027-01-01-review-and-search",
+    date: "2027-01-01",
+    badge: "Updated",
+    title: "Search takes ordinary questions, and every answer has been checked again",
+    summary:
+      "You can now search the way you would ask a person, such as \"how do I fix my pdf\" or \"what happens if we miss the deadline\". Every answer was also checked against the official sources, and 59 were corrected or made clearer.",
+    details: [
+      "Old files: the exceptions for older documents and archived pages are in the federal rule only. Illinois's own standards (IITAA) have no matching exception, and the answers now say so.",
+      "Signed or unalterable documents: \"it can't be altered\" is not an exception by itself. One of the five federal exceptions has to cover the file.",
+      "The file checker at audit.icjia.app tells you what to fix, but it no longer repairs PDFs. It takes up to 25 files at a time.",
+      "Illinois was due to review its accessibility standards in 2026. As of January 1, 2027, no change has been announced.",
+      "The links page has a new section for the Illinois requirements.",
+    ],
+    links: [
+      { text: "Search the FAQs", href: "/search" },
+      {
+        text: "Are there exceptions to the April 2027 deadline? What qualifies?",
+        href: "/faqs#state-agency-applicability-are-there-exceptions-to-the-april-2027-deadline-what-qualifies",
+      },
+      {
+        text: "Could the IITAA standards change?",
+        href: "/faqs#compliance-requirements-iitaa-and-ada-title-ii-could-the-iitaa-standards-change",
+      },
+      {
+        text: "Is there a tool that can check my files for accessibility problems?",
+        href: "/faqs#content-accessibility-documents-pdfs-presentations-is-there-a-tool-that-can-check-my-files-for-accessibility-problems",
+      },
+    ],
+  },
+  {
     id: "2026-12-08-file-checker-screenshots",
     date: "2026-12-08",
     badge: "Updated",
@@ -209,7 +239,6 @@ export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
       "New FAQ section: what voicecap is and why ICJIA built it, how it differs from automated checkers, how it works, how much time it saves, how a manager or auditor can check its results, what it doesn't do, and how to get started.",
       "An accuracy review of every answer against official sources: the eCFR, the Federal Register, Illinois law, Illinois DoIT, and W3C.",
       "The complaints answer now describes ICJIA's formal ADA grievance procedure (4 Ill. Adm. Code Part 150).",
-      "Confirmed: ICJIA hasn't designated an accessibility coordinator yet. In the meantime, contact ICJIA's IT department.",
     ],
     links: [
       {

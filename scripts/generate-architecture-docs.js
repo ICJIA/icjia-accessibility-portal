@@ -515,6 +515,11 @@ function generateHtml(content) {
       font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
       font-size: 0.9em;
       color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
     }
 
     pre {
@@ -764,7 +769,11 @@ try {
   const markdown = readFileSync(ARCHITECTURE_GUIDE_PATH, 'utf-8')
 
   // Generate HTML
+  // Wide tables scroll inside their own box, which the keyboard can reach
+  let tables = 0
   const html = generateHtml(markdown)
+    .replaceAll('<table>', () => `<div class="table-scroll" tabindex="0" role="region" aria-label="Table ${++tables}">\n<table>`)
+    .replaceAll('</table>', '</table>\n</div>')
 
   // Write HTML file
   writeFileSync(OUTPUT_FILE, html, 'utf-8')

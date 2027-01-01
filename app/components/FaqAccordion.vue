@@ -68,6 +68,8 @@
  */
 
 import { ref, watch, onMounted, onUnmounted, nextTick, computed } from "vue";
+import { findHighlights } from "../utils/faqSearch";
+import { currentAnchor } from "../utils/renamedQuestions";
 
 /** @typedef {any} MiniMarkNode */
 
@@ -288,74 +290,18 @@ function highlightTextInElement(element: HTMLElement, searchTerm: string) {
     textNodes.push(node);
   }
   
-  const searchLower = searchTerm.toLowerCase();
-  const words = searchTerm.split(/\s+/).filter(w => w.length >= 2);
-  
   for (const textNode of textNodes) {
     const text = textNode.textContent || "";
-    const textLower = text.toLowerCase();
-    
-    // Find all matches (both full phrase and individual words)
-    const matches: Array<[number, number]> = [];
-    
-    // Terms of three characters or fewer ("AI", "PDF", "alt") are matched as
-    // whole words; as plain substrings they light up the insides of unrelated
-    // words ("explAIns", "ALTernative"). A two-letter term is an abbreviation
-    // and is matched in capitals only.
-    const wholeWord = (term: string) => {
-      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const re =
-        term.length <= 2
-          ? new RegExp(`(?<![A-Za-z0-9])${escaped.toUpperCase()}s?(?![A-Za-z0-9])`, "g")
-          : new RegExp(`(?<![A-Za-z0-9])${escaped}s?(?![A-Za-z0-9])`, "gi");
-      for (const m of text.matchAll(re)) {
-        matches.push([m.index ?? 0, (m.index ?? 0) + m[0].length]);
-      }
-    };
+    // The same rules the search uses, so the words marked here are the words
+    // that made this a result.
+    const ranges = findHighlights(text, searchTerm);
+    if (ranges.length === 0) continue;
 
-    // Check for full phrase match
-    if (searchTerm.length <= 3) {
-      wholeWord(searchTerm);
-    } else {
-      let index = textLower.indexOf(searchLower);
-      while (index !== -1) {
-        matches.push([index, index + searchTerm.length]);
-        index = textLower.indexOf(searchLower, index + 1);
-      }
-    }
-
-    // Also check individual words
-    for (const word of words) {
-      if (word.length <= 3) {
-        wholeWord(word);
-        continue;
-      }
-      const wordLower = word.toLowerCase();
-      let wordIndex = textLower.indexOf(wordLower);
-      while (wordIndex !== -1) {
-        matches.push([wordIndex, wordIndex + word.length]);
-        wordIndex = textLower.indexOf(wordLower, wordIndex + 1);
-      }
-    }
-    
-    if (matches.length === 0) continue;
-    
-    // Sort and merge overlapping matches
-    matches.sort((a, b) => a[0] - b[0]);
-    const merged: Array<[number, number]> = [];
-    for (const [start, end] of matches) {
-      if (merged.length === 0 || merged[merged.length - 1][1] < start) {
-        merged.push([start, end]);
-      } else {
-        merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], end);
-      }
-    }
-    
     // Create highlighted spans
     const fragment = document.createDocumentFragment();
     let lastIndex = 0;
     
-    for (const [start, end] of merged) {
+    for (const [start, end] of ranges) {
       // Add text before match
       if (start > lastIndex) {
         fragment.appendChild(document.createTextNode(text.slice(lastIndex, start)));
@@ -386,7 +332,7 @@ function highlightTextInElement(element: HTMLElement, searchTerm: string) {
  * @returns {number} Panel index or -1 if not found
  */
 function findPanelByHash(hash: string): number {
-  const id = hash.replace("#", "");
+  const id = currentAnchor(hash.replace("#", ""));
 
   // 1. Try exact match (with current section prefix)
   let index = props.items.findIndex(

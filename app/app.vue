@@ -10,6 +10,16 @@
   </v-app>
 </template>
 
+<script setup lang="ts">
+import archivoUrl from "@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url";
+
+// Fetch the site's one typeface right away, so text isn't drawn in a fallback
+// font first and then moved when Archivo arrives.
+useHead({
+  link: [{ rel: "preload", as: "font", type: "font/woff2", href: archivoUrl, crossorigin: "anonymous" }],
+});
+</script>
+
 <style>
 /* ============================================================
    Responsive markdown tables (global)
